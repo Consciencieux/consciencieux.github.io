@@ -112,8 +112,12 @@
         <div class="hero-copy">
           <h1 class="display" id="hero-title" data-en="Yi Zhou">周熠</h1>
 
-          <p class="bio" data-en="I am a sophomore majoring in Computer Science and Technology (Provincial Elite Class 2501) at Jiangsu University. I built MarkNote, a native HarmonyOS document editor on AppGallery, and also work on reinforcement learning policy training for Tank Trouble. My interests are software engineering, human–computer interaction, and model evaluation.">
-            江苏大学计算机科学与技术专业（省拔尖班 2501）大二学生。独立开发了鸿蒙文稿应用 MarkNote，已上架华为应用市场；也在做 Tank Trouble 游戏的强化学习策略训练。平时关注软件工程、人机交互和模型评估。
+          <p class="bio" data-en="I am a second-year undergraduate student in Computer Science and Technology (Provincial Elite Class) at Jiangsu University. Outside my coursework, I work on personal software and open-source projects and explore the intersection of artificial intelligence and software engineering. Recently, I have been interested in how coding agents are used in real-world software development, experimenting with behavioral constraints, independent review, and evaluation to improve the quality of their work. I am also interested in natural language expression in large language models, human-computer interaction, and reinforcement learning, and have worked on projects and experiments related to these topics.">
+            我目前就读于江苏大学计算机科学与技术专业（省拔尖班），大二在读。课余从事个人软件开发与开源项目，也在探索人工智能与软件工程的结合。近期比较关注编程智能体在实际开发中的应用，尝试通过行为约束、独立审查与评测改善其工作质量。此外，我也对大语言模型的自然语言表达、人机交互和强化学习感兴趣，并围绕这些问题开展了一些项目与实验。
+          </p>
+
+          <p class="bio" data-en="Beyond computing, I have long been interested in railways, aviation, and urban transport. I enjoy learning about transport networks in different cities, railway station track layouts, airport design, and the configuration of transport hubs, as well as how they operate. Photography is another of my hobbies.">
+            计算机之外，我一直对铁路、航空和城市交通很感兴趣。我喜欢了解不同城市的交通网络、车站的站场布局、机场的设计和交通枢纽的结构，以及它们各自的运营方式。摄影也是我的业余爱好。
           </p>
 
           <div class="contact-list">
@@ -199,8 +203,8 @@
             </div>
             <div class="project-body">
               <h3 class="h3">MarkNote</h3>
-              <p class="body-text" data-en="A local document editor for HarmonyOS that I built independently. Supports offline preview and editing of Markdown, LaTeX, SVG, and plain text, with outline navigation, split view on wide screens, multi-encoding files, and draft recovery.">
-                个人独立开发的本地文稿编辑器，支持 Markdown、LaTeX、SVG 和纯文本的离线编辑与预览，带大纲跳转、宽屏分栏和多编码文件读写。
+              <p class="body-text" data-en="A native HarmonyOS document editor that I developed independently and published on Huawei AppGallery. It supports offline editing and preview of Markdown, LaTeX, SVG, and plain text, with outline navigation, a wide-screen split view, support for multiple file encodings, and draft recovery.">
+                我独立开发并上架华为应用市场的 HarmonyOS 原生文稿编辑器，支持 Markdown、LaTeX、SVG 和纯文本的离线编辑与预览，提供大纲跳转、宽屏分栏、多编码文件读写及草稿恢复。
               </p>
               <div class="text-links">
                 <a href="https://appgallery.huawei.com/app/detail?id=com.zhouyi.marknote" target="_blank" rel="noopener noreferrer" data-en="AppGallery">华为应用市场</a>
@@ -214,9 +218,9 @@
               <img src="assets/projects/tank-trouble.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Tank Trouble 四人电脑对局实时画面" data-alt-en="Tank Trouble live four-player match view">
             </div>
             <div class="project-body">
-              <h3 class="h3" data-en="Tank Trouble: Game & training">Tank Trouble 游戏与策略训练</h3>
-              <p class="body-text" data-en="A Godot game plus a Python training pipeline. Policies start from rule-based demonstrations and correction samples, update through PPO in self-play rounds, and export to ONNX models that can be imported directly into the game's AI seats.">
-                Godot 写的游戏加上 Python 训练管线。策略先学规则车手的示范，再用 PPO 在对战里继续训练，最后导出 ONNX 模型，导入游戏里的 AI 位置就能开打。
+              <h3 class="h3" data-en="Tank Trouble: Game and Policy Training">Tank Trouble 游戏与策略训练</h3>
+              <p class="body-text" data-en="A Godot game paired with a Python policy-training pipeline. Policies are trained through behavioral cloning on demonstrations and correction samples from rule-based agents, then fine-tuned using PPO in self-play. Trained policies can be exported to ONNX and run as AI opponents in the game.">
+                由 Godot 游戏和 Python 策略训练管线组成。基于规则车手的示范数据与纠偏样本进行行为克隆，再通过 PPO 自博弈训练进一步优化策略。训练后的模型可导出为 ONNX，并在游戏中作为 AI 对手运行。
               </p>
               <div class="text-links">
                 <a href="https://github.com/Consciencieux/Tank-Trouble" target="_blank" rel="noopener noreferrer" data-en="Game repository">游戏仓库</a>
@@ -236,20 +240,20 @@
 
         <ul class="interest-list">
           <li class="interest-row">
-            <p class="interest-title" data-en="Reinforcement learning">强化学习</p>
-            <p class="interest-desc" data-en="Training policies in adversarial games with imitation and PPO, and making the training process stable.">用模仿学习和 PPO 训练对抗游戏里的策略，关注训练过程稳不稳定。</p>
+            <p class="interest-title" data-en="Coding Agents and Software Engineering">编程智能体与软件工程</p>
+            <p class="interest-desc" data-en="The reliability of coding agents in complex software development tasks, and how behavioral constraints, independent review, and evaluation can help them understand task intent, adhere to project constraints, and complete development work.">关注编程智能体在复杂软件开发任务中的可靠性，以及行为约束、独立审查和评测如何帮助它理解任务意图、遵守项目约束并完成开发工作。</p>
           </li>
           <li class="interest-row">
-            <p class="interest-title" data-en="Model evaluation">模型评估</p>
-            <p class="interest-desc" data-en="Comparing models fairly under the same maps and seeds, and looking at how they actually lose.">在相同地图和种子下公平比较模型，看胜率，也看它们具体是怎么输的。</p>
+            <p class="interest-title" data-en="Large Language Models and Human–Computer Interaction">大语言模型与人机交互</p>
+            <p class="interest-desc" data-en="Natural language expression, contextual understanding, and user intent recognition in large language models, and how these capabilities can improve interaction and collaboration between humans and AI.">大语言模型的自然语言表达、上下文理解与用户意图识别，以及这些能力如何改善人与 AI 的交互和协作。</p>
           </li>
           <li class="interest-row">
-            <p class="interest-title" data-en="Software engineering">软件工程</p>
-            <p class="interest-desc" data-en="Clear code structure, tests, and reliable file handling for everyday tools.">清晰的代码结构、测试，以及日常工具里可靠的文件读写。</p>
+            <p class="interest-title" data-en="Reinforcement Learning">强化学习</p>
+            <p class="interest-desc" data-en="Reward design, policy learning, and generalization, especially how to reduce the gap between quantitative rewards and the original task objective when complex goals are converted into rewards.">奖励设计、策略学习和泛化能力，尤其是把复杂任务目标转化为量化奖励时，如何减少奖励与原始目标之间的偏差。</p>
           </li>
           <li class="interest-row">
-            <p class="interest-title" data-en="Human–computer interaction">人机交互</p>
-            <p class="interest-desc" data-en="Interface details in editors and document tools that affect daily use.">编辑器和文档工具里影响日常手感的交互细节。</p>
+            <p class="interest-title" data-en="Model Evaluation">模型评估</p>
+            <p class="interest-desc" data-en="How to design benchmarks that reflect a model’s actual task capability, and distinguish genuine gains from over-optimization for particular test environments or evaluation metrics.">如何设计能够反映模型实际任务能力的基准评测，并区分真实提升与对特定测试环境、评价指标的过度优化。</p>
           </li>
         </ul>
       </div>

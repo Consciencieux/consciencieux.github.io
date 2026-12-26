@@ -22,7 +22,7 @@
 
 ## 语言
 
-`<html lang>` 同时驱动 CSS：`html[lang="en"]` 改 `--lh-body`，`html[lang="zh-CN"] .display` 改中文标题的字号和行高。DOM 上取 `zh-CN` / `en`，`localStorage.lang` 存 `zh` / `en`；`isZh()` 只认 `root.lang === 'zh-CN'`。两套值不要混用。
+`<html lang>` 同时驱动 CSS：`html[lang="en"]` 改 `--lh-body` 和 `--lh-lead`，`html[lang="zh-CN"] .display` 改中文标题的字号和行高。DOM 上取 `zh-CN` / `en`，`localStorage.lang` 存 `zh` / `en`；`isZh()` 只认 `root.lang === 'zh-CN'`。两套值不要混用。
 
 可翻译正文用「默认中文 + `data-en`」，图片 `alt` 用 `data-alt-en`，`aria-label` 用 `data-aria-en`。启动时分别存入 `textElZh`、`altZh`、`ariaZh` 三个 `Map`，`applyLanguage(lang, persist)` 写回。文本用 `textContent` 覆盖，所以带 `data-en` 的元素里不能放子节点；需要混排时把属性放到只包文字的内层元素。
 

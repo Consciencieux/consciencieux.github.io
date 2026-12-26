@@ -8,7 +8,7 @@ consciencieux.github.io/
 ├── styles.css                 token、布局、组件与交互样式
 ├── script.js                  主题/语言/菜单/滚动/画板交互
 ├── assets/
-│   ├── fonts/                 Instrument Serif、Inter 字体
+│   ├── fonts/                 Newsreader、思源宋体子集与 Inter 字体
 │   ├── projects/              项目预览图
 │   ├── favicon.svg
 │   └── og.png                 1200×630 分享预览

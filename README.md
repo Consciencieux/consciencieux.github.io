@@ -19,4 +19,4 @@
 
 Copyright © 2026 Yi Zhou. All rights reserved.
 
-Bundled fonts (Instrument Serif and Inter) remain under the SIL Open Font License 1.1.
+Bundled fonts (Newsreader, Noto Serif SC and Inter) remain under the SIL Open Font License 1.1.

@@ -1,41 +1,22 @@
-# consciencieux.github.io
+# 简介
 
-Personal homepage of Yi Zhou (周熠), a computer science undergraduate — [view the live site](https://consciencieux.github.io/).
+周熠（Yi Zhou）的[个人主页](https://consciencieux.github.io/)。纯静态 HTML、CSS 和原生 JavaScript，无构建步骤，也没有外部运行时依赖。
 
-The site is a single static page with selected work, research interests, notes, an about section, and contact links. It is bilingual (English / 中文), supports light and dark themes, and includes a small generative SVG plotter.
+## 功能
 
-## Stack
+- 单页介绍个人简介、联系方式、作品（MarkNote、Tank Trouble）、研究兴趣和笔记。
+- 支持中英文切换与浅色/深色主题，偏好保存在浏览器本地。
+- 窄屏导航收进菜单；首屏画板随指针轻微弯曲，离开后恢复，并遵循系统的减少动效设置。
 
-Hand-written HTML, CSS, and vanilla JavaScript. No build step, no framework, and no runtime dependencies. Fonts are self-hosted, and GitHub Pages publishes the site directly from the repository root.
+## 文档
 
-## Local preview
+- [架构](docs/ARCHITECTURE.md)：状态入口、启动顺序和跨文件约束。
+- [仓库结构](docs/STRUCTURE.md)：目录、文件职责和常见改动位置。
+- [开发与验证](CONTRIBUTING.md)：本地预览、验证范围和部署。
+- [项目开发约定](AGENTS.md)：项目边界和文档维护规则。
 
-```bash
-python3 -m http.server 8123
-# then open http://localhost:8123
-```
-
-You can also open `index.html` directly in a browser.
-
-## Repository layout
-
-```text
-index.html          Page content, bilingual copy, inline SVG, metadata
-styles.css          Design tokens, layout, typography, and motion
-script.js           Theme/language controls, navigation, accordions, plotter, SVG export
-assets/             Self-hosted fonts, favicon, and social preview image
-docs/               Visual design and development references
-AGENTS.md           Documentation routing for coding agents
-```
-
-Project documentation: [design](docs/DESIGN.md) and [development](docs/DEVELOPMENT.md). Coding agents start at [AGENTS.md](AGENTS.md).
-
-## Deploy
-
-Push to `main`; GitHub Pages publishes the repository root. Keep `.nojekyll` present and empty.
-
-## Copyright
+## 许可证
 
 Copyright © 2026 Yi Zhou. All rights reserved.
 
-Bundled fonts in `assets/fonts/` remain under their respective licenses (Instrument Serif and Inter, SIL Open Font License 1.1).
+Bundled fonts (Instrument Serif and Inter) remain under the SIL Open Font License 1.1.

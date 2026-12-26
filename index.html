@@ -1,17 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#F6F5F2" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0A0A0B" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" id="meta-theme-color" content="#F6F5F2">
 
-  <title>Yi Zhou — Software, quietly precise</title>
-  <meta name="description" content="Personal homepage of Yi Zhou, computer science undergraduate interested in intelligent systems, software engineering, and human–computer interaction.">
+  <title>周熠 — 个人主页</title>
+  <meta name="description" content="周熠（Yi Zhou）的个人主页，江苏大学计算机科学与技术本科生。开发 HarmonyOS 应用 MarkNote，进行 Tank Trouble 强化学习策略训练。">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Yi Zhou — Software, quietly precise">
-  <meta property="og:description" content="Computer science undergraduate exploring intelligent systems, software craft, and human–computer interaction.">
+  <meta property="og:title" content="周熠 Yi Zhou — 个人主页">
+  <meta property="og:description" content="个人简介、MarkNote 与 Tank Trouble 项目、研究兴趣与联系方式。">
   <meta property="og:url" content="https://consciencieux.github.io/">
   <meta property="og:image" content="https://consciencieux.github.io/assets/og.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -19,644 +18,255 @@
   <link rel="canonical" href="https://consciencieux.github.io/">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 
-  <link rel="preload" href="assets/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/instrument-serif-italic-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
-
   <link rel="stylesheet" href="styles.css">
 
   <script>
-    (function () {
+    window.setTheme = function (dark, persist) {
       var root = document.documentElement;
+      if (persist) root.classList.add('theme-switching');
+      root.classList.toggle('dark', dark);
+      var meta = document.getElementById('meta-theme-color');
+      if (meta) meta.setAttribute('content', dark ? '#0A0A0B' : '#F6F5F2');
+      if (persist) {
+        try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+        // Apply the new colors before restoring interaction transitions.
+        void root.offsetWidth;
+        root.classList.remove('theme-switching');
+      }
+    };
+    (function () {
+      var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var savedLang = null;
       try {
         var savedTheme = localStorage.getItem('theme');
-        var dark = savedTheme ? savedTheme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-        root.classList.toggle('dark', dark);
-        var savedLang = localStorage.getItem('lang');
-        root.lang = savedLang === 'zh' ? 'zh-CN' : 'en';
+        if (savedTheme) dark = savedTheme === 'dark';
+        savedLang = localStorage.getItem('lang');
       } catch (e) {}
-      root.classList.add('js');
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        root.classList.add('motion-ok');
-      }
+      window.setTheme(dark, false);
+      if (savedLang === 'en') document.documentElement.lang = 'en';
     })();
   </script>
+  <noscript><style>@media (max-width: 1023px) { .desktop-nav { display: flex; } .menu-btn { display: none; } }</style></noscript>
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Yi Zhou",
+    "alternateName": "周熠",
     "url": "https://consciencieux.github.io/",
+    "email": "mailto:zhouyi1227@stmail.ujs.edu.cn",
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "Jiangsu University"
+    },
     "jobTitle": "Computer Science Undergraduate",
-    "sameAs": ["https://github.com/Consciencieux"],
-    "knowsAbout": ["Computer Science", "Software Engineering", "Artificial Intelligence", "Human-Computer Interaction"]
+    "sameAs": ["https://github.com/Consciencieux"]
   }
   </script>
 </head>
 <body id="top">
-  <a class="skip-link" href="#main" data-en="Skip to content" data-zh="跳转到主要内容">Skip to content</a>
+  <a class="skip-link" href="#main" data-en="Skip to content">跳转到主要内容</a>
 
   <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
-    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
-    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></symbol>
-    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></symbol>
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
     <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z"/></symbol>
-    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
-    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.5L4 8m0-4v4h4m-4 5a8 8 0 0 0 14.3 4.5L20 16m0 4v-4h-4"/></symbol>
-    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m-4-4 4 4 4-4M5 19h14"/></symbol>
   </svg>
 
   <header class="site-header" id="site-header">
     <div class="shell header-inner">
-      <a href="#top" class="wordmark" aria-label="Yi Zhou — Home">Yi Zhou<span class="accent-dot">.</span></a>
+      <a href="#top" class="wordmark">Yi Zhou</a>
 
-      <nav class="desktop-nav" aria-label="Primary">
-        <a href="#work" data-en="Work" data-zh="作品">Work</a>
-        <a href="#research" data-en="Research" data-zh="研究">Research</a>
-        <a href="#notes" data-en="Notes" data-zh="笔记">Notes</a>
-        <a href="#about" data-en="About" data-zh="关于">About</a>
-      </nav>
-
-      <div class="header-actions">
-        <button type="button" class="icon-btn lang-btn" id="lang-toggle" aria-label="切换到中文" title="中文 / English">
-          <span id="lang-label">中</span>
-        </button>
-        <button type="button" class="icon-btn theme-btn" id="theme-toggle" aria-label="Toggle color theme">
-          <svg class="icon icon-sun"><use href="#i-sun"/></svg>
-          <svg class="icon icon-moon"><use href="#i-moon"/></svg>
-        </button>
-        <a href="#contact" class="btn btn-primary header-cta">
-          <span data-en="Contact" data-zh="联系">Contact</span>
-        </a>
-        <button type="button" class="icon-btn menu-btn" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
-          <svg class="icon icon-menu"><use href="#i-menu"/></svg>
-          <svg class="icon icon-close"><use href="#i-close"/></svg>
-        </button>
+      <div class="header-right">
+        <nav class="desktop-nav" aria-label="Primary">
+          <a href="#work" data-en="Work">作品</a>
+          <a href="#research" data-en="Interests">研究兴趣</a>
+          <a href="#notes" data-en="Notes">笔记</a>
+        </nav>
+        <div class="header-actions">
+          <button type="button" class="icon-btn lang-btn" id="lang-toggle" aria-label="Switch to English">
+            <span id="lang-label">EN</span>
+          </button>
+          <button type="button" class="icon-btn theme-btn" id="theme-toggle" aria-label="切换为深色模式">
+            <svg class="icon icon-sun"><use href="#i-sun"/></svg>
+            <svg class="icon icon-moon"><use href="#i-moon"/></svg>
+          </button>
+          <button type="button" class="icon-btn menu-btn" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="打开菜单">
+            <svg class="icon icon-menu"><use href="#i-menu"/></svg>
+            <svg class="icon icon-close"><use href="#i-close"/></svg>
+          </button>
+        </div>
       </div>
     </div>
 
     <div class="mobile-menu" id="mobile-menu" hidden>
-      <nav class="shell mobile-nav" aria-label="Mobile">
-        <a href="#work"><span data-en="Work" data-zh="作品">Work</span><svg class="icon"><use href="#i-arrow-up-right"/></svg></a>
-        <a href="#research"><span data-en="Research" data-zh="研究">Research</span><svg class="icon"><use href="#i-arrow-up-right"/></svg></a>
-        <a href="#notes"><span data-en="Notes" data-zh="笔记">Notes</span><svg class="icon"><use href="#i-arrow-up-right"/></svg></a>
-        <a href="#about"><span data-en="About" data-zh="关于">About</span><svg class="icon"><use href="#i-arrow-up-right"/></svg></a>
-        <a href="#contact"><span data-en="Contact" data-zh="联系">Contact</span><svg class="icon"><use href="#i-arrow-up-right"/></svg></a>
-      </nav>
+      <nav class="shell mobile-nav" id="mobile-nav" aria-label="Mobile"></nav>
     </div>
   </header>
 
   <main id="main">
-    <!-- Hero -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="shell hero-grid">
         <div class="hero-copy">
-          <h1 class="display" id="hero-title" data-en='Software,<br><em>quietly</em> precise<span class="accent-dot">.</span>' data-zh='安静的软件，<br><em>精确</em>的构造。'>Software,<br><em>quietly</em> precise<span class="accent-dot">.</span></h1>
+          <h1 class="display" id="hero-title" data-en="Yi Zhou">周熠</h1>
 
-          <p class="lede" data-en="I’m Yi Zhou, a computer science undergraduate working at the intersection of intelligent systems, software engineering, and human–computer interaction. I care about tools that are clear, useful, and well-made." data-zh="我是周熠，一名计算机科学本科生，关注智能系统、软件工程与人机交互的交汇处。喜欢清晰、实用、经得起细看的工具。">
-            I’m Yi Zhou, a computer science undergraduate working at the intersection of intelligent systems, software engineering, and human–computer interaction. I care about tools that are clear, useful, and well-made.
+          <p class="bio" data-en="I am a sophomore majoring in Computer Science and Technology (Provincial Elite Class 2501) at Jiangsu University. I built MarkNote, a native HarmonyOS document editor on AppGallery, and also work on reinforcement learning policy training for Tank Trouble. My interests are software engineering, human–computer interaction, and model evaluation.">
+            江苏大学计算机科学与技术专业（省拔尖班 2501）大二学生。独立开发了鸿蒙文稿应用 MarkNote，已上架华为应用市场；也在做 Tank Trouble 游戏的强化学习策略训练。平时关注软件工程、人机交互和模型评估。
           </p>
 
-          <div class="hero-actions">
-            <a href="#work" class="btn btn-primary">
-              <span data-en="Selected work" data-zh="精选作品">Selected work</span>
-              <svg class="icon"><use href="#i-arrow-down"/></svg>
-            </a>
-            <a href="https://github.com/Consciencieux" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
-              <span>GitHub</span>
-              <svg class="icon"><use href="#i-arrow-up-right"/></svg>
-            </a>
+          <div class="contact-list">
+            <div class="contact-line">
+              <span class="contact-label" data-en="Email:">邮件：</span>
+              <a class="contact-link" href="mailto:zhouyi1227@stmail.ujs.edu.cn">zhouyi1227@stmail.ujs.edu.cn</a>
+            </div>
+            <div class="contact-line">
+              <span class="contact-label" data-en="Alt.:">备用：</span>
+              <a class="contact-link" href="mailto:zhouyi1227@outlook.com">zhouyi1227@outlook.com</a>
+            </div>
+            <div class="contact-line">
+              <span class="contact-label">GitHub：</span>
+              <a class="contact-link" href="https://github.com/Consciencieux" target="_blank" rel="noopener noreferrer">github.com/Consciencieux</a>
+            </div>
           </div>
-
-          <p class="status-line">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span data-en="Open to research, open-source, and summer projects." data-zh="欢迎交流科研合作、开源协作与暑期项目机会。">Open to research, open-source, and summer projects.</span>
-          </p>
-
-          <ul class="focus-strip" aria-label="Areas of focus">
-            <li>
-              <span class="focus-title" data-en="Systems" data-zh="系统">Systems</span>
-              <span class="focus-sub" data-en="Software &amp; architecture" data-zh="软件与体系架构">Software &amp; architecture</span>
-            </li>
-            <li>
-              <span class="focus-title" data-en="Intelligence" data-zh="智能">Intelligence</span>
-              <span class="focus-sub" data-en="Models &amp; evaluation" data-zh="模型与能力评估">Models &amp; evaluation</span>
-            </li>
-            <li>
-              <span class="focus-title" data-en="Interfaces" data-zh="交互">Interfaces</span>
-              <span class="focus-sub" data-en="Human–computer craft" data-zh="人与工具的界面">Human–computer craft</span>
-            </li>
-          </ul>
         </div>
 
         <div class="hero-visual">
-          <figure class="hero-figure">
-            <div class="plotter-plate" id="plotter-plate">
-              <svg id="plotter-svg" viewBox="0 0 600 660" role="img" aria-label="Generative harmonic line plotter drawing">
-                <rect class="f-plate" width="600" height="660"/>
-                <rect class="s-frame" x="32" y="32" width="536" height="596" fill="none"/>
-                <g class="s-register" fill="none">
-                  <path d="M32 22v20M22 32h20M568 22v20m-10-10h20M32 618v20m-10-10h20M568 618v20m-10-10h20"/>
-                </g>
-                <g id="plotter-clip-group" clip-path="url(#plotter-clip)">
-                  <defs>
-                    <clipPath id="plotter-clip"><rect x="32" y="32" width="536" height="596"/></clipPath>
-                  </defs>
-                  <g id="plotter-lines" fill="none"></g>
-                </g>
-              </svg>
-            </div>
-            <figcaption class="plotter-caption">
-              <span class="caption-text">
-                <span data-en="Harmonic field" data-zh="谐波场">Harmonic field</span>
-                <span class="caption-sep">·</span>
-                <span class="seed-wrap">Seed <code id="seed-value">0417</code></span>
-              </span>
-              <span class="caption-actions">
-                <button type="button" class="text-btn" id="regenerate-btn">
-                  <svg class="icon icon-sm"><use href="#i-refresh"/></svg>
-                  <span data-en="Redraw" data-zh="重绘">Redraw</span>
-                </button>
-                <button type="button" class="text-btn" id="save-btn" aria-label="Download artwork as SVG">
-                  <svg class="icon icon-sm"><use href="#i-download"/></svg>
-                  <span>SVG</span>
-                </button>
-              </span>
-            </figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
-    <!-- Selected Work -->
-    <section class="section" id="work" aria-labelledby="work-title">
-      <div class="shell">
-        <div class="section-head reveal">
-          <h2 class="h2" id="work-title" data-en="Selected work" data-zh="作品与构建">Selected work</h2>
-          <a class="text-link" href="https://github.com/Consciencieux" target="_blank" rel="noopener noreferrer">
-            <span data-en="GitHub profile" data-zh="GitHub 主页">GitHub profile</span>
-            <svg class="icon icon-sm"><use href="#i-arrow-up-right"/></svg>
-          </a>
-        </div>
-
-        <article class="work-feature reveal">
-          <div class="feature-media" style="--plate-bg: var(--plate-sage);">
-            <svg class="art-svg" viewBox="0 0 720 450" role="img" aria-label="Minimal window and command palette composition">
-              <defs>
-                <pattern id="dots-a" width="24" height="24" patternUnits="userSpaceOnUse">
-                  <circle cx="1" cy="1" r="1" class="f-dot"/>
-                </pattern>
-              </defs>
-              <rect width="720" height="450" fill="url(#dots-a)"/>
-
-              <!-- Back window -->
-              <g class="win-back">
-                <rect class="f-surface s-line" x="80" y="60" width="392" height="268" rx="12"/>
-                <path class="s-line" d="M80 98h392" fill="none"/>
-                <circle class="s-line f-plate-bg" cx="104" cy="79" r="4" fill="none"/>
-                <circle class="s-line" cx="120" cy="79" r="4" fill="none"/>
-                <circle class="s-line" cx="136" cy="79" r="4" fill="none"/>
-                <rect class="s-line" x="104" y="118" width="88" height="188" rx="6" fill="none"/>
-                <rect class="f-muted" x="118" y="136" width="50" height="6" rx="3"/>
-                <rect class="f-muted" x="118" y="156" width="60" height="6" rx="3"/>
-                <rect class="f-muted" x="118" y="176" width="42" height="6" rx="3"/>
-                <rect class="f-muted" x="212" y="120" width="224" height="8" rx="4"/>
-                <rect class="f-soft" x="212" y="144" width="196" height="6" rx="3"/>
-                <rect class="f-soft" x="212" y="160" width="210" height="6" rx="3"/>
-                <rect class="f-soft" x="212" y="176" width="150" height="6" rx="3"/>
+          <div class="plotter-plate">
+            <svg id="plotter-svg" viewBox="0 0 600 620" role="img" aria-label="曲线图形" data-aria-en="Harmonic curve sketch">
+              <g id="plotter-lines">
+                <path opacity="0.22" d="M44.0 58.0L47.0 56.8L50.1 55.9L53.1 55.0L56.1 54.1L59.1 53.3L62.2 52.5L65.2 51.7L68.2 50.9L71.3 50.2L74.3 49.5L77.3 48.8L80.4 48.2L83.4 47.6L86.4 47.1L89.4 46.6L92.5 46.3L95.5 46.1L98.5 46.0L101.6 46.1L104.6 46.5L107.6 47.1L110.7 48.0L113.7 49.2L116.7 50.7L119.7 52.4L122.8 54.3L125.8 56.3L128.8 58.3L131.9 60.3L134.9 62.1L137.9 63.8L140.9 65.4L144.0 66.7L147.0 67.8L150.0 68.8L153.1 69.7L156.1 70.4L159.1 71.0L162.2 71.5L165.2 72.0L168.2 72.3L171.2 72.6L174.3 72.9L177.3 73.1L180.3 73.3L183.4 73.5L186.4 73.6L189.4 73.7L192.4 73.8L195.5 73.8L198.5 73.9L201.5 73.9L204.6 73.8L207.6 73.8L210.6 73.7L213.7 73.5L216.7 73.2L219.7 72.9L222.7 72.5L225.8 71.9L228.8 71.2L231.8 70.2L234.9 69.0L237.9 67.6L240.9 65.8L244.0 63.6L247.0 61.1L250.0 58.2L253.0 54.9L256.1 51.3L259.1 47.6L262.1 43.7L265.2 39.9L268.2 36.3L271.2 33.0L274.2 30.0L277.3 27.4L280.3 25.1L283.3 23.3L286.4 21.8L289.4 20.6L292.4 19.6L295.5 18.9L298.5 18.4L301.5 18.0L304.5 17.8L307.6 17.6L310.6 17.6L313.6 17.7L316.7 17.8L319.7 18.0L322.7 18.2L325.8 18.5L328.8 18.9L331.8 19.2L334.8 19.7L337.9 20.1L340.9 20.6L343.9 21.2L347.0 21.8L350.0 22.4L353.0 23.2L356.0 24.0L359.1 24.9L362.1 25.9L365.1 27.0L368.2 28.2L371.2 29.7L374.2 31.3L377.3 33.2L380.3 35.3L383.3 37.7L386.3 40.4L389.4 43.3L392.4 46.4L395.4 49.8L398.5 53.2L401.5 56.6L404.5 59.9L407.6 63.0L410.6 65.8L413.6 68.4L416.6 70.6L419.7 72.4L422.7 73.9L425.7 75.1L428.8 76.0L431.8 76.7L434.8 77.2L437.8 77.6L440.9 77.8L443.9 77.8L446.9 77.8L450.0 77.7L453.0 77.5L456.0 77.3L459.1 77.0L462.1 76.7L465.1 76.3L468.1 75.9L471.2 75.4L474.2 75.0L477.2 74.5L480.3 73.9L483.3 73.4L486.3 72.8L489.3 72.2L492.4 71.5L495.4 70.9L498.4 70.2L501.5 69.5L504.5 68.7L507.5 67.9L510.6 67.1L513.6 66.2L516.6 65.3L519.6 64.3L522.7 63.4L525.7 62.4L528.7 61.5L531.8 60.6L534.8 59.7L537.8 58.9L540.9 58.3L543.9 57.9L546.9 57.6L549.9 57.5L553.0 57.6L556.0 58.0"/>
+                <path opacity="0.25" d="M44.0 70.3L47.0 68.7L50.1 67.3L53.1 66.1L56.1 64.9L59.1 63.8L62.2 62.7L65.2 61.6L68.2 60.5L71.3 59.5L74.3 58.6L77.3 57.6L80.4 56.8L83.4 56.0L86.4 55.2L89.4 54.6L92.5 54.2L95.5 53.9L98.5 53.8L101.6 54.0L104.6 54.4L107.6 55.2L110.7 56.4L113.7 58.0L116.7 59.9L119.7 62.2L122.8 64.7L125.8 67.4L128.8 70.2L131.9 72.9L134.9 75.5L137.9 77.9L140.9 80.0L144.0 81.9L147.0 83.6L150.0 85.1L153.1 86.3L156.1 87.4L159.1 88.3L162.2 89.0L165.2 89.7L168.2 90.3L171.2 90.7L174.3 91.1L177.3 91.5L180.3 91.8L183.4 92.0L186.4 92.2L189.4 92.4L192.4 92.5L195.5 92.6L198.5 92.7L201.5 92.7L204.6 92.7L207.6 92.6L210.6 92.4L213.7 92.2L216.7 91.9L219.7 91.5L222.7 90.9L225.8 90.1L228.8 89.1L231.8 87.9L234.9 86.4L237.9 84.4L240.9 82.1L244.0 79.3L247.0 75.9L250.0 72.1L253.0 67.8L256.1 63.1L259.1 58.0L262.1 52.9L265.2 47.7L268.2 42.7L271.2 38.1L274.2 33.8L277.3 30.1L280.3 26.9L283.3 24.1L286.4 21.9L289.4 20.0L292.4 18.6L295.5 17.5L298.5 16.6L301.5 16.0L304.5 15.6L307.6 15.3L310.6 15.2L313.6 15.3L316.7 15.4L319.7 15.6L322.7 15.9L325.8 16.2L328.8 16.7L331.8 17.2L334.8 17.7L337.9 18.3L340.9 19.0L343.9 19.7L347.0 20.5L350.0 21.4L353.0 22.4L356.0 23.4L359.1 24.6L362.1 26.0L365.1 27.4L368.2 29.1L371.2 31.0L374.2 33.2L377.3 35.6L380.3 38.4L383.3 41.5L386.3 45.0L389.4 48.8L392.4 52.9L395.4 57.3L398.5 61.9L401.5 66.5L404.5 71.0L407.6 75.3L410.6 79.3L413.6 82.9L416.6 86.1L419.7 88.8L422.7 91.1L425.7 92.9L428.8 94.4L431.8 95.5L434.8 96.3L437.8 96.8L440.9 97.2L443.9 97.4L446.9 97.4L450.0 97.3L453.0 97.1L456.0 96.8L459.1 96.4L462.1 96.0L465.1 95.5L468.1 94.9L471.2 94.3L474.2 93.7L477.2 93.0L480.3 92.3L483.3 91.6L486.3 90.8L489.3 89.9L492.4 89.1L495.4 88.2L498.4 87.2L501.5 86.2L504.5 85.2L507.5 84.1L510.6 83.0L513.6 81.8L516.6 80.6L519.6 79.3L522.7 78.1L525.7 76.8L528.7 75.5L531.8 74.2L534.8 73.0L537.8 72.0L540.9 71.1L543.9 70.4L546.9 69.9L549.9 69.7L553.0 69.8L556.0 70.3"/>
+                <path opacity="0.28" d="M44.0 82.6L47.0 80.7L50.1 79.1L53.1 77.7L56.1 76.3L59.1 75.0L62.2 73.7L65.2 72.5L68.2 71.3L71.3 70.1L74.3 69.0L77.3 67.9L80.4 66.9L83.4 66.0L86.4 65.1L89.4 64.4L92.5 63.9L95.5 63.5L98.5 63.4L101.6 63.6L104.6 64.1L107.6 64.9L110.7 66.2L113.7 67.9L116.7 70.1L119.7 72.6L122.8 75.4L125.8 78.5L128.8 81.6L131.9 84.8L134.9 87.8L137.9 90.7L140.9 93.3L144.0 95.6L147.0 97.6L150.0 99.4L153.1 101.0L156.1 102.3L159.1 103.5L162.2 104.4L165.2 105.3L168.2 106.0L171.2 106.6L174.3 107.1L177.3 107.6L180.3 108.0L183.4 108.3L186.4 108.6L189.4 108.8L192.4 109.0L195.5 109.1L198.5 109.2L201.5 109.3L204.6 109.2L207.6 109.2L210.6 109.0L213.7 108.7L216.7 108.4L219.7 107.9L222.7 107.2L225.8 106.4L228.8 105.3L231.8 103.9L234.9 102.2L237.9 100.1L240.9 97.5L244.0 94.4L247.0 90.7L250.0 86.5L253.0 81.7L256.1 76.5L259.1 70.9L262.1 65.0L265.2 59.2L268.2 53.4L271.2 48.0L274.2 43.0L277.3 38.4L280.3 34.5L283.3 31.1L286.4 28.3L289.4 25.9L292.4 24.0L295.5 22.5L298.5 21.4L301.5 20.5L304.5 19.9L307.6 19.5L310.6 19.3L313.6 19.2L316.7 19.3L319.7 19.4L322.7 19.7L325.8 20.1L328.8 20.6L331.8 21.1L334.8 21.7L337.9 22.4L340.9 23.1L343.9 23.9L347.0 24.8L350.0 25.8L353.0 26.9L356.0 28.1L359.1 29.5L362.1 30.9L365.1 32.6L368.2 34.5L371.2 36.6L374.2 39.0L377.3 41.7L380.3 44.7L383.3 48.1L386.3 51.9L389.4 56.1L392.4 60.7L395.4 65.6L398.5 70.7L401.5 75.9L404.5 81.1L407.6 86.1L410.6 90.8L413.6 95.1L416.6 99.0L419.7 102.3L422.7 105.2L425.7 107.5L428.8 109.4L431.8 110.9L434.8 112.0L437.8 112.8L440.9 113.4L443.9 113.7L446.9 113.8L450.0 113.8L453.0 113.6L456.0 113.3L459.1 112.9L462.1 112.5L465.1 111.9L468.1 111.3L471.2 110.6L474.2 109.9L477.2 109.1L480.3 108.3L483.3 107.4L486.3 106.5L489.3 105.6L492.4 104.6L495.4 103.5L498.4 102.5L501.5 101.3L504.5 100.1L507.5 98.9L510.6 97.6L513.6 96.3L516.6 94.9L519.6 93.5L522.7 92.0L525.7 90.5L528.7 89.1L531.8 87.6L534.8 86.3L537.8 85.0L540.9 83.9L543.9 83.1L546.9 82.5L549.9 82.1L553.0 82.1L556.0 82.6"/>
+                <path opacity="0.31" d="M44.0 94.9L47.0 92.8L50.1 91.1L53.1 89.5L56.1 87.9L59.1 86.4L62.2 85.0L65.2 83.6L68.2 82.3L71.3 81.0L74.3 79.7L77.3 78.5L80.4 77.4L83.4 76.4L86.4 75.5L89.4 74.7L92.5 74.1L95.5 73.7L98.5 73.6L101.6 73.7L104.6 74.2L107.6 75.1L110.7 76.5L113.7 78.2L116.7 80.5L119.7 83.1L122.8 86.1L125.8 89.4L128.8 92.8L131.9 96.3L134.9 99.6L137.9 102.8L140.9 105.8L144.0 108.5L147.0 110.9L150.0 113.0L153.1 114.9L156.1 116.5L159.1 117.9L162.2 119.1L165.2 120.1L168.2 121.0L171.2 121.8L174.3 122.5L177.3 123.0L180.3 123.5L183.4 123.9L186.4 124.3L189.4 124.6L192.4 124.8L195.5 125.0L198.5 125.1L201.5 125.2L204.6 125.2L207.6 125.1L210.6 124.9L213.7 124.7L216.7 124.3L219.7 123.7L222.7 123.0L225.8 122.1L228.8 121.0L231.8 119.5L234.9 117.6L237.9 115.4L240.9 112.7L244.0 109.4L247.0 105.6L250.0 101.2L253.0 96.2L256.1 90.7L259.1 84.7L262.1 78.5L265.2 72.2L268.2 65.9L271.2 59.9L274.2 54.2L277.3 49.1L280.3 44.5L283.3 40.5L286.4 37.0L289.4 34.2L292.4 31.8L295.5 29.9L298.5 28.4L301.5 27.2L304.5 26.3L307.6 25.7L310.6 25.3L313.6 25.2L316.7 25.1L319.7 25.2L322.7 25.5L325.8 25.8L328.8 26.2L331.8 26.8L334.8 27.4L337.9 28.1L340.9 28.9L343.9 29.8L347.0 30.8L350.0 31.8L353.0 33.0L356.0 34.3L359.1 35.7L362.1 37.3L365.1 39.1L368.2 41.1L371.2 43.4L374.2 45.9L377.3 48.7L380.3 51.9L383.3 55.5L386.3 59.5L389.4 63.9L392.4 68.7L395.4 73.8L398.5 79.2L401.5 84.7L404.5 90.3L407.6 95.8L410.6 101.1L413.6 106.0L416.6 110.5L419.7 114.4L422.7 117.8L425.7 120.7L428.8 123.1L431.8 125.0L434.8 126.5L437.8 127.6L440.9 128.4L443.9 128.9L446.9 129.1L450.0 129.2L453.0 129.1L456.0 128.9L459.1 128.5L462.1 128.0L465.1 127.5L468.1 126.8L471.2 126.1L474.2 125.3L477.2 124.5L480.3 123.6L483.3 122.7L486.3 121.7L489.3 120.6L492.4 119.5L495.4 118.4L498.4 117.2L501.5 115.9L504.5 114.6L507.5 113.3L510.6 111.9L513.6 110.4L516.6 108.9L519.6 107.4L522.7 105.8L525.7 104.2L528.7 102.6L531.8 101.0L534.8 99.5L537.8 98.1L540.9 96.9L543.9 95.9L546.9 95.1L549.9 94.6L553.0 94.5L556.0 94.9"/>
+                <path opacity="0.33" d="M44.0 107.2L47.0 104.9L50.1 103.0L53.1 101.3L56.1 99.6L59.1 98.0L62.2 96.5L65.2 95.0L68.2 93.5L71.3 92.1L74.3 90.8L77.3 89.5L80.4 88.3L83.4 87.2L86.4 86.2L89.4 85.4L92.5 84.8L95.5 84.3L98.5 84.1L101.6 84.3L104.6 84.7L107.6 85.6L110.7 87.0L113.7 88.7L116.7 91.0L119.7 93.7L122.8 96.7L125.8 100.1L128.8 103.7L131.9 107.3L134.9 110.9L137.9 114.4L140.9 117.7L144.0 120.7L147.0 123.4L150.0 125.9L153.1 128.1L156.1 130.0L159.1 131.6L162.2 133.1L165.2 134.3L168.2 135.4L171.2 136.4L174.3 137.2L177.3 137.9L180.3 138.5L183.4 139.0L186.4 139.5L189.4 139.8L192.4 140.1L195.5 140.4L198.5 140.5L201.5 140.6L204.6 140.6L207.6 140.6L210.6 140.4L213.7 140.1L216.7 139.7L219.7 139.2L222.7 138.4L225.8 137.5L228.8 136.2L231.8 134.7L234.9 132.8L237.9 130.5L240.9 127.7L244.0 124.4L247.0 120.6L250.0 116.1L253.0 111.1L256.1 105.5L259.1 99.4L262.1 93.0L265.2 86.5L268.2 79.9L271.2 73.4L274.2 67.3L277.3 61.6L280.3 56.4L283.3 51.8L286.4 47.8L289.4 44.4L292.4 41.5L295.5 39.1L298.5 37.2L301.5 35.7L304.5 34.5L307.6 33.6L310.6 33.0L313.6 32.6L316.7 32.5L319.7 32.5L322.7 32.6L325.8 32.9L328.8 33.3L331.8 33.8L334.8 34.4L337.9 35.1L340.9 35.9L343.9 36.8L347.0 37.8L350.0 38.9L353.0 40.2L356.0 41.5L359.1 43.0L362.1 44.7L365.1 46.6L368.2 48.6L371.2 51.0L374.2 53.6L377.3 56.5L380.3 59.7L383.3 63.4L386.3 67.4L389.4 71.8L392.4 76.7L395.4 81.9L398.5 87.4L401.5 93.1L404.5 98.9L407.6 104.8L410.6 110.4L413.6 115.8L416.6 120.7L419.7 125.2L422.7 129.2L425.7 132.6L428.8 135.5L431.8 137.9L434.8 139.8L437.8 141.2L440.9 142.3L443.9 143.1L446.9 143.6L450.0 143.8L453.0 143.8L456.0 143.7L459.1 143.4L462.1 143.0L465.1 142.4L468.1 141.8L471.2 141.0L474.2 140.2L477.2 139.4L480.3 138.4L483.3 137.4L486.3 136.4L489.3 135.2L492.4 134.1L495.4 132.8L498.4 131.6L501.5 130.2L504.5 128.9L507.5 127.4L510.6 125.9L513.6 124.4L516.6 122.8L519.6 121.2L522.7 119.5L525.7 117.8L528.7 116.1L531.8 114.4L534.8 112.8L537.8 111.3L540.9 109.9L543.9 108.7L546.9 107.8L549.9 107.2L553.0 107.0L556.0 107.2"/>
+                <path class="is-accent" opacity="0.9" d="M44.0 119.5L47.0 117.0L50.1 115.1L53.1 113.2L56.1 111.5L59.1 109.8L62.2 108.1L65.2 106.5L68.2 105.0L71.3 103.5L74.3 102.1L77.3 100.7L80.4 99.5L83.4 98.3L86.4 97.3L89.4 96.4L92.5 95.7L95.5 95.2L98.5 95.0L101.6 95.1L104.6 95.6L107.6 96.4L110.7 97.7L113.7 99.4L116.7 101.6L119.7 104.2L122.8 107.2L125.8 110.6L128.8 114.2L131.9 117.9L134.9 121.7L137.9 125.4L140.9 128.9L144.0 132.2L147.0 135.2L150.0 138.0L153.1 140.5L156.1 142.7L159.1 144.6L162.2 146.3L165.2 147.8L168.2 149.2L171.2 150.3L174.3 151.3L177.3 152.2L180.3 152.9L183.4 153.6L186.4 154.1L189.4 154.6L192.4 154.9L195.5 155.2L198.5 155.5L201.5 155.6L204.6 155.6L207.6 155.6L210.6 155.4L213.7 155.2L216.7 154.7L219.7 154.2L222.7 153.4L225.8 152.4L228.8 151.2L231.8 149.6L234.9 147.7L237.9 145.4L240.9 142.6L244.0 139.4L247.0 135.6L250.0 131.2L253.0 126.2L256.1 120.7L259.1 114.8L262.1 108.4L265.2 101.8L268.2 95.1L271.2 88.4L274.2 81.9L277.3 75.8L280.3 70.2L283.3 65.0L286.4 60.5L289.4 56.5L292.4 53.1L295.5 50.2L298.5 47.8L301.5 45.9L304.5 44.3L307.6 43.1L310.6 42.2L313.6 41.6L316.7 41.2L319.7 41.0L322.7 41.0L325.8 41.2L328.8 41.5L331.8 41.9L334.8 42.5L337.9 43.2L340.9 44.0L343.9 44.9L347.0 45.9L350.0 47.0L353.0 48.3L356.0 49.7L359.1 51.2L362.1 52.9L365.1 54.8L368.2 56.9L371.2 59.3L374.2 61.9L377.3 64.8L380.3 68.0L383.3 71.6L386.3 75.6L389.4 80.0L392.4 84.7L395.4 89.9L398.5 95.3L401.5 101.1L404.5 107.0L407.6 112.9L410.6 118.8L413.6 124.5L416.6 129.9L419.7 134.8L422.7 139.3L425.7 143.2L428.8 146.6L431.8 149.5L434.8 151.9L437.8 153.8L440.9 155.2L443.9 156.3L446.9 157.1L450.0 157.5L453.0 157.8L456.0 157.8L459.1 157.6L462.1 157.3L465.1 156.8L468.1 156.2L471.2 155.5L474.2 154.7L477.2 153.8L480.3 152.8L483.3 151.8L486.3 150.7L489.3 149.5L492.4 148.3L495.4 147.0L498.4 145.7L501.5 144.3L504.5 142.8L507.5 141.3L510.6 139.8L513.6 138.2L516.6 136.5L519.6 134.8L522.7 133.1L525.7 131.3L528.7 129.5L531.8 127.8L534.8 126.1L537.8 124.5L540.9 123.0L543.9 121.7L546.9 120.6L549.9 119.9L553.0 119.4L556.0 119.5"/>
+                <path opacity="0.39" d="M44.0 131.8L47.0 129.2L50.1 127.2L53.1 125.3L56.1 123.4L59.1 121.6L62.2 119.9L65.2 118.2L68.2 116.6L71.3 115.1L74.3 113.6L77.3 112.2L80.4 110.9L83.4 109.7L86.4 108.6L89.4 107.7L92.5 107.0L95.5 106.5L98.5 106.2L101.6 106.2L104.6 106.6L107.6 107.4L110.7 108.6L113.7 110.2L116.7 112.2L119.7 114.7L122.8 117.7L125.8 120.9L128.8 124.4L131.9 128.1L134.9 131.9L137.9 135.7L140.9 139.4L144.0 142.9L147.0 146.2L150.0 149.2L153.1 152.0L156.1 154.5L159.1 156.7L162.2 158.7L165.2 160.5L168.2 162.1L171.2 163.4L174.3 164.6L177.3 165.7L180.3 166.6L183.4 167.4L186.4 168.1L189.4 168.7L192.4 169.1L195.5 169.5L198.5 169.8L201.5 170.0L204.6 170.1L207.6 170.1L210.6 169.9L213.7 169.7L216.7 169.3L219.7 168.7L222.7 167.9L225.8 167.0L228.8 165.7L231.8 164.2L234.9 162.3L237.9 160.1L240.9 157.4L244.0 154.2L247.0 150.6L250.0 146.4L253.0 141.6L256.1 136.4L259.1 130.6L262.1 124.5L265.2 118.0L268.2 111.4L271.2 104.7L274.2 98.1L277.3 91.8L280.3 85.8L283.3 80.2L286.4 75.2L289.4 70.6L292.4 66.7L295.5 63.3L298.5 60.4L301.5 57.9L304.5 55.9L307.6 54.3L310.6 53.1L313.6 52.1L316.7 51.4L319.7 51.0L322.7 50.8L325.8 50.8L328.8 51.0L331.8 51.3L334.8 51.7L337.9 52.3L340.9 53.1L343.9 53.9L347.0 54.9L350.0 56.0L353.0 57.3L356.0 58.6L359.1 60.2L362.1 61.9L365.1 63.8L368.2 65.9L371.2 68.2L374.2 70.7L377.3 73.6L380.3 76.8L383.3 80.2L386.3 84.1L389.4 88.3L392.4 92.9L395.4 97.8L398.5 103.1L401.5 108.7L404.5 114.5L407.6 120.4L410.6 126.4L413.6 132.2L416.6 137.8L419.7 143.1L422.7 148.0L425.7 152.4L428.8 156.4L431.8 159.8L434.8 162.6L437.8 165.0L440.9 166.9L443.9 168.4L446.9 169.6L450.0 170.3L453.0 170.8L456.0 171.1L459.1 171.1L462.1 170.9L465.1 170.5L468.1 170.0L471.2 169.3L474.2 168.6L477.2 167.7L480.3 166.8L483.3 165.7L486.3 164.6L489.3 163.4L492.4 162.2L495.4 160.9L498.4 159.5L501.5 158.1L504.5 156.6L507.5 155.0L510.6 153.4L513.6 151.8L516.6 150.1L519.6 148.3L522.7 146.6L525.7 144.7L528.7 142.9L531.8 141.1L534.8 139.4L537.8 137.7L540.9 136.1L543.9 134.7L546.9 133.5L549.9 132.6L553.0 132.0L556.0 131.8"/>
+                <path opacity="0.41" d="M44.0 144.0L47.0 141.5L50.1 139.4L53.1 137.4L56.1 135.5L59.1 133.6L62.2 131.9L65.2 130.1L68.2 128.5L71.3 126.9L74.3 125.4L77.3 123.9L80.4 122.6L83.4 121.3L86.4 120.2L89.4 119.3L92.5 118.5L95.5 118.0L98.5 117.7L101.6 117.7L104.6 118.0L107.6 118.6L110.7 119.7L113.7 121.1L116.7 123.0L119.7 125.3L122.8 128.0L125.8 131.0L128.8 134.3L131.9 137.9L134.9 141.6L137.9 145.4L140.9 149.1L144.0 152.7L147.0 156.2L150.0 159.4L153.1 162.5L156.1 165.3L159.1 167.8L162.2 170.1L165.2 172.1L168.2 174.0L171.2 175.6L174.3 177.1L177.3 178.3L180.3 179.4L183.4 180.4L186.4 181.3L189.4 182.0L192.4 182.6L195.5 183.1L198.5 183.5L201.5 183.7L204.6 183.9L207.6 183.9L210.6 183.8L213.7 183.6L216.7 183.2L219.7 182.7L222.7 182.0L225.8 181.0L228.8 179.8L231.8 178.4L234.9 176.6L237.9 174.4L240.9 171.9L244.0 169.0L247.0 165.5L250.0 161.6L253.0 157.2L256.1 152.3L259.1 147.0L262.1 141.2L265.2 135.1L268.2 128.7L271.2 122.2L274.2 115.7L277.3 109.3L280.3 103.2L283.3 97.3L286.4 91.9L289.4 86.9L292.4 82.4L295.5 78.5L298.5 75.0L301.5 72.1L304.5 69.5L307.6 67.5L310.6 65.8L313.6 64.4L316.7 63.4L319.7 62.6L322.7 62.1L325.8 61.9L328.8 61.8L331.8 61.9L334.8 62.2L337.9 62.7L340.9 63.3L343.9 64.0L347.0 64.9L350.0 66.0L353.0 67.2L356.0 68.5L359.1 70.0L362.1 71.6L365.1 73.5L368.2 75.5L371.2 77.7L374.2 80.2L377.3 82.9L380.3 85.9L383.3 89.2L386.3 92.9L389.4 96.8L392.4 101.2L395.4 105.8L398.5 110.8L401.5 116.1L404.5 121.7L407.6 127.4L410.6 133.2L413.6 139.0L416.6 144.7L419.7 150.2L422.7 155.4L425.7 160.3L428.8 164.6L431.8 168.5L434.8 172.0L437.8 174.9L440.9 177.3L443.9 179.3L446.9 180.8L450.0 182.0L453.0 182.9L456.0 183.4L459.1 183.6L462.1 183.7L465.1 183.5L468.1 183.1L471.2 182.6L474.2 182.0L477.2 181.2L480.3 180.3L483.3 179.3L486.3 178.2L489.3 177.0L492.4 175.8L495.4 174.5L498.4 173.1L501.5 171.6L504.5 170.1L507.5 168.6L510.6 166.9L513.6 165.3L516.6 163.5L519.6 161.8L522.7 160.0L525.7 158.1L528.7 156.3L531.8 154.4L534.8 152.6L537.8 150.9L540.9 149.2L543.9 147.7L546.9 146.4L549.9 145.3L553.0 144.5L556.0 144.0"/>
+                <path opacity="0.44" d="M44.0 156.3L47.0 153.8L50.1 151.6L53.1 149.6L56.1 147.7L59.1 145.8L62.2 144.0L65.2 142.3L68.2 140.6L71.3 139.0L74.3 137.4L77.3 135.9L80.4 134.6L83.4 133.3L86.4 132.2L89.4 131.2L92.5 130.4L95.5 129.8L98.5 129.5L101.6 129.4L104.6 129.6L107.6 130.1L110.7 130.9L113.7 132.2L116.7 133.8L119.7 135.8L122.8 138.2L125.8 141.0L128.8 144.0L131.9 147.3L134.9 150.8L137.9 154.4L140.9 158.0L144.0 161.6L147.0 165.2L150.0 168.6L153.1 171.8L156.1 174.8L159.1 177.6L162.2 180.2L165.2 182.5L168.2 184.7L171.2 186.6L174.3 188.3L177.3 189.8L180.3 191.2L183.4 192.4L186.4 193.4L189.4 194.3L192.4 195.1L195.5 195.7L198.5 196.2L201.5 196.6L204.6 196.9L207.6 197.0L210.6 197.0L213.7 196.8L216.7 196.5L219.7 196.1L222.7 195.4L225.8 194.6L228.8 193.5L231.8 192.1L234.9 190.5L237.9 188.5L240.9 186.2L244.0 183.5L247.0 180.5L250.0 176.9L253.0 173.0L256.1 168.5L259.1 163.7L262.1 158.4L265.2 152.8L268.2 146.9L271.2 140.8L274.2 134.6L277.3 128.4L280.3 122.3L283.3 116.3L286.4 110.7L289.4 105.4L292.4 100.5L295.5 96.1L298.5 92.1L301.5 88.5L304.5 85.5L307.6 82.8L310.6 80.6L313.6 78.8L316.7 77.3L319.7 76.1L322.7 75.2L325.8 74.6L328.8 74.2L331.8 74.1L334.8 74.1L337.9 74.4L340.9 74.8L343.9 75.4L347.0 76.1L350.0 77.0L353.0 78.1L356.0 79.3L359.1 80.6L362.1 82.2L365.1 83.9L368.2 85.8L371.2 87.9L374.2 90.2L377.3 92.7L380.3 95.5L383.3 98.6L386.3 102.0L389.4 105.6L392.4 109.6L395.4 113.9L398.5 118.5L401.5 123.4L404.5 128.5L407.6 133.9L410.6 139.4L413.6 145.1L416.6 150.7L419.7 156.2L422.7 161.6L425.7 166.7L428.8 171.4L431.8 175.8L434.8 179.7L437.8 183.1L440.9 186.1L443.9 188.6L446.9 190.7L450.0 192.4L453.0 193.7L456.0 194.6L459.1 195.2L462.1 195.6L465.1 195.6L468.1 195.5L471.2 195.2L474.2 194.7L477.2 194.0L480.3 193.3L483.3 192.4L486.3 191.3L489.3 190.2L492.4 189.0L495.4 187.7L498.4 186.4L501.5 184.9L504.5 183.4L507.5 181.9L510.6 180.3L513.6 178.6L516.6 176.9L519.6 175.1L522.7 173.3L525.7 171.4L528.7 169.6L531.8 167.7L534.8 165.9L537.8 164.1L540.9 162.4L543.9 160.8L546.9 159.3L549.9 158.1L553.0 157.1L556.0 156.3"/>
+                <path opacity="0.46" d="M44.0 168.6L47.0 166.1L50.1 164.0L53.1 162.0L56.1 160.1L59.1 158.2L62.2 156.4L65.2 154.7L68.2 153.0L71.3 151.3L74.3 149.8L77.3 148.3L80.4 146.9L83.4 145.6L86.4 144.5L89.4 143.5L92.5 142.7L95.5 142.0L98.5 141.6L101.6 141.4L104.6 141.4L107.6 141.8L110.7 142.4L113.7 143.4L116.7 144.7L119.7 146.4L122.8 148.4L125.8 150.8L128.8 153.4L131.9 156.4L134.9 159.5L137.9 162.8L140.9 166.2L144.0 169.7L147.0 173.2L150.0 176.6L153.1 179.9L156.1 183.0L159.1 186.0L162.2 188.8L165.2 191.4L168.2 193.8L171.2 196.0L174.3 198.0L177.3 199.8L180.3 201.5L183.4 202.9L186.4 204.2L189.4 205.3L192.4 206.3L195.5 207.1L198.5 207.8L201.5 208.4L204.6 208.8L207.6 209.1L210.6 209.2L213.7 209.2L216.7 209.0L219.7 208.7L222.7 208.2L225.8 207.5L228.8 206.5L231.8 205.4L234.9 204.0L237.9 202.3L240.9 200.3L244.0 197.9L247.0 195.3L250.0 192.2L253.0 188.8L256.1 184.9L259.1 180.7L262.1 176.1L265.2 171.1L268.2 165.9L271.2 160.3L274.2 154.6L277.3 148.8L280.3 143.0L283.3 137.2L286.4 131.5L289.4 126.1L292.4 120.9L295.5 116.1L298.5 111.7L301.5 107.6L304.5 104.0L307.6 100.8L310.6 98.0L313.6 95.6L316.7 93.5L319.7 91.8L322.7 90.4L325.8 89.4L328.8 88.6L331.8 88.0L334.8 87.7L337.9 87.6L340.9 87.8L343.9 88.1L347.0 88.6L350.0 89.2L353.0 90.1L356.0 91.1L359.1 92.3L362.1 93.6L365.1 95.1L368.2 96.8L371.2 98.7L374.2 100.8L377.3 103.1L380.3 105.6L383.3 108.3L386.3 111.3L389.4 114.6L392.4 118.2L395.4 122.0L398.5 126.2L401.5 130.6L404.5 135.2L407.6 140.1L410.6 145.3L413.6 150.5L416.6 155.9L419.7 161.3L422.7 166.6L425.7 171.7L428.8 176.7L431.8 181.4L434.8 185.7L437.8 189.7L440.9 193.2L443.9 196.3L446.9 198.9L450.0 201.2L453.0 203.0L456.0 204.4L459.1 205.5L462.1 206.3L465.1 206.8L468.1 207.0L471.2 206.9L474.2 206.7L477.2 206.2L480.3 205.6L483.3 204.9L486.3 204.0L489.3 203.0L492.4 201.9L495.4 200.7L498.4 199.4L501.5 198.0L504.5 196.5L507.5 195.0L510.6 193.4L513.6 191.8L516.6 190.1L519.6 188.3L522.7 186.5L525.7 184.7L528.7 182.8L531.8 181.0L534.8 179.1L537.8 177.3L540.9 175.5L543.9 173.8L546.9 172.3L549.9 170.9L553.0 169.7L556.0 168.6"/>
+                <path opacity="0.48" d="M44.0 180.9L47.0 178.5L50.1 176.5L53.1 174.6L56.1 172.7L59.1 170.9L62.2 169.1L65.2 167.3L68.2 165.7L71.3 164.0L74.3 162.5L77.3 161.0L80.4 159.6L83.4 158.3L86.4 157.2L89.4 156.1L92.5 155.2L95.5 154.5L98.5 154.0L101.6 153.6L104.6 153.5L107.6 153.7L110.7 154.1L113.7 154.8L116.7 155.7L119.7 157.0L122.8 158.6L125.8 160.5L128.8 162.7L131.9 165.1L134.9 167.8L137.9 170.7L140.9 173.8L144.0 176.9L147.0 180.2L150.0 183.4L153.1 186.6L156.1 189.8L159.1 192.9L162.2 195.8L165.2 198.6L168.2 201.2L171.2 203.7L174.3 206.0L177.3 208.1L180.3 210.0L183.4 211.8L186.4 213.3L189.4 214.7L192.4 216.0L195.5 217.1L198.5 218.0L201.5 218.8L204.6 219.5L207.6 220.0L210.6 220.3L213.7 220.5L216.7 220.5L219.7 220.4L222.7 220.1L225.8 219.6L228.8 218.9L231.8 218.1L234.9 217.0L237.9 215.6L240.9 214.0L244.0 212.1L247.0 209.9L250.0 207.4L253.0 204.6L256.1 201.4L259.1 197.9L262.1 194.0L265.2 189.8L268.2 185.3L271.2 180.6L274.2 175.5L277.3 170.3L280.3 165.0L283.3 159.6L286.4 154.2L289.4 148.9L292.4 143.7L295.5 138.7L298.5 133.9L301.5 129.5L304.5 125.4L307.6 121.6L310.6 118.2L313.6 115.2L316.7 112.5L319.7 110.2L322.7 108.2L325.8 106.5L328.8 105.2L331.8 104.1L334.8 103.3L337.9 102.8L340.9 102.5L343.9 102.4L347.0 102.5L350.0 102.8L353.0 103.3L356.0 104.0L359.1 104.9L362.1 105.9L365.1 107.2L368.2 108.6L371.2 110.2L374.2 111.9L377.3 113.9L380.3 116.1L383.3 118.5L386.3 121.1L389.4 123.9L392.4 127.0L395.4 130.3L398.5 133.9L401.5 137.8L404.5 141.9L407.6 146.3L410.6 150.8L413.6 155.6L416.6 160.5L419.7 165.6L422.7 170.7L425.7 175.7L428.8 180.7L431.8 185.6L434.8 190.2L437.8 194.5L440.9 198.5L443.9 202.2L446.9 205.4L450.0 208.3L453.0 210.7L456.0 212.7L459.1 214.4L462.1 215.7L465.1 216.6L468.1 217.3L471.2 217.7L474.2 217.8L477.2 217.6L480.3 217.3L483.3 216.8L486.3 216.1L489.3 215.3L492.4 214.3L495.4 213.2L498.4 212.0L501.5 210.8L504.5 209.4L507.5 207.9L510.6 206.4L513.6 204.8L516.6 203.1L519.6 201.4L522.7 199.6L525.7 197.8L528.7 196.0L531.8 194.2L534.8 192.3L537.8 190.5L540.9 188.6L543.9 186.9L546.9 185.2L549.9 183.7L553.0 182.3L556.0 180.9"/>
+                <path opacity="0.50" d="M44.0 193.2L47.0 191.0L50.1 189.2L53.1 187.3L56.1 185.6L59.1 183.8L62.2 182.1L65.2 180.4L68.2 178.8L71.3 177.2L74.3 175.6L77.3 174.2L80.4 172.8L83.4 171.5L86.4 170.3L89.4 169.2L92.5 168.2L95.5 167.4L98.5 166.7L101.6 166.2L104.6 165.9L107.6 165.8L110.7 165.9L113.7 166.3L116.7 166.9L119.7 167.7L122.8 168.8L125.8 170.2L128.8 171.8L131.9 173.7L134.9 175.9L137.9 178.2L140.9 180.7L144.0 183.4L147.0 186.3L150.0 189.2L153.1 192.2L156.1 195.2L159.1 198.1L162.2 201.1L165.2 203.9L168.2 206.7L171.2 209.4L174.3 211.9L177.3 214.2L180.3 216.5L183.4 218.5L186.4 220.4L189.4 222.2L192.4 223.8L195.5 225.2L198.5 226.5L201.5 227.6L204.6 228.6L207.6 229.4L210.6 230.0L213.7 230.5L216.7 230.9L219.7 231.1L222.7 231.1L225.8 231.0L228.8 230.6L231.8 230.1L234.9 229.4L237.9 228.5L240.9 227.4L244.0 226.0L247.0 224.4L250.0 222.5L253.0 220.4L256.1 217.9L259.1 215.2L262.1 212.2L265.2 208.8L268.2 205.2L271.2 201.3L274.2 197.1L277.3 192.7L280.3 188.1L283.3 183.3L286.4 178.4L289.4 173.4L292.4 168.5L295.5 163.6L298.5 158.7L301.5 154.1L304.5 149.6L307.6 145.4L310.6 141.5L313.6 137.8L316.7 134.5L319.7 131.5L322.7 128.8L325.8 126.4L328.8 124.4L331.8 122.7L334.8 121.2L337.9 120.1L340.9 119.2L343.9 118.5L347.0 118.1L350.0 117.9L353.0 118.0L356.0 118.2L359.1 118.7L362.1 119.3L365.1 120.1L368.2 121.1L371.2 122.3L374.2 123.7L377.3 125.3L380.3 127.0L383.3 129.0L386.3 131.1L389.4 133.5L392.4 136.0L395.4 138.8L398.5 141.9L401.5 145.1L404.5 148.6L407.6 152.4L410.6 156.4L413.6 160.5L416.6 164.9L419.7 169.5L422.7 174.2L425.7 179.0L428.8 183.8L431.8 188.6L434.8 193.3L437.8 197.8L440.9 202.2L443.9 206.3L446.9 210.0L450.0 213.5L453.0 216.6L456.0 219.3L459.1 221.6L462.1 223.5L465.1 225.1L468.1 226.3L471.2 227.2L474.2 227.8L477.2 228.1L480.3 228.1L483.3 228.0L486.3 227.6L489.3 227.0L492.4 226.3L495.4 225.4L498.4 224.4L501.5 223.2L504.5 222.0L507.5 220.6L510.6 219.2L513.6 217.6L516.6 216.0L519.6 214.4L522.7 212.7L525.7 210.9L528.7 209.1L531.8 207.3L534.8 205.4L537.8 203.6L540.9 201.7L543.9 199.9L546.9 198.2L549.9 196.5L553.0 194.9L556.0 193.2"/>
+                <path opacity="0.52" d="M44.0 205.5L47.0 203.6L50.1 202.0L53.1 200.4L56.1 198.7L59.1 197.1L62.2 195.5L65.2 193.9L68.2 192.3L71.3 190.8L74.3 189.3L77.3 187.8L80.4 186.4L83.4 185.1L86.4 183.8L89.4 182.7L92.5 181.6L95.5 180.6L98.5 179.8L101.6 179.1L104.6 178.6L107.6 178.2L110.7 178.0L113.7 177.9L116.7 178.1L119.7 178.5L122.8 179.1L125.8 179.9L128.8 180.9L131.9 182.2L134.9 183.7L137.9 185.4L140.9 187.3L144.0 189.4L147.0 191.7L150.0 194.1L153.1 196.6L156.1 199.3L159.1 202.0L162.2 204.7L165.2 207.5L168.2 210.2L171.2 212.9L174.3 215.6L177.3 218.2L180.3 220.6L183.4 223.0L186.4 225.2L189.4 227.3L192.4 229.3L195.5 231.2L198.5 232.9L201.5 234.4L204.6 235.8L207.6 237.0L210.6 238.1L213.7 239.1L216.7 239.9L219.7 240.5L222.7 241.0L225.8 241.3L228.8 241.5L231.8 241.5L234.9 241.3L237.9 241.0L240.9 240.4L244.0 239.7L247.0 238.7L250.0 237.5L253.0 236.1L256.1 234.5L259.1 232.6L262.1 230.4L265.2 228.0L268.2 225.3L271.2 222.3L274.2 219.1L277.3 215.6L280.3 211.8L283.3 207.9L286.4 203.7L289.4 199.3L292.4 194.9L295.5 190.3L298.5 185.7L301.5 181.1L304.5 176.5L307.6 172.1L310.6 167.7L313.6 163.6L316.7 159.7L319.7 156.0L322.7 152.6L325.8 149.4L328.8 146.6L331.8 144.0L334.8 141.8L337.9 139.8L340.9 138.2L343.9 136.8L347.0 135.7L350.0 134.8L353.0 134.2L356.0 133.9L359.1 133.7L362.1 133.8L365.1 134.1L368.2 134.5L371.2 135.2L374.2 136.1L377.3 137.2L380.3 138.4L383.3 139.8L386.3 141.5L389.4 143.3L392.4 145.3L395.4 147.6L398.5 150.0L401.5 152.7L404.5 155.6L407.6 158.7L410.6 162.0L413.6 165.5L416.6 169.3L419.7 173.3L422.7 177.5L425.7 181.8L428.8 186.2L431.8 190.8L434.8 195.4L437.8 199.9L440.9 204.4L443.9 208.8L446.9 213.0L450.0 217.0L453.0 220.6L456.0 224.0L459.1 227.0L462.1 229.6L465.1 231.9L468.1 233.8L471.2 235.3L474.2 236.5L477.2 237.4L480.3 238.0L483.3 238.3L486.3 238.3L489.3 238.1L492.4 237.7L495.4 237.0L498.4 236.3L501.5 235.3L504.5 234.3L507.5 233.1L510.6 231.7L513.6 230.3L516.6 228.8L519.6 227.3L522.7 225.6L525.7 223.9L528.7 222.2L531.8 220.3L534.8 218.5L537.8 216.6L540.9 214.8L543.9 212.9L546.9 211.1L549.9 209.2L553.0 207.5L556.0 205.5"/>
+                <path opacity="0.54" d="M44.0 217.8L47.0 216.3L50.1 215.0L53.1 213.7L56.1 212.3L59.1 210.8L62.2 209.4L65.2 207.9L68.2 206.4L71.3 204.9L74.3 203.4L77.3 202.0L80.4 200.6L83.4 199.2L86.4 197.9L89.4 196.6L92.5 195.4L95.5 194.3L98.5 193.2L101.6 192.3L104.6 191.5L107.6 190.8L110.7 190.2L113.7 189.8L116.7 189.5L119.7 189.4L122.8 189.4L125.8 189.6L128.8 190.1L131.9 190.7L134.9 191.5L137.9 192.5L140.9 193.7L144.0 195.0L147.0 196.6L150.0 198.4L153.1 200.3L156.1 202.4L159.1 204.7L162.2 207.0L165.2 209.5L168.2 212.0L171.2 214.6L174.3 217.2L177.3 219.9L180.3 222.5L183.4 225.1L186.4 227.6L189.4 230.1L192.4 232.5L195.5 234.8L198.5 237.0L201.5 239.0L204.6 241.0L207.6 242.8L210.6 244.5L213.7 246.0L216.7 247.4L219.7 248.6L222.7 249.7L225.8 250.7L228.8 251.5L231.8 252.1L234.9 252.6L237.9 252.9L240.9 253.0L244.0 253.0L247.0 252.8L250.0 252.4L253.0 251.8L256.1 250.9L259.1 249.9L262.1 248.6L265.2 247.1L268.2 245.4L271.2 243.4L274.2 241.1L277.3 238.6L280.3 235.8L283.3 232.8L286.4 229.5L289.4 226.0L292.4 222.2L295.5 218.2L298.5 214.1L301.5 209.8L304.5 205.4L307.6 201.0L310.6 196.5L313.6 192.1L316.7 187.7L319.7 183.5L322.7 179.4L325.8 175.5L328.8 171.8L331.8 168.4L334.8 165.2L337.9 162.3L340.9 159.7L343.9 157.4L347.0 155.4L350.0 153.7L353.0 152.2L356.0 151.0L359.1 150.1L362.1 149.5L365.1 149.0L368.2 148.9L371.2 148.9L374.2 149.1L377.3 149.6L380.3 150.3L383.3 151.1L386.3 152.2L389.4 153.5L392.4 154.9L395.4 156.6L398.5 158.4L401.5 160.5L404.5 162.7L407.6 165.2L410.6 167.9L413.6 170.8L416.6 174.0L419.7 177.3L422.7 180.9L425.7 184.7L428.8 188.6L431.8 192.8L434.8 197.0L437.8 201.4L440.9 205.8L443.9 210.3L446.9 214.7L450.0 219.0L453.0 223.1L456.0 227.0L459.1 230.7L462.1 234.0L465.1 237.0L468.1 239.7L471.2 242.0L474.2 243.9L477.2 245.5L480.3 246.7L483.3 247.6L486.3 248.1L489.3 248.4L492.4 248.4L495.4 248.2L498.4 247.7L501.5 247.1L504.5 246.2L507.5 245.2L510.6 244.1L513.6 242.9L516.6 241.5L519.6 240.0L522.7 238.5L525.7 236.8L528.7 235.1L531.8 233.3L534.8 231.5L537.8 229.7L540.9 227.8L543.9 225.9L546.9 223.9L549.9 222.0L553.0 220.0L556.0 217.8"/>
+                <path opacity="0.55" d="M44.0 230.1L47.0 229.2L50.1 228.2L53.1 227.2L56.1 226.1L59.1 224.9L62.2 223.7L65.2 222.3L68.2 221.0L71.3 219.6L74.3 218.1L77.3 216.7L80.4 215.3L83.4 213.8L86.4 212.4L89.4 211.0L92.5 209.6L95.5 208.3L98.5 207.0L101.6 205.8L104.6 204.7L107.6 203.6L110.7 202.6L113.7 201.8L116.7 201.0L119.7 200.4L122.8 199.9L125.8 199.5L128.8 199.3L131.9 199.2L134.9 199.3L137.9 199.6L140.9 200.0L144.0 200.7L147.0 201.5L150.0 202.5L153.1 203.7L156.1 205.1L159.1 206.7L162.2 208.5L165.2 210.5L168.2 212.6L171.2 214.9L174.3 217.3L177.3 219.8L180.3 222.4L183.4 225.1L186.4 227.8L189.4 230.6L192.4 233.3L195.5 236.1L198.5 238.8L201.5 241.4L204.6 244.0L207.6 246.5L210.6 248.9L213.7 251.1L216.7 253.3L219.7 255.3L222.7 257.2L225.8 258.9L228.8 260.5L231.8 261.9L234.9 263.2L237.9 264.3L240.9 265.2L244.0 266.0L247.0 266.6L250.0 267.0L253.0 267.3L256.1 267.3L259.1 267.1L262.1 266.8L265.2 266.2L268.2 265.4L271.2 264.3L274.2 263.0L277.3 261.5L280.3 259.7L283.3 257.6L286.4 255.2L289.4 252.6L292.4 249.7L295.5 246.5L298.5 243.1L301.5 239.4L304.5 235.5L307.6 231.3L310.6 227.0L313.6 222.6L316.7 218.0L319.7 213.5L322.7 208.9L325.8 204.3L328.8 199.9L331.8 195.6L334.8 191.5L337.9 187.5L340.9 183.9L343.9 180.5L347.0 177.4L350.0 174.6L353.0 172.1L356.0 169.9L359.1 168.0L362.1 166.4L365.1 165.1L368.2 164.1L371.2 163.4L374.2 162.9L377.3 162.6L380.3 162.6L383.3 162.8L386.3 163.3L389.4 163.9L392.4 164.8L395.4 165.9L398.5 167.1L401.5 168.6L404.5 170.3L407.6 172.2L410.6 174.3L413.6 176.6L416.6 179.1L419.7 181.8L422.7 184.8L425.7 188.0L428.8 191.4L431.8 195.0L434.8 198.8L437.8 202.9L440.9 207.0L443.9 211.3L446.9 215.7L450.0 220.1L453.0 224.5L456.0 228.8L459.1 232.9L462.1 236.9L465.1 240.6L468.1 244.1L471.2 247.2L474.2 249.9L477.2 252.3L480.3 254.2L483.3 255.8L486.3 257.1L489.3 257.9L492.4 258.5L495.4 258.7L498.4 258.7L501.5 258.4L504.5 257.9L507.5 257.2L510.6 256.3L513.6 255.2L516.6 254.0L519.6 252.7L522.7 251.2L525.7 249.6L528.7 248.0L531.8 246.3L534.8 244.5L537.8 242.6L540.9 240.7L543.9 238.7L546.9 236.7L549.9 234.7L553.0 232.6L556.0 230.1"/>
+                <path opacity="0.57" d="M44.0 242.4L47.0 242.1L50.1 241.6L53.1 241.0L56.1 240.2L59.1 239.4L62.2 238.4L65.2 237.3L68.2 236.1L71.3 234.8L74.3 233.4L77.3 232.0L80.4 230.5L83.4 229.0L86.4 227.4L89.4 225.9L92.5 224.3L95.5 222.7L98.5 221.2L101.6 219.6L104.6 218.1L107.6 216.7L110.7 215.3L113.7 213.9L116.7 212.7L119.7 211.5L122.8 210.4L125.8 209.5L128.8 208.6L131.9 207.9L134.9 207.3L137.9 206.9L140.9 206.6L144.0 206.5L147.0 206.5L150.0 206.8L153.1 207.2L156.1 207.9L159.1 208.8L162.2 209.9L165.2 211.2L168.2 212.8L171.2 214.5L174.3 216.5L177.3 218.7L180.3 221.1L183.4 223.7L186.4 226.4L189.4 229.3L192.4 232.3L195.5 235.4L198.5 238.6L201.5 241.8L204.6 245.0L207.6 248.2L210.6 251.4L213.7 254.5L216.7 257.6L219.7 260.5L222.7 263.3L225.8 266.0L228.8 268.5L231.8 270.9L234.9 273.1L237.9 275.1L240.9 277.0L244.0 278.7L247.0 280.2L250.0 281.5L253.0 282.6L256.1 283.5L259.1 284.2L262.1 284.7L265.2 285.0L268.2 285.1L271.2 284.9L274.2 284.5L277.3 283.9L280.3 283.0L283.3 281.9L286.4 280.4L289.4 278.7L292.4 276.7L295.5 274.3L298.5 271.7L301.5 268.7L304.5 265.5L307.6 261.9L310.6 258.0L313.6 253.9L316.7 249.5L319.7 244.8L322.7 240.0L325.8 235.1L328.8 230.1L331.8 225.1L334.8 220.1L337.9 215.2L340.9 210.5L343.9 205.9L347.0 201.6L350.0 197.6L353.0 193.9L356.0 190.5L359.1 187.4L362.1 184.7L365.1 182.4L368.2 180.3L371.2 178.7L374.2 177.3L377.3 176.2L380.3 175.4L383.3 174.9L386.3 174.7L389.4 174.7L392.4 175.0L395.4 175.5L398.5 176.2L401.5 177.1L404.5 178.2L407.6 179.6L410.6 181.1L413.6 182.9L416.6 184.8L419.7 187.0L422.7 189.4L425.7 192.1L428.8 194.9L431.8 198.0L434.8 201.3L437.8 204.9L440.9 208.6L443.9 212.6L446.9 216.7L450.0 221.0L453.0 225.4L456.0 229.9L459.1 234.4L462.1 238.8L465.1 243.1L468.1 247.1L471.2 251.0L474.2 254.5L477.2 257.7L480.3 260.5L483.3 263.0L486.3 265.0L489.3 266.6L492.4 267.8L495.4 268.6L498.4 269.1L501.5 269.3L504.5 269.2L507.5 268.8L510.6 268.2L513.6 267.4L516.6 266.3L519.6 265.2L522.7 263.8L525.7 262.4L528.7 260.8L531.8 259.1L534.8 257.4L537.8 255.5L540.9 253.6L543.9 251.6L546.9 249.5L549.9 247.4L553.0 245.1L556.0 242.4"/>
+                <path class="is-accent" opacity="0.9" d="M44.0 254.7L47.0 255.0L50.1 255.1L53.1 254.9L56.1 254.6L59.1 254.1L62.2 253.4L65.2 252.5L68.2 251.6L71.3 250.4L74.3 249.1L77.3 247.7L80.4 246.2L83.4 244.6L86.4 242.9L89.4 241.2L92.5 239.4L95.5 237.5L98.5 235.6L101.6 233.7L104.6 231.9L107.6 230.0L110.7 228.1L113.7 226.3L116.7 224.5L119.7 222.8L122.8 221.2L125.8 219.6L128.8 218.2L131.9 216.8L134.9 215.6L137.9 214.5L140.9 213.5L144.0 212.7L147.0 212.1L150.0 211.6L153.1 211.3L156.1 211.3L159.1 211.4L162.2 211.8L165.2 212.4L168.2 213.3L171.2 214.5L174.3 215.9L177.3 217.6L180.3 219.6L183.4 221.9L186.4 224.4L189.4 227.2L192.4 230.3L195.5 233.5L198.5 237.0L201.5 240.7L204.6 244.5L207.6 248.4L210.6 252.3L213.7 256.3L216.7 260.3L219.7 264.3L222.7 268.1L225.8 271.9L228.8 275.5L231.8 279.0L234.9 282.3L237.9 285.4L240.9 288.3L244.0 291.0L247.0 293.4L250.0 295.7L253.0 297.7L256.1 299.5L259.1 301.1L262.1 302.4L265.2 303.5L268.2 304.4L271.2 305.1L274.2 305.5L277.3 305.7L280.3 305.6L283.3 305.2L286.4 304.6L289.4 303.7L292.4 302.5L295.5 301.0L298.5 299.2L301.5 297.0L304.5 294.5L307.6 291.6L310.6 288.3L313.6 284.7L316.7 280.7L319.7 276.3L322.7 271.7L325.8 266.7L328.8 261.4L331.8 256.0L334.8 250.4L337.9 244.7L340.9 239.0L343.9 233.4L347.0 227.9L350.0 222.5L353.0 217.5L356.0 212.8L359.1 208.4L362.1 204.4L365.1 200.8L368.2 197.6L371.2 194.8L374.2 192.4L377.3 190.4L380.3 188.8L383.3 187.5L386.3 186.5L389.4 185.9L392.4 185.5L395.4 185.4L398.5 185.6L401.5 186.0L404.5 186.6L407.6 187.5L410.6 188.5L413.6 189.8L416.6 191.3L419.7 193.0L422.7 195.0L425.7 197.1L428.8 199.5L431.8 202.1L434.8 204.9L437.8 207.9L440.9 211.2L443.9 214.8L446.9 218.6L450.0 222.6L453.0 226.8L456.0 231.1L459.1 235.7L462.1 240.2L465.1 244.9L468.1 249.4L471.2 253.9L474.2 258.1L477.2 262.1L480.3 265.8L483.3 269.0L486.3 271.9L489.3 274.3L492.4 276.3L495.4 277.9L498.4 279.0L501.5 279.7L504.5 280.1L507.5 280.1L510.6 279.9L513.6 279.3L516.6 278.5L519.6 277.6L522.7 276.4L525.7 275.0L528.7 273.5L531.8 271.9L534.8 270.2L537.8 268.3L540.9 266.4L543.9 264.3L546.9 262.2L549.9 260.0L553.0 257.6L556.0 254.7"/>
+                <path opacity="0.59" d="M44.0 267.0L47.0 268.0L50.1 268.5L53.1 268.9L56.1 269.0L59.1 268.9L62.2 268.6L65.2 268.0L68.2 267.3L71.3 266.4L74.3 265.2L77.3 263.9L80.4 262.4L83.4 260.7L86.4 258.9L89.4 256.9L92.5 254.9L95.5 252.7L98.5 250.5L101.6 248.2L104.6 245.8L107.6 243.5L110.7 241.2L113.7 238.8L116.7 236.5L119.7 234.3L122.8 232.1L125.8 230.0L128.8 228.0L131.9 226.1L134.9 224.3L137.9 222.6L140.9 221.0L144.0 219.6L147.0 218.3L150.0 217.2L153.1 216.3L156.1 215.6L159.1 215.1L162.2 214.8L165.2 214.8L168.2 215.0L171.2 215.5L174.3 216.3L177.3 217.5L180.3 218.9L183.4 220.7L186.4 222.9L189.4 225.4L192.4 228.2L195.5 231.5L198.5 235.0L201.5 238.9L204.6 243.1L207.6 247.5L210.6 252.2L213.7 257.0L216.7 261.9L219.7 266.9L222.7 271.8L225.8 276.8L228.8 281.6L231.8 286.3L234.9 290.8L237.9 295.1L240.9 299.1L244.0 302.9L247.0 306.4L250.0 309.7L253.0 312.6L256.1 315.3L259.1 317.7L262.1 319.8L265.2 321.7L268.2 323.3L271.2 324.7L274.2 325.8L277.3 326.6L280.3 327.2L283.3 327.5L286.4 327.6L289.4 327.3L292.4 326.8L295.5 326.0L298.5 324.9L301.5 323.5L304.5 321.7L307.6 319.5L310.6 316.9L313.6 313.9L316.7 310.5L319.7 306.7L322.7 302.4L325.8 297.7L328.8 292.6L331.8 287.1L334.8 281.2L337.9 275.0L340.9 268.6L343.9 262.1L347.0 255.6L350.0 249.1L353.0 242.7L356.0 236.6L359.1 230.8L362.1 225.4L365.1 220.4L368.2 215.8L371.2 211.8L374.2 208.2L377.3 205.2L380.3 202.6L383.3 200.4L386.3 198.7L389.4 197.3L392.4 196.3L395.4 195.7L398.5 195.3L401.5 195.3L404.5 195.5L407.6 195.9L410.6 196.6L413.6 197.5L416.6 198.6L419.7 200.0L422.7 201.5L425.7 203.2L428.8 205.2L431.8 207.3L434.8 209.7L437.8 212.3L440.9 215.2L443.9 218.3L446.9 221.6L450.0 225.2L453.0 229.1L456.0 233.2L459.1 237.5L462.1 242.1L465.1 246.8L468.1 251.5L471.2 256.3L474.2 261.1L477.2 265.7L480.3 270.1L483.3 274.2L486.3 278.0L489.3 281.3L492.4 284.1L495.4 286.4L498.4 288.3L501.5 289.7L504.5 290.6L507.5 291.2L510.6 291.3L513.6 291.1L516.6 290.6L519.6 289.8L522.7 288.8L525.7 287.6L528.7 286.2L531.8 284.6L534.8 282.9L537.8 281.1L540.9 279.1L543.9 277.1L546.9 274.9L549.9 272.6L553.0 270.1L556.0 267.0"/>
+                <path opacity="0.59" d="M44.0 279.3L47.0 280.9L50.1 281.9L53.1 282.8L56.1 283.3L59.1 283.6L62.2 283.7L65.2 283.5L68.2 283.1L71.3 282.4L74.3 281.5L77.3 280.2L80.4 278.8L83.4 277.1L86.4 275.1L89.4 273.0L92.5 270.7L95.5 268.2L98.5 265.6L101.6 262.8L104.6 260.1L107.6 257.2L110.7 254.4L113.7 251.5L116.7 248.7L119.7 246.0L122.8 243.2L125.8 240.6L128.8 238.1L131.9 235.7L134.9 233.3L137.9 231.2L140.9 229.1L144.0 227.2L147.0 225.4L150.0 223.8L153.1 222.4L156.1 221.2L159.1 220.1L162.2 219.3L165.2 218.7L168.2 218.4L171.2 218.3L174.3 218.5L177.3 219.0L180.3 219.9L183.4 221.2L186.4 222.8L189.4 224.8L192.4 227.3L195.5 230.2L198.5 233.6L201.5 237.5L204.6 241.8L207.6 246.5L210.6 251.6L213.7 257.0L216.7 262.7L219.7 268.6L222.7 274.7L225.8 280.8L228.8 286.8L231.8 292.8L234.9 298.6L237.9 304.2L240.9 309.5L244.0 314.4L247.0 319.1L250.0 323.3L253.0 327.3L256.1 330.8L259.1 334.0L262.1 336.9L265.2 339.5L268.2 341.7L271.2 343.6L274.2 345.3L277.3 346.6L280.3 347.7L283.3 348.6L286.4 349.1L289.4 349.4L292.4 349.4L295.5 349.2L298.5 348.7L301.5 347.8L304.5 346.6L307.6 345.1L310.6 343.2L313.6 340.9L316.7 338.2L319.7 335.0L322.7 331.3L325.8 327.1L328.8 322.4L331.8 317.1L334.8 311.4L337.9 305.1L340.9 298.4L343.9 291.4L347.0 284.1L350.0 276.6L353.0 269.1L356.0 261.6L359.1 254.4L362.1 247.5L365.1 241.0L368.2 235.0L371.2 229.6L374.2 224.8L377.3 220.5L380.3 216.9L383.3 213.8L386.3 211.2L389.4 209.2L392.4 207.5L395.4 206.3L398.5 205.5L401.5 205.0L404.5 204.9L407.6 205.0L410.6 205.3L413.6 205.9L416.6 206.7L419.7 207.8L422.7 209.0L425.7 210.4L428.8 212.1L431.8 213.9L434.8 215.9L437.8 218.1L440.9 220.6L443.9 223.3L446.9 226.2L450.0 229.4L453.0 232.9L456.0 236.6L459.1 240.6L462.1 244.9L465.1 249.4L468.1 254.1L471.2 259.1L474.2 264.1L477.2 269.1L480.3 274.1L483.3 278.8L486.3 283.4L489.3 287.5L492.4 291.2L495.4 294.4L498.4 297.1L501.5 299.2L504.5 300.8L507.5 301.9L510.6 302.5L513.6 302.7L516.6 302.5L519.6 301.9L522.7 301.1L525.7 300.0L528.7 298.7L531.8 297.2L534.8 295.6L537.8 293.7L540.9 291.8L543.9 289.7L546.9 287.5L549.9 285.1L553.0 282.5L556.0 279.3"/>
+                <path opacity="0.60" d="M44.0 291.6L47.0 293.7L50.1 295.2L53.1 296.5L56.1 297.4L59.1 298.2L62.2 298.7L65.2 298.9L68.2 298.8L71.3 298.4L74.3 297.7L77.3 296.6L80.4 295.3L83.4 293.6L86.4 291.6L89.4 289.3L92.5 286.7L95.5 283.9L98.5 280.9L101.6 277.8L104.6 274.5L107.6 271.2L110.7 267.8L113.7 264.4L116.7 261.1L119.7 257.8L122.8 254.6L125.8 251.5L128.8 248.5L131.9 245.6L134.9 242.9L137.9 240.3L140.9 237.9L144.0 235.6L147.0 233.5L150.0 231.5L153.1 229.7L156.1 228.1L159.1 226.6L162.2 225.4L165.2 224.3L168.2 223.5L171.2 223.0L174.3 222.7L177.3 222.7L180.3 223.0L183.4 223.7L186.4 224.8L189.4 226.3L192.4 228.3L195.5 230.7L198.5 233.7L201.5 237.2L204.6 241.4L207.6 246.0L210.6 251.3L213.7 257.1L216.7 263.3L219.7 270.0L222.7 276.9L225.8 284.1L228.8 291.4L231.8 298.7L234.9 305.8L237.9 312.7L240.9 319.3L244.0 325.6L247.0 331.4L250.0 336.7L253.0 341.6L256.1 346.0L259.1 350.0L262.1 353.6L265.2 356.7L268.2 359.5L271.2 361.9L274.2 364.0L277.3 365.7L280.3 367.2L283.3 368.4L286.4 369.3L289.4 370.0L292.4 370.4L295.5 370.5L298.5 370.4L301.5 370.0L304.5 369.3L307.6 368.3L310.6 367.0L313.6 365.3L316.7 363.2L319.7 360.6L322.7 357.6L325.8 354.0L328.8 349.9L331.8 345.2L334.8 339.9L337.9 333.9L340.9 327.3L343.9 320.2L347.0 312.5L350.0 304.4L353.0 296.0L356.0 287.4L359.1 278.9L362.1 270.6L365.1 262.6L368.2 255.1L371.2 248.2L374.2 242.0L377.3 236.5L380.3 231.7L383.3 227.6L386.3 224.1L389.4 221.3L392.4 219.1L395.4 217.4L398.5 216.1L401.5 215.2L404.5 214.7L407.6 214.5L410.6 214.7L413.6 215.0L416.6 215.6L419.7 216.5L422.7 217.5L425.7 218.7L428.8 220.1L431.8 221.6L434.8 223.4L437.8 225.3L440.9 227.5L443.9 229.8L446.9 232.4L450.0 235.2L453.0 238.2L456.0 241.5L459.1 245.2L462.1 249.1L465.1 253.3L468.1 257.8L471.2 262.6L474.2 267.6L477.2 272.7L480.3 278.0L483.3 283.3L486.3 288.4L489.3 293.3L492.4 297.8L495.4 301.8L498.4 305.3L501.5 308.2L504.5 310.5L507.5 312.2L510.6 313.4L513.6 314.0L516.6 314.2L519.6 313.9L522.7 313.3L525.7 312.4L528.7 311.2L531.8 309.8L534.8 308.1L537.8 306.3L540.9 304.4L543.9 302.3L546.9 300.0L549.9 297.6L553.0 294.9L556.0 291.6"/>
+                <path opacity="0.60" d="M44.0 303.9L47.0 306.4L50.1 308.3L53.1 309.9L56.1 311.3L59.1 312.4L62.2 313.3L65.2 313.8L68.2 314.1L71.3 314.0L74.3 313.6L77.3 312.8L80.4 311.6L83.4 310.0L86.4 308.0L89.4 305.7L92.5 302.9L95.5 299.8L98.5 296.5L101.6 292.9L104.6 289.2L107.6 285.3L110.7 281.4L113.7 277.5L116.7 273.6L119.7 269.9L122.8 266.2L125.8 262.6L128.8 259.3L131.9 256.0L134.9 253.0L137.9 250.1L140.9 247.4L144.0 244.8L147.0 242.4L150.0 240.2L153.1 238.1L156.1 236.3L159.1 234.5L162.2 233.0L165.2 231.7L168.2 230.5L171.2 229.6L174.3 228.9L177.3 228.5L180.3 228.4L183.4 228.6L186.4 229.1L189.4 230.1L192.4 231.5L195.5 233.4L198.5 235.8L201.5 238.9L204.6 242.6L207.6 247.0L210.6 252.0L213.7 257.8L216.7 264.3L219.7 271.4L222.7 279.1L225.8 287.2L228.8 295.5L231.8 304.0L234.9 312.5L237.9 320.8L240.9 328.8L244.0 336.3L247.0 343.3L250.0 349.8L253.0 355.7L256.1 360.9L259.1 365.6L262.1 369.8L265.2 373.5L268.2 376.7L271.2 379.4L274.2 381.8L277.3 383.9L280.3 385.6L283.3 387.0L286.4 388.1L289.4 389.0L292.4 389.7L295.5 390.1L298.5 390.2L301.5 390.1L304.5 389.8L307.6 389.2L310.6 388.3L313.6 387.1L316.7 385.5L319.7 383.6L322.7 381.2L325.8 378.3L328.8 374.9L331.8 370.8L334.8 366.1L337.9 360.7L340.9 354.5L343.9 347.6L347.0 340.0L350.0 331.7L353.0 322.8L356.0 313.5L359.1 303.9L362.1 294.3L365.1 284.9L368.2 276.0L371.2 267.6L374.2 259.9L377.3 253.0L380.3 247.0L383.3 241.8L386.3 237.4L389.4 233.9L392.4 231.0L395.4 228.7L398.5 227.1L401.5 225.9L404.5 225.1L407.6 224.7L410.6 224.6L413.6 224.8L416.6 225.3L419.7 225.9L422.7 226.8L425.7 227.9L428.8 229.1L431.8 230.5L434.8 232.1L437.8 233.8L440.9 235.7L443.9 237.8L446.9 240.0L450.0 242.5L453.0 245.2L456.0 248.1L459.1 251.3L462.1 254.8L465.1 258.6L468.1 262.8L471.2 267.3L474.2 272.0L477.2 277.1L480.3 282.4L483.3 287.9L486.3 293.4L489.3 298.8L492.4 304.0L495.4 308.8L498.4 313.1L501.5 316.8L504.5 319.9L507.5 322.3L510.6 324.0L513.6 325.2L516.6 325.7L519.6 325.8L522.7 325.4L525.7 324.7L528.7 323.6L531.8 322.2L534.8 320.7L537.8 318.9L540.9 316.9L543.9 314.8L546.9 312.5L549.9 310.0L553.0 307.3L556.0 303.9"/>
+                <path opacity="0.60" d="M44.0 316.1L47.0 319.0L50.1 321.2L53.1 323.2L56.1 324.8L59.1 326.3L62.2 327.5L65.2 328.4L68.2 329.0L71.3 329.3L74.3 329.2L77.3 328.7L80.4 327.7L83.4 326.3L86.4 324.4L89.4 322.0L92.5 319.2L95.5 315.9L98.5 312.2L101.6 308.2L104.6 304.0L107.6 299.6L110.7 295.2L113.7 290.8L116.7 286.4L119.7 282.1L122.8 278.0L125.8 274.1L128.8 270.4L131.9 266.8L134.9 263.5L137.9 260.4L140.9 257.5L144.0 254.8L147.0 252.2L150.0 249.9L153.1 247.7L156.1 245.6L159.1 243.8L162.2 242.1L165.2 240.5L168.2 239.2L171.2 238.0L174.3 237.1L177.3 236.3L180.3 235.8L183.4 235.6L186.4 235.7L189.4 236.2L192.4 237.0L195.5 238.4L198.5 240.2L201.5 242.7L204.6 245.8L207.6 249.7L210.6 254.4L213.7 259.9L216.7 266.3L219.7 273.5L222.7 281.6L225.8 290.3L228.8 299.5L231.8 309.1L234.9 318.8L237.9 328.5L240.9 337.8L244.0 346.7L247.0 354.9L250.0 362.5L253.0 369.4L256.1 375.5L259.1 380.9L262.1 385.6L265.2 389.7L268.2 393.2L271.2 396.3L274.2 398.9L277.3 401.1L280.3 402.9L283.3 404.5L286.4 405.7L289.4 406.7L292.4 407.5L295.5 408.1L298.5 408.4L301.5 408.5L304.5 408.4L307.6 408.1L310.6 407.5L313.6 406.7L316.7 405.5L319.7 404.1L322.7 402.2L325.8 399.9L328.8 397.1L331.8 393.8L334.8 389.8L337.9 385.1L340.9 379.6L343.9 373.2L347.0 366.0L350.0 357.8L353.0 348.9L356.0 339.2L359.1 328.9L362.1 318.4L365.1 307.7L368.2 297.4L371.2 287.5L374.2 278.3L377.3 270.0L380.3 262.7L383.3 256.4L386.3 251.1L389.4 246.7L392.4 243.2L395.4 240.5L398.5 238.4L401.5 236.9L404.5 235.9L407.6 235.4L410.6 235.2L413.6 235.2L416.6 235.6L419.7 236.2L422.7 237.0L425.7 237.9L428.8 239.1L431.8 240.3L434.8 241.8L437.8 243.3L440.9 245.1L443.9 246.9L446.9 249.0L450.0 251.2L453.0 253.6L456.0 256.2L459.1 259.0L462.1 262.1L465.1 265.5L468.1 269.3L471.2 273.3L474.2 277.8L477.2 282.6L480.3 287.7L483.3 293.2L486.3 298.8L489.3 304.5L492.4 310.2L495.4 315.6L498.4 320.6L501.5 325.1L504.5 328.9L507.5 332.1L510.6 334.4L513.6 336.1L516.6 337.1L519.6 337.5L522.7 337.4L525.7 336.8L528.7 335.9L531.8 334.6L534.8 333.1L537.8 331.3L540.9 329.4L543.9 327.3L546.9 324.9L549.9 322.4L553.0 319.6L556.0 316.1"/>
+                <path opacity="0.60" d="M44.0 328.4L47.0 331.6L50.1 334.0L53.1 336.2L56.1 338.1L59.1 339.8L62.2 341.3L65.2 342.5L68.2 343.4L71.3 344.0L74.3 344.3L77.3 344.1L80.4 343.4L83.4 342.2L86.4 340.5L89.4 338.2L92.5 335.3L95.5 331.9L98.5 328.0L101.6 323.7L104.6 319.0L107.6 314.1L110.7 309.1L113.7 304.2L116.7 299.3L119.7 294.6L122.8 290.1L125.8 285.8L128.8 281.8L131.9 278.1L134.9 274.6L137.9 271.3L140.9 268.3L144.0 265.5L147.0 262.9L150.0 260.4L153.1 258.2L156.1 256.1L159.1 254.2L162.2 252.4L165.2 250.7L168.2 249.2L171.2 247.9L174.3 246.8L177.3 245.8L180.3 245.1L183.4 244.5L186.4 244.3L189.4 244.3L192.4 244.7L195.5 245.5L198.5 246.8L201.5 248.7L204.6 251.2L207.6 254.5L210.6 258.6L213.7 263.6L216.7 269.6L219.7 276.6L222.7 284.7L225.8 293.8L228.8 303.6L231.8 314.1L234.9 324.9L237.9 335.8L240.9 346.5L244.0 356.7L247.0 366.2L250.0 374.9L253.0 382.7L256.1 389.7L259.1 395.7L262.1 400.9L265.2 405.4L268.2 409.2L271.2 412.4L274.2 415.2L277.3 417.4L280.3 419.4L283.3 420.9L286.4 422.2L289.4 423.3L292.4 424.1L295.5 424.7L298.5 425.1L301.5 425.4L304.5 425.4L307.6 425.3L310.6 424.9L313.6 424.3L316.7 423.5L319.7 422.4L322.7 421.0L325.8 419.2L328.8 417.0L331.8 414.3L334.8 411.0L337.9 407.0L340.9 402.2L343.9 396.6L347.0 390.0L350.0 382.3L353.0 373.7L356.0 364.0L359.1 353.5L362.1 342.3L365.1 330.7L368.2 319.1L371.2 307.8L374.2 297.2L377.3 287.5L380.3 278.9L383.3 271.4L386.3 265.1L389.4 260.0L392.4 255.8L395.4 252.6L398.5 250.2L401.5 248.5L404.5 247.3L407.6 246.6L410.6 246.3L413.6 246.3L416.6 246.6L419.7 247.1L422.7 247.8L425.7 248.7L428.8 249.8L431.8 251.0L434.8 252.3L437.8 253.8L440.9 255.4L443.9 257.1L446.9 259.0L450.0 261.0L453.0 263.1L456.0 265.5L459.1 268.0L462.1 270.8L465.1 273.8L468.1 277.2L471.2 280.8L474.2 284.9L477.2 289.3L480.3 294.1L483.3 299.3L486.3 304.8L489.3 310.6L492.4 316.6L495.4 322.4L498.4 328.0L501.5 333.2L504.5 337.7L507.5 341.6L510.6 344.6L513.6 346.8L516.6 348.3L519.6 349.1L522.7 349.3L525.7 348.9L528.7 348.1L531.8 346.9L534.8 345.5L537.8 343.7L540.9 341.8L543.9 339.7L546.9 337.3L549.9 334.8L553.0 332.0L556.0 328.4"/>
+                <path opacity="0.59" d="M44.0 340.7L47.0 344.0L50.1 346.6L53.1 348.9L56.1 351.1L59.1 353.0L62.2 354.7L65.2 356.1L68.2 357.3L71.3 358.3L74.3 358.8L77.3 358.9L80.4 358.6L83.4 357.7L86.4 356.3L89.4 354.1L92.5 351.3L95.5 347.9L98.5 343.8L101.6 339.1L104.6 334.1L107.6 328.7L110.7 323.3L113.7 317.8L116.7 312.4L119.7 307.3L122.8 302.4L125.8 297.8L128.8 293.6L131.9 289.7L134.9 286.1L137.9 282.7L140.9 279.7L144.0 276.8L147.0 274.2L150.0 271.8L153.1 269.5L156.1 267.4L159.1 265.5L162.2 263.7L165.2 262.0L168.2 260.5L171.2 259.1L174.3 257.8L177.3 256.7L180.3 255.8L183.4 255.0L186.4 254.5L189.4 254.2L192.4 254.3L195.5 254.6L198.5 255.4L201.5 256.7L204.6 258.6L207.6 261.2L210.6 264.7L213.7 269.1L216.7 274.5L219.7 281.1L222.7 288.9L225.8 298.0L228.8 308.1L231.8 319.2L234.9 330.9L237.9 342.9L240.9 354.8L244.0 366.3L247.0 377.1L250.0 387.0L253.0 395.7L256.1 403.4L259.1 410.1L262.1 415.7L265.2 420.5L268.2 424.5L271.2 427.9L274.2 430.7L277.3 433.0L280.3 434.9L283.3 436.5L286.4 437.8L289.4 438.8L292.4 439.6L295.5 440.3L298.5 440.7L301.5 441.0L304.5 441.1L307.6 441.0L310.6 440.8L313.6 440.4L316.7 439.8L319.7 439.0L322.7 437.9L325.8 436.5L328.8 434.8L331.8 432.6L334.8 429.9L337.9 426.6L340.9 422.6L343.9 417.7L347.0 411.9L350.0 405.0L353.0 396.9L356.0 387.6L359.1 377.1L362.1 365.7L365.1 353.5L368.2 340.9L371.2 328.5L374.2 316.5L377.3 305.4L380.3 295.4L383.3 286.8L386.3 279.5L389.4 273.6L392.4 268.8L395.4 265.1L398.5 262.4L401.5 260.4L404.5 259.1L407.6 258.2L410.6 257.9L413.6 257.8L416.6 258.1L419.7 258.6L422.7 259.3L425.7 260.2L428.8 261.2L431.8 262.4L434.8 263.7L437.8 265.1L440.9 266.6L443.9 268.2L446.9 269.9L450.0 271.7L453.0 273.7L456.0 275.9L459.1 278.1L462.1 280.6L465.1 283.4L468.1 286.3L471.2 289.6L474.2 293.2L477.2 297.2L480.3 301.6L483.3 306.5L486.3 311.8L489.3 317.4L492.4 323.4L495.4 329.5L498.4 335.5L501.5 341.2L504.5 346.4L507.5 350.9L510.6 354.6L513.6 357.4L516.6 359.4L519.6 360.5L522.7 361.0L525.7 360.9L528.7 360.2L531.8 359.1L534.8 357.7L537.8 356.1L540.9 354.1L543.9 352.0L546.9 349.7L549.9 347.1L553.0 344.3L556.0 340.7"/>
+                <path opacity="0.59" d="M44.0 353.0L47.0 356.4L50.1 359.1L53.1 361.6L56.1 363.8L59.1 365.9L62.2 367.7L65.2 369.4L68.2 370.9L71.3 372.0L74.3 372.9L77.3 373.3L80.4 373.3L83.4 372.7L86.4 371.6L89.4 369.7L92.5 367.0L95.5 363.6L98.5 359.5L101.6 354.6L104.6 349.2L107.6 343.5L110.7 337.5L113.7 331.5L116.7 325.7L119.7 320.2L122.8 315.0L125.8 310.1L128.8 305.7L131.9 301.7L134.9 298.0L137.9 294.7L140.9 291.6L144.0 288.8L147.0 286.2L150.0 283.8L153.1 281.6L156.1 279.5L159.1 277.6L162.2 275.8L165.2 274.2L168.2 272.6L171.2 271.2L174.3 269.9L177.3 268.7L180.3 267.6L183.4 266.7L186.4 266.0L189.4 265.5L192.4 265.3L195.5 265.3L198.5 265.7L201.5 266.5L204.6 267.9L207.6 269.9L210.6 272.6L213.7 276.3L216.7 281.1L219.7 287.1L222.7 294.4L225.8 303.2L228.8 313.3L231.8 324.7L234.9 337.0L237.9 349.9L240.9 363.0L244.0 375.7L247.0 387.7L250.0 398.6L253.0 408.4L256.1 416.8L259.1 424.0L262.1 430.1L265.2 435.1L268.2 439.3L271.2 442.7L274.2 445.5L277.3 447.8L280.3 449.7L283.3 451.2L286.4 452.4L289.4 453.4L292.4 454.2L295.5 454.8L298.5 455.2L301.5 455.5L304.5 455.7L307.6 455.7L310.6 455.5L313.6 455.3L316.7 454.8L319.7 454.2L322.7 453.3L325.8 452.2L328.8 450.8L331.8 449.1L334.8 446.9L337.9 444.2L340.9 440.9L343.9 436.8L347.0 431.7L350.0 425.6L353.0 418.3L356.0 409.6L359.1 399.6L362.1 388.2L365.1 375.8L368.2 362.6L371.2 349.2L374.2 336.0L377.3 323.6L380.3 312.3L383.3 302.5L386.3 294.3L389.4 287.5L392.4 282.1L395.4 278.0L398.5 274.9L401.5 272.8L404.5 271.3L407.6 270.4L410.6 270.0L413.6 269.9L416.6 270.2L419.7 270.7L422.7 271.4L425.7 272.2L428.8 273.2L431.8 274.4L434.8 275.6L437.8 276.9L440.9 278.4L443.9 279.9L446.9 281.5L450.0 283.3L453.0 285.1L456.0 287.1L459.1 289.2L462.1 291.4L465.1 293.9L468.1 296.5L471.2 299.5L474.2 302.7L477.2 306.3L480.3 310.3L483.3 314.7L486.3 319.6L489.3 325.0L492.4 330.8L495.4 336.9L498.4 343.1L501.5 349.2L504.5 355.0L507.5 360.1L510.6 364.4L513.6 367.8L516.6 370.3L519.6 371.9L522.7 372.7L525.7 372.7L528.7 372.2L531.8 371.3L534.8 370.0L537.8 368.3L540.9 366.4L543.9 364.3L546.9 362.0L549.9 359.4L553.0 356.6L556.0 353.0"/>
+                <path opacity="0.58" d="M44.0 365.3L47.0 368.8L50.1 371.6L53.1 374.1L56.1 376.4L59.1 378.6L62.2 380.5L65.2 382.4L68.2 384.0L71.3 385.4L74.3 386.4L77.3 387.2L80.4 387.5L83.4 387.2L86.4 386.4L89.4 384.8L92.5 382.4L95.5 379.1L98.5 375.0L101.6 370.0L104.6 364.4L107.6 358.3L110.7 351.9L113.7 345.5L116.7 339.2L119.7 333.3L122.8 327.8L125.8 322.7L128.8 318.2L131.9 314.1L134.9 310.4L137.9 307.0L140.9 304.0L144.0 301.3L147.0 298.7L150.0 296.4L153.1 294.3L156.1 292.3L159.1 290.4L162.2 288.7L165.2 287.0L168.2 285.5L171.2 284.1L174.3 282.7L177.3 281.5L180.3 280.4L183.4 279.4L186.4 278.6L189.4 278.0L192.4 277.5L195.5 277.3L198.5 277.3L201.5 277.8L204.6 278.7L207.6 280.1L210.6 282.3L213.7 285.3L216.7 289.3L219.7 294.6L222.7 301.3L225.8 309.5L228.8 319.3L231.8 330.7L234.9 343.4L237.9 357.0L240.9 371.0L244.0 384.8L247.0 398.0L250.0 410.0L253.0 420.6L256.1 429.8L259.1 437.5L262.1 443.9L265.2 449.1L268.2 453.4L271.2 456.9L274.2 459.7L277.3 461.9L280.3 463.7L283.3 465.2L286.4 466.3L289.4 467.3L292.4 468.0L295.5 468.5L298.5 468.9L301.5 469.2L304.5 469.4L307.6 469.4L310.6 469.3L313.6 469.1L316.7 468.7L319.7 468.2L322.7 467.5L325.8 466.6L328.8 465.5L331.8 464.1L334.8 462.3L337.9 460.1L340.9 457.4L343.9 453.9L347.0 449.7L350.0 444.4L353.0 437.9L356.0 430.0L359.1 420.6L362.1 409.7L365.1 397.4L368.2 383.9L371.2 369.8L374.2 355.6L377.3 342.0L380.3 329.6L383.3 318.6L386.3 309.3L389.4 301.8L392.4 295.8L395.4 291.3L398.5 287.9L401.5 285.5L404.5 283.9L407.6 283.0L410.6 282.5L413.6 282.5L416.6 282.7L419.7 283.2L422.7 283.9L425.7 284.7L428.8 285.7L431.8 286.8L434.8 288.1L437.8 289.4L440.9 290.7L443.9 292.2L446.9 293.8L450.0 295.4L453.0 297.1L456.0 299.0L459.1 300.9L462.1 303.0L465.1 305.2L468.1 307.6L471.2 310.3L474.2 313.2L477.2 316.4L480.3 320.0L483.3 324.0L486.3 328.5L489.3 333.5L492.4 339.0L495.4 344.9L498.4 351.2L501.5 357.5L504.5 363.6L507.5 369.2L510.6 374.1L513.6 378.1L516.6 381.1L519.6 383.1L522.7 384.2L525.7 384.5L528.7 384.2L531.8 383.3L534.8 382.1L537.8 380.5L540.9 378.6L543.9 376.5L546.9 374.2L549.9 371.7L553.0 368.9L556.0 365.3"/>
+                <path opacity="0.57" d="M44.0 377.6L47.0 381.1L50.1 383.9L53.1 386.4L56.1 388.8L59.1 391.0L62.2 393.1L65.2 395.1L68.2 396.8L71.3 398.3L74.3 399.6L77.3 400.6L80.4 401.2L83.4 401.2L86.4 400.7L89.4 399.5L92.5 397.4L95.5 394.3L98.5 390.3L101.6 385.3L104.6 379.5L107.6 373.1L110.7 366.4L113.7 359.5L116.7 352.9L119.7 346.6L122.8 340.8L125.8 335.6L128.8 330.9L131.9 326.8L134.9 323.1L137.9 319.8L140.9 316.8L144.0 314.2L147.0 311.8L150.0 309.5L153.1 307.5L156.1 305.5L159.1 303.8L162.2 302.1L165.2 300.5L168.2 299.0L171.2 297.6L174.3 296.3L177.3 295.1L180.3 293.9L183.4 292.9L186.4 292.0L189.4 291.2L192.4 290.6L195.5 290.2L198.5 290.1L201.5 290.2L204.6 290.7L207.6 291.7L210.6 293.3L213.7 295.7L216.7 299.1L219.7 303.6L222.7 309.5L225.8 317.1L228.8 326.4L231.8 337.5L234.9 350.2L237.9 364.3L240.9 379.0L244.0 393.8L247.0 407.9L250.0 420.9L253.0 432.4L256.1 442.3L259.1 450.5L262.1 457.2L265.2 462.6L268.2 467.0L271.2 470.4L274.2 473.2L277.3 475.4L280.3 477.1L283.3 478.5L286.4 479.5L289.4 480.4L292.4 481.0L295.5 481.5L298.5 481.9L301.5 482.1L304.5 482.3L307.6 482.3L310.6 482.2L313.6 482.0L316.7 481.7L319.7 481.3L322.7 480.7L325.8 480.0L328.8 479.1L331.8 477.9L334.8 476.5L337.9 474.7L340.9 472.4L343.9 469.5L347.0 465.9L350.0 461.4L353.0 455.7L356.0 448.7L359.1 440.1L362.1 429.9L365.1 417.9L368.2 404.5L371.2 390.1L374.2 375.2L377.3 360.6L380.3 347.0L383.3 335.0L386.3 324.7L389.4 316.4L392.4 309.8L395.4 304.9L398.5 301.2L401.5 298.7L404.5 297.0L407.6 296.0L410.6 295.5L413.6 295.4L416.6 295.7L419.7 296.2L422.7 296.9L425.7 297.7L428.8 298.7L431.8 299.8L434.8 301.0L437.8 302.2L440.9 303.6L443.9 305.0L446.9 306.5L450.0 308.1L453.0 309.7L456.0 311.4L459.1 313.3L462.1 315.2L465.1 317.2L468.1 319.5L471.2 321.8L474.2 324.5L477.2 327.3L480.3 330.6L483.3 334.2L486.3 338.2L489.3 342.8L492.4 347.9L495.4 353.6L498.4 359.7L501.5 366.0L504.5 372.4L507.5 378.4L510.6 383.8L513.6 388.3L516.6 391.8L519.6 394.2L522.7 395.6L525.7 396.2L528.7 396.1L531.8 395.3L534.8 394.2L537.8 392.6L540.9 390.8L543.9 388.7L546.9 386.4L549.9 383.9L553.0 381.1L556.0 377.6"/>
+                <path class="is-accent" opacity="0.9" d="M44.0 389.9L47.0 393.4L50.1 396.2L53.1 398.7L56.1 401.1L59.1 403.4L62.2 405.5L65.2 407.5L68.2 409.4L71.3 411.0L74.3 412.5L77.3 413.6L80.4 414.4L83.4 414.8L86.4 414.6L89.4 413.6L92.5 411.9L95.5 409.1L98.5 405.3L101.6 400.4L104.6 394.6L107.6 388.0L110.7 380.9L113.7 373.7L116.7 366.7L119.7 360.1L122.8 354.1L125.8 348.7L128.8 344.0L131.9 339.8L134.9 336.2L137.9 332.9L140.9 330.1L144.0 327.5L147.0 325.2L150.0 323.0L153.1 321.1L156.1 319.3L159.1 317.5L162.2 315.9L165.2 314.4L168.2 313.0L171.2 311.6L174.3 310.4L177.3 309.1L180.3 308.0L183.4 307.0L186.4 306.1L189.4 305.2L192.4 304.5L195.5 304.0L198.5 303.7L201.5 303.6L204.6 303.8L207.6 304.4L210.6 305.6L213.7 307.4L216.7 310.1L219.7 313.9L222.7 319.1L225.8 325.9L228.8 334.5L231.8 345.1L234.9 357.6L237.9 371.8L240.9 387.0L244.0 402.6L247.0 417.6L250.0 431.5L253.0 443.8L256.1 454.3L259.1 463.0L262.1 470.0L265.2 475.6L268.2 480.0L271.2 483.4L274.2 486.1L277.3 488.2L280.3 489.8L283.3 491.1L286.4 492.1L289.4 492.9L292.4 493.5L295.5 493.9L298.5 494.2L301.5 494.4L304.5 494.5L307.6 494.5L310.6 494.5L313.6 494.3L316.7 494.0L319.7 493.6L322.7 493.1L325.8 492.5L328.8 491.8L331.8 490.8L334.8 489.6L337.9 488.1L340.9 486.2L343.9 483.8L347.0 480.7L350.0 476.9L353.0 472.0L356.0 465.8L359.1 458.1L362.1 448.7L365.1 437.4L368.2 424.4L371.2 409.9L374.2 394.6L377.3 379.2L380.3 364.7L383.3 351.6L386.3 340.4L389.4 331.3L392.4 324.2L395.4 318.8L398.5 314.9L401.5 312.2L404.5 310.4L407.6 309.4L410.6 308.9L413.6 308.8L416.6 309.1L419.7 309.5L422.7 310.2L425.7 311.1L428.8 312.0L431.8 313.1L434.8 314.3L437.8 315.5L440.9 316.8L443.9 318.2L446.9 319.6L450.0 321.1L453.0 322.7L456.0 324.4L459.1 326.1L462.1 327.9L465.1 329.8L468.1 331.8L471.2 334.0L474.2 336.4L477.2 339.0L480.3 341.9L483.3 345.2L486.3 348.8L489.3 353.0L492.4 357.7L495.4 362.9L498.4 368.8L501.5 375.0L504.5 381.4L507.5 387.7L510.6 393.4L513.6 398.4L516.6 402.3L519.6 405.2L522.7 407.0L525.7 407.8L528.7 407.8L531.8 407.2L534.8 406.1L537.8 404.7L540.9 402.9L543.9 400.9L546.9 398.6L549.9 396.1L553.0 393.4L556.0 389.9"/>
+                <path opacity="0.54" d="M44.0 402.2L47.0 405.7L50.1 408.4L53.1 411.0L56.1 413.4L59.1 415.6L62.2 417.8L65.2 419.8L68.2 421.7L71.3 423.5L74.3 425.0L77.3 426.3L80.4 427.3L83.4 427.9L86.4 428.0L89.4 427.4L92.5 426.0L95.5 423.6L98.5 420.0L101.6 415.3L104.6 409.5L107.6 402.8L110.7 395.5L113.7 388.0L116.7 380.7L119.7 373.8L122.8 367.6L125.8 362.1L128.8 357.3L131.9 353.2L134.9 349.6L137.9 346.4L140.9 343.7L144.0 341.2L147.0 339.0L150.0 336.9L153.1 335.1L156.1 333.3L159.1 331.7L162.2 330.2L165.2 328.8L168.2 327.4L171.2 326.1L174.3 324.8L177.3 323.7L180.3 322.6L183.4 321.5L186.4 320.6L189.4 319.7L192.4 319.0L195.5 318.4L198.5 317.9L201.5 317.7L204.6 317.7L207.6 318.0L210.6 318.8L213.7 320.2L216.7 322.4L219.7 325.5L222.7 329.9L225.8 335.9L228.8 343.7L231.8 353.7L234.9 365.7L237.9 379.7L240.9 395.2L244.0 411.3L247.0 427.1L250.0 441.8L253.0 454.9L256.1 465.9L259.1 475.0L262.1 482.3L265.2 488.0L268.2 492.4L271.2 495.8L274.2 498.4L277.3 500.4L280.3 502.0L283.3 503.2L286.4 504.1L289.4 504.8L292.4 505.3L295.5 505.7L298.5 506.0L301.5 506.1L304.5 506.2L307.6 506.2L310.6 506.1L313.6 505.9L316.7 505.7L319.7 505.3L322.7 504.9L325.8 504.3L328.8 503.6L331.8 502.8L334.8 501.8L337.9 500.5L340.9 498.9L343.9 496.9L347.0 494.3L350.0 491.0L353.0 486.9L356.0 481.5L359.1 474.7L362.1 466.1L365.1 455.7L368.2 443.2L371.2 429.0L374.2 413.6L377.3 397.7L380.3 382.4L383.3 368.5L386.3 356.4L389.4 346.6L392.4 338.9L395.4 333.1L398.5 329.0L401.5 326.1L404.5 324.3L407.6 323.2L410.6 322.6L413.6 322.6L416.6 322.8L419.7 323.3L422.7 324.0L425.7 324.8L428.8 325.8L431.8 326.8L434.8 327.9L437.8 329.1L440.9 330.4L443.9 331.8L446.9 333.1L450.0 334.6L453.0 336.1L456.0 337.7L459.1 339.3L462.1 341.0L465.1 342.8L468.1 344.7L471.2 346.7L474.2 348.9L477.2 351.3L480.3 353.9L483.3 356.8L486.3 360.1L489.3 363.9L492.4 368.1L495.4 373.0L498.4 378.5L501.5 384.4L504.5 390.7L507.5 397.1L510.6 403.1L513.6 408.5L516.6 412.8L519.6 416.1L522.7 418.2L525.7 419.3L528.7 419.5L531.8 419.1L534.8 418.1L537.8 416.7L540.9 414.9L543.9 412.9L546.9 410.7L549.9 408.3L553.0 405.6L556.0 402.2"/>
+                <path opacity="0.52" d="M44.0 414.5L47.0 417.9L50.1 420.6L53.1 423.1L56.1 425.5L59.1 427.8L62.2 429.9L65.2 432.0L68.2 433.9L71.3 435.7L74.3 437.3L77.3 438.7L80.4 439.9L83.4 440.7L86.4 441.0L89.4 440.7L92.5 439.6L95.5 437.6L98.5 434.4L101.6 429.9L104.6 424.3L107.6 417.6L110.7 410.1L113.7 402.4L116.7 394.8L119.7 387.8L122.8 381.4L125.8 375.8L128.8 371.0L131.9 366.8L134.9 363.3L137.9 360.2L140.9 357.6L144.0 355.2L147.0 353.1L150.0 351.2L153.1 349.4L156.1 347.8L159.1 346.2L162.2 344.8L165.2 343.4L168.2 342.1L171.2 340.9L174.3 339.7L177.3 338.6L180.3 337.5L183.4 336.5L186.4 335.6L189.4 334.7L192.4 333.9L195.5 333.3L198.5 332.7L201.5 332.4L204.6 332.2L207.6 332.4L210.6 332.9L213.7 333.9L216.7 335.6L219.7 338.1L222.7 341.8L225.8 347.0L228.8 354.0L231.8 363.2L234.9 374.6L237.9 388.2L240.9 403.6L244.0 420.0L247.0 436.4L250.0 451.8L253.0 465.5L256.1 477.1L259.1 486.5L262.1 494.0L265.2 499.8L268.2 504.3L271.2 507.6L274.2 510.2L277.3 512.1L280.3 513.6L283.3 514.7L286.4 515.5L289.4 516.2L292.4 516.6L295.5 517.0L298.5 517.2L301.5 517.3L304.5 517.3L307.6 517.3L310.6 517.2L313.6 517.0L316.7 516.7L319.7 516.4L322.7 516.0L325.8 515.5L328.8 514.9L331.8 514.1L334.8 513.2L337.9 512.1L340.9 510.8L343.9 509.1L347.0 506.9L350.0 504.1L353.0 500.5L356.0 495.9L359.1 489.9L362.1 482.3L365.1 472.7L368.2 461.0L371.2 447.3L374.2 432.1L377.3 416.0L380.3 400.1L383.3 385.4L386.3 372.7L389.4 362.2L392.4 353.9L395.4 347.8L398.5 343.4L401.5 340.4L404.5 338.5L407.6 337.3L410.6 336.8L413.6 336.7L416.6 336.9L419.7 337.4L422.7 338.1L425.7 338.9L428.8 339.8L431.8 340.8L434.8 341.9L437.8 343.1L440.9 344.3L443.9 345.6L446.9 347.0L450.0 348.4L453.0 349.8L456.0 351.3L459.1 352.8L462.1 354.5L465.1 356.2L468.1 357.9L471.2 359.8L474.2 361.8L477.2 364.0L480.3 366.4L483.3 369.1L486.3 372.0L489.3 375.4L492.4 379.3L495.4 383.7L498.4 388.7L501.5 394.4L504.5 400.5L507.5 406.8L510.6 413.0L513.6 418.6L516.6 423.3L519.6 426.9L522.7 429.3L525.7 430.7L528.7 431.1L531.8 430.8L534.8 429.9L537.8 428.6L540.9 426.9L543.9 425.0L546.9 422.8L549.9 420.5L553.0 417.8L556.0 414.5"/>
+                <path opacity="0.50" d="M44.0 426.8L47.0 430.1L50.1 432.8L53.1 435.3L56.1 437.6L59.1 439.8L62.2 441.9L65.2 444.0L68.2 445.9L71.3 447.7L74.3 449.4L77.3 450.9L80.4 452.2L83.4 453.1L86.4 453.6L89.4 453.6L92.5 452.8L95.5 451.1L98.5 448.3L101.6 444.2L104.6 438.8L107.6 432.2L110.7 424.7L113.7 416.9L116.7 409.1L119.7 401.9L122.8 395.3L125.8 389.7L128.8 384.8L131.9 380.7L134.9 377.3L137.9 374.3L140.9 371.7L144.0 369.5L147.0 367.5L150.0 365.7L153.1 364.0L156.1 362.5L159.1 361.0L162.2 359.7L165.2 358.4L168.2 357.1L171.2 356.0L174.3 354.8L177.3 353.8L180.3 352.8L183.4 351.8L186.4 350.9L189.4 350.0L192.4 349.3L195.5 348.6L198.5 348.0L201.5 347.6L204.6 347.3L207.6 347.3L210.6 347.6L213.7 348.3L216.7 349.6L219.7 351.6L222.7 354.7L225.8 359.2L228.8 365.3L231.8 373.6L234.9 384.2L237.9 397.3L240.9 412.4L244.0 428.8L247.0 445.5L250.0 461.4L253.0 475.7L256.1 487.8L259.1 497.5L262.1 505.2L265.2 511.1L268.2 515.6L271.2 518.9L274.2 521.4L277.3 523.3L280.3 524.7L283.3 525.7L286.4 526.5L289.4 527.0L292.4 527.4L295.5 527.7L298.5 527.9L301.5 527.9L304.5 527.9L307.6 527.9L310.6 527.7L313.6 527.6L316.7 527.3L319.7 527.0L322.7 526.6L325.8 526.1L328.8 525.5L331.8 524.9L334.8 524.1L337.9 523.1L340.9 521.9L343.9 520.4L347.0 518.6L350.0 516.2L353.0 513.1L356.0 509.1L359.1 503.9L362.1 497.1L365.1 488.5L368.2 477.7L371.2 464.8L374.2 450.0L377.3 433.9L380.3 417.8L383.3 402.5L386.3 389.1L389.4 378.0L392.4 369.3L395.4 362.8L398.5 358.2L401.5 355.0L404.5 353.0L407.6 351.8L410.6 351.2L413.6 351.1L416.6 351.3L419.7 351.8L422.7 352.5L425.7 353.2L428.8 354.2L431.8 355.2L434.8 356.2L437.8 357.4L440.9 358.5L443.9 359.8L446.9 361.1L450.0 362.4L453.0 363.8L456.0 365.2L459.1 366.7L462.1 368.3L465.1 369.9L468.1 371.5L471.2 373.3L474.2 375.2L477.2 377.2L480.3 379.4L483.3 381.8L486.3 384.5L489.3 387.5L492.4 391.0L495.4 395.0L498.4 399.6L501.5 404.9L504.5 410.7L507.5 416.8L510.6 423.0L513.6 428.8L516.6 433.8L519.6 437.7L522.7 440.4L525.7 442.0L528.7 442.6L531.8 442.5L534.8 441.7L537.8 440.4L540.9 438.9L543.9 437.0L546.9 434.9L549.9 432.6L553.0 430.0L556.0 426.8"/>
+                <path opacity="0.48" d="M44.0 439.1L47.0 442.3L50.1 444.9L53.1 447.3L56.1 449.6L59.1 451.8L62.2 453.9L65.2 455.9L68.2 457.8L71.3 459.6L74.3 461.3L77.3 462.8L80.4 464.2L83.4 465.3L86.4 466.0L89.4 466.2L92.5 465.7L95.5 464.3L98.5 461.9L101.6 458.2L104.6 453.0L107.6 446.7L110.7 439.3L113.7 431.4L116.7 423.5L119.7 416.1L122.8 409.5L125.8 403.8L128.8 398.9L131.9 394.9L134.9 391.5L137.9 388.6L140.9 386.2L144.0 384.0L147.0 382.1L150.0 380.4L153.1 378.9L156.1 377.4L159.1 376.1L162.2 374.8L165.2 373.6L168.2 372.4L171.2 371.3L174.3 370.3L177.3 369.2L180.3 368.3L183.4 367.4L186.4 366.5L189.4 365.7L192.4 364.9L195.5 364.2L198.5 363.6L201.5 363.2L204.6 362.8L207.6 362.7L210.6 362.8L213.7 363.3L216.7 364.2L219.7 365.9L222.7 368.4L225.8 372.2L228.8 377.6L231.8 385.0L234.9 394.7L237.9 407.0L240.9 421.5L244.0 437.8L247.0 454.6L250.0 470.8L253.0 485.5L256.1 498.0L259.1 508.1L262.1 515.9L265.2 521.9L268.2 526.4L271.2 529.7L274.2 532.1L277.3 533.9L280.3 535.2L283.3 536.2L286.4 536.9L289.4 537.4L292.4 537.7L295.5 537.9L298.5 538.1L301.5 538.1L304.5 538.1L307.6 538.0L310.6 537.8L313.6 537.6L316.7 537.4L319.7 537.0L322.7 536.7L325.8 536.2L328.8 535.7L331.8 535.1L334.8 534.3L337.9 533.4L340.9 532.4L343.9 531.1L347.0 529.5L350.0 527.4L353.0 524.8L356.0 521.3L359.1 516.8L362.1 510.9L365.1 503.1L368.2 493.3L371.2 481.3L374.2 467.1L377.3 451.4L380.3 435.2L383.3 419.6L386.3 405.7L389.4 394.1L392.4 385.0L395.4 378.1L398.5 373.3L401.5 370.0L404.5 367.9L407.6 366.6L410.6 366.0L413.6 365.9L416.6 366.1L419.7 366.5L422.7 367.2L425.7 367.9L428.8 368.8L431.8 369.8L434.8 370.8L437.8 371.9L440.9 373.0L443.9 374.2L446.9 375.5L450.0 376.7L453.0 378.1L456.0 379.4L459.1 380.9L462.1 382.3L465.1 383.8L468.1 385.4L471.2 387.1L474.2 388.8L477.2 390.7L480.3 392.7L483.3 394.9L486.3 397.3L489.3 400.1L492.4 403.2L495.4 406.8L498.4 411.0L501.5 415.9L504.5 421.3L507.5 427.2L510.6 433.2L513.6 439.1L516.6 444.2L519.6 448.4L522.7 451.4L525.7 453.3L528.7 454.1L531.8 454.1L534.8 453.4L537.8 452.2L540.9 450.7L543.9 449.0L546.9 446.9L549.9 444.7L553.0 442.2L556.0 439.1"/>
+                <path opacity="0.46" d="M44.0 451.4L47.0 454.5L50.1 457.0L53.1 459.4L56.1 461.6L59.1 463.7L62.2 465.7L65.2 467.7L68.2 469.6L71.3 471.4L74.3 473.0L77.3 474.6L80.4 476.0L83.4 477.1L86.4 478.0L89.4 478.4L92.5 478.2L95.5 477.1L98.5 475.1L101.6 471.7L104.6 467.0L107.6 460.9L110.7 453.7L113.7 445.9L116.7 438.0L119.7 430.5L122.8 423.9L125.8 418.1L128.8 413.3L131.9 409.3L134.9 406.0L137.9 403.2L140.9 400.9L144.0 398.8L147.0 397.0L150.0 395.4L153.1 394.0L156.1 392.6L159.1 391.3L162.2 390.2L165.2 389.0L168.2 387.9L171.2 386.9L174.3 385.9L177.3 385.0L180.3 384.1L183.4 383.2L186.4 382.4L189.4 381.6L192.4 380.8L195.5 380.2L198.5 379.6L201.5 379.1L204.6 378.7L207.6 378.5L210.6 378.5L213.7 378.8L216.7 379.5L219.7 380.8L222.7 382.9L225.8 386.0L228.8 390.7L231.8 397.2L234.9 406.0L237.9 417.4L240.9 431.2L244.0 447.0L247.0 463.7L250.0 480.0L253.0 495.0L256.1 507.7L259.1 518.0L262.1 526.1L265.2 532.1L268.2 536.6L271.2 539.8L274.2 542.2L277.3 543.9L280.3 545.2L283.3 546.1L286.4 546.7L289.4 547.2L292.4 547.5L295.5 547.7L298.5 547.8L301.5 547.8L304.5 547.7L307.6 547.6L310.6 547.4L313.6 547.2L316.7 546.9L319.7 546.6L322.7 546.2L325.8 545.8L328.8 545.3L331.8 544.7L334.8 544.0L337.9 543.2L340.9 542.3L343.9 541.1L347.0 539.7L350.0 537.9L353.0 535.6L356.0 532.7L359.1 528.7L362.1 523.5L365.1 516.7L368.2 507.9L371.2 496.8L374.2 483.5L377.3 468.4L380.3 452.4L383.3 436.7L386.3 422.4L389.4 410.4L392.4 400.9L395.4 393.8L398.5 388.7L401.5 385.3L404.5 383.1L407.6 381.8L410.6 381.2L413.6 381.0L416.6 381.2L419.7 381.6L422.7 382.2L425.7 382.9L428.8 383.7L431.8 384.7L434.8 385.6L437.8 386.7L440.9 387.8L443.9 388.9L446.9 390.1L450.0 391.3L453.0 392.6L456.0 393.9L459.1 395.2L462.1 396.6L465.1 398.1L468.1 399.6L471.2 401.1L474.2 402.8L477.2 404.5L480.3 406.3L483.3 408.4L486.3 410.6L489.3 413.1L492.4 415.9L495.4 419.2L498.4 423.0L501.5 427.4L504.5 432.4L507.5 437.9L510.6 443.8L513.6 449.5L516.6 454.8L519.6 459.1L522.7 462.4L525.7 464.4L528.7 465.4L531.8 465.6L534.8 465.0L537.8 464.0L540.9 462.6L543.9 460.9L546.9 458.9L549.9 456.8L553.0 454.4L556.0 451.4"/>
+                <path opacity="0.44" d="M44.0 463.7L47.0 466.7L50.1 469.1L53.1 471.4L56.1 473.5L59.1 475.5L62.2 477.5L65.2 479.4L68.2 481.2L71.3 483.0L74.3 484.6L77.3 486.2L80.4 487.6L83.4 488.8L86.4 489.7L89.4 490.3L92.5 490.3L95.5 489.6L98.5 487.9L101.6 485.0L104.6 480.7L107.6 475.0L110.7 468.1L113.7 460.4L116.7 452.6L119.7 445.1L122.8 438.4L125.8 432.6L128.8 427.9L131.9 423.9L134.9 420.7L137.9 418.0L140.9 415.8L144.0 413.8L147.0 412.1L150.0 410.6L153.1 409.3L156.1 408.0L159.1 406.8L162.2 405.7L165.2 404.7L168.2 403.7L171.2 402.7L174.3 401.8L177.3 400.9L180.3 400.0L183.4 399.2L186.4 398.5L189.4 397.7L192.4 397.0L195.5 396.4L198.5 395.8L201.5 395.3L204.6 394.9L207.6 394.6L210.6 394.5L213.7 394.7L216.7 395.2L219.7 396.2L222.7 397.9L225.8 400.6L228.8 404.5L231.8 410.2L234.9 418.1L237.9 428.5L240.9 441.4L244.0 456.4L247.0 472.8L250.0 489.0L253.0 504.1L256.1 517.0L259.1 527.5L262.1 535.7L265.2 541.8L268.2 546.2L271.2 549.5L274.2 551.8L277.3 553.5L280.3 554.7L283.3 555.5L286.4 556.1L289.4 556.5L292.4 556.8L295.5 556.9L298.5 557.0L301.5 557.0L304.5 556.9L307.6 556.7L310.6 556.6L313.6 556.3L316.7 556.0L319.7 555.7L322.7 555.3L325.8 554.9L328.8 554.4L331.8 553.9L334.8 553.2L337.9 552.5L340.9 551.6L343.9 550.6L347.0 549.4L350.0 547.8L353.0 545.8L356.0 543.2L359.1 539.8L362.1 535.3L365.1 529.2L368.2 521.4L371.2 511.3L374.2 499.0L377.3 484.7L380.3 469.2L383.3 453.6L386.3 439.2L389.4 426.9L392.4 417.1L395.4 409.7L398.5 404.5L401.5 400.9L404.5 398.6L407.6 397.3L410.6 396.6L413.6 396.4L416.6 396.5L419.7 396.9L422.7 397.5L425.7 398.2L428.8 399.0L431.8 399.8L434.8 400.8L437.8 401.8L440.9 402.8L443.9 403.9L446.9 405.0L450.0 406.2L453.0 407.4L456.0 408.6L459.1 409.9L462.1 411.2L465.1 412.6L468.1 414.0L471.2 415.4L474.2 417.0L477.2 418.6L480.3 420.3L483.3 422.1L486.3 424.2L489.3 426.4L492.4 429.0L495.4 431.9L498.4 435.3L501.5 439.3L504.5 443.9L507.5 449.0L510.6 454.6L513.6 460.2L516.6 465.4L519.6 469.9L522.7 473.3L525.7 475.5L528.7 476.7L531.8 477.0L534.8 476.6L537.8 475.7L540.9 474.3L543.9 472.7L546.9 470.9L549.9 468.9L553.0 466.6L556.0 463.7"/>
+                <path opacity="0.41" d="M44.0 476.0L47.0 478.8L50.1 481.2L53.1 483.3L56.1 485.3L59.1 487.3L62.2 489.2L65.2 491.0L68.2 492.8L71.3 494.5L74.3 496.1L77.3 497.6L80.4 499.0L83.4 500.3L86.4 501.3L89.4 501.9L92.5 502.1L95.5 501.6L98.5 500.3L101.6 497.8L104.6 494.0L107.6 488.7L110.7 482.2L113.7 474.8L116.7 467.1L119.7 459.7L122.8 453.1L125.8 447.4L128.8 442.6L131.9 438.8L134.9 435.6L137.9 433.0L140.9 430.9L144.0 429.1L147.0 427.5L150.0 426.1L153.1 424.8L156.1 423.6L159.1 422.5L162.2 421.5L165.2 420.5L168.2 419.6L171.2 418.7L174.3 417.8L177.3 417.0L180.3 416.2L183.4 415.5L186.4 414.8L189.4 414.1L192.4 413.4L195.5 412.8L198.5 412.3L201.5 411.8L204.6 411.4L207.6 411.1L210.6 410.9L213.7 411.0L216.7 411.4L219.7 412.1L222.7 413.5L225.8 415.7L228.8 419.1L231.8 424.0L234.9 430.9L237.9 440.2L240.9 452.1L244.0 466.3L247.0 482.0L250.0 497.9L253.0 512.9L256.1 525.9L259.1 536.5L262.1 544.7L265.2 550.8L268.2 555.3L271.2 558.5L274.2 560.8L277.3 562.4L280.3 563.6L283.3 564.4L286.4 564.9L289.4 565.3L292.4 565.5L295.5 565.7L298.5 565.7L301.5 565.6L304.5 565.5L307.6 565.4L310.6 565.2L313.6 565.0L316.7 564.7L319.7 564.3L322.7 564.0L325.8 563.5L328.8 563.1L331.8 562.5L334.8 561.9L337.9 561.2L340.9 560.5L343.9 559.5L347.0 558.4L350.0 557.0L353.0 555.3L356.0 553.0L359.1 550.0L362.1 546.1L365.1 540.8L368.2 533.9L371.2 524.9L374.2 513.6L377.3 500.3L380.3 485.5L383.3 470.3L386.3 456.0L389.4 443.6L392.4 433.6L395.4 426.0L398.5 420.6L401.5 416.9L404.5 414.5L407.6 413.1L410.6 412.4L413.6 412.1L416.6 412.2L419.7 412.5L422.7 413.1L425.7 413.7L428.8 414.4L431.8 415.3L434.8 416.2L437.8 417.1L440.9 418.1L443.9 419.1L446.9 420.2L450.0 421.3L453.0 422.4L456.0 423.6L459.1 424.8L462.1 426.0L465.1 427.3L468.1 428.6L471.2 430.0L474.2 431.4L477.2 432.9L480.3 434.5L483.3 436.2L486.3 438.1L489.3 440.1L492.4 442.4L495.4 445.1L498.4 448.1L501.5 451.7L504.5 455.8L507.5 460.5L510.6 465.7L513.6 471.1L516.6 476.2L519.6 480.7L522.7 484.2L525.7 486.6L528.7 487.9L531.8 488.4L534.8 488.1L537.8 487.3L540.9 486.1L543.9 484.6L546.9 482.8L549.9 480.9L553.0 478.7L556.0 476.0"/>
+                <path opacity="0.39" d="M44.0 488.2L47.0 491.0L50.1 493.2L53.1 495.2L56.1 497.1L59.1 499.0L62.2 500.8L65.2 502.5L68.2 504.2L71.3 505.9L74.3 507.4L77.3 508.9L80.4 510.3L83.4 511.5L86.4 512.5L89.4 513.3L92.5 513.6L95.5 513.4L98.5 512.3L101.6 510.2L104.6 506.9L107.6 502.2L110.7 496.1L113.7 489.1L116.7 481.7L119.7 474.5L122.8 467.9L125.8 462.3L128.8 457.6L131.9 453.8L134.9 450.7L137.9 448.3L140.9 446.2L144.0 444.5L147.0 443.0L150.0 441.7L153.1 440.5L156.1 439.4L159.1 438.4L162.2 437.5L165.2 436.6L168.2 435.7L171.2 434.9L174.3 434.1L177.3 433.4L180.3 432.6L183.4 431.9L186.4 431.3L189.4 430.6L192.4 430.0L195.5 429.5L198.5 429.0L201.5 428.5L204.6 428.1L207.6 427.8L210.6 427.6L213.7 427.6L216.7 427.8L219.7 428.4L222.7 429.5L225.8 431.4L228.8 434.2L231.8 438.4L234.9 444.4L237.9 452.7L240.9 463.5L244.0 476.6L247.0 491.4L250.0 506.8L253.0 521.5L256.1 534.4L259.1 545.0L262.1 553.2L265.2 559.3L268.2 563.8L271.2 567.0L274.2 569.3L277.3 570.8L280.3 571.9L283.3 572.7L286.4 573.2L289.4 573.6L292.4 573.8L295.5 573.8L298.5 573.9L301.5 573.8L304.5 573.7L307.6 573.5L310.6 573.3L313.6 573.1L316.7 572.8L319.7 572.4L322.7 572.1L325.8 571.7L328.8 571.2L331.8 570.7L334.8 570.1L337.9 569.5L340.9 568.7L343.9 567.9L347.0 566.9L350.0 565.6L353.0 564.1L356.0 562.1L359.1 559.5L362.1 556.1L365.1 551.6L368.2 545.5L371.2 537.5L374.2 527.3L377.3 515.1L380.3 501.2L383.3 486.7L386.3 472.7L389.4 460.4L392.4 450.3L395.4 442.5L398.5 437.0L401.5 433.2L404.5 430.7L407.6 429.2L410.6 428.4L413.6 428.1L416.6 428.2L419.7 428.5L422.7 428.9L425.7 429.5L428.8 430.2L431.8 431.0L434.8 431.8L437.8 432.7L440.9 433.6L443.9 434.6L446.9 435.6L450.0 436.6L453.0 437.7L456.0 438.8L459.1 439.9L462.1 441.1L465.1 442.3L468.1 443.5L471.2 444.8L474.2 446.1L477.2 447.5L480.3 449.0L483.3 450.5L486.3 452.2L489.3 454.1L492.4 456.2L495.4 458.5L498.4 461.3L501.5 464.4L504.5 468.2L507.5 472.4L510.6 477.2L513.6 482.2L516.6 487.1L519.6 491.5L522.7 495.1L525.7 497.6L528.7 499.1L531.8 499.7L534.8 499.5L537.8 498.8L540.9 497.7L543.9 496.3L546.9 494.7L549.9 492.9L553.0 490.9L556.0 488.2"/>
+                <path opacity="0.36" d="M44.0 500.5L47.0 503.1L50.1 505.2L53.1 507.1L56.1 508.9L59.1 510.7L62.2 512.3L65.2 514.0L68.2 515.6L71.3 517.1L74.3 518.6L77.3 520.0L80.4 521.4L83.4 522.6L86.4 523.6L89.4 524.4L92.5 524.8L95.5 524.8L98.5 524.0L101.6 522.3L104.6 519.4L107.6 515.2L110.7 509.8L113.7 503.2L116.7 496.2L119.7 489.2L122.8 482.8L125.8 477.3L128.8 472.7L131.9 469.1L134.9 466.1L137.9 463.7L140.9 461.7L144.0 460.1L147.0 458.7L150.0 457.5L153.1 456.4L156.1 455.4L159.1 454.5L162.2 453.6L165.2 452.8L168.2 452.0L171.2 451.3L174.3 450.6L177.3 449.9L180.3 449.3L183.4 448.6L186.4 448.0L189.4 447.4L192.4 446.9L195.5 446.4L198.5 445.9L201.5 445.4L204.6 445.1L207.6 444.8L210.6 444.6L213.7 444.5L216.7 444.7L219.7 445.1L222.7 446.0L225.8 447.5L228.8 449.9L231.8 453.4L234.9 458.6L237.9 465.8L240.9 475.4L244.0 487.3L247.0 501.1L250.0 515.7L253.0 529.8L256.1 542.4L259.1 552.9L262.1 561.1L265.2 567.2L268.2 571.7L271.2 574.8L274.2 577.1L277.3 578.6L280.3 579.7L283.3 580.4L286.4 580.9L289.4 581.2L292.4 581.4L295.5 581.5L298.5 581.5L301.5 581.4L304.5 581.3L307.6 581.1L310.6 580.9L313.6 580.6L316.7 580.3L319.7 580.0L322.7 579.6L325.8 579.2L328.8 578.8L331.8 578.3L334.8 577.8L337.9 577.2L340.9 576.5L343.9 575.7L347.0 574.8L350.0 573.7L353.0 572.3L356.0 570.6L359.1 568.3L362.1 565.4L365.1 561.4L368.2 556.1L371.2 549.1L374.2 540.1L377.3 529.1L380.3 516.3L383.3 502.7L386.3 489.2L389.4 477.2L392.4 467.1L395.4 459.4L398.5 453.7L401.5 449.8L404.5 447.3L407.6 445.7L410.6 444.9L413.6 444.5L416.6 444.5L419.7 444.8L422.7 445.2L425.7 445.7L428.8 446.3L431.8 447.1L434.8 447.8L437.8 448.6L440.9 449.5L443.9 450.4L446.9 451.3L450.0 452.3L453.0 453.3L456.0 454.3L459.1 455.3L462.1 456.4L465.1 457.5L468.1 458.7L471.2 459.8L474.2 461.1L477.2 462.4L480.3 463.7L483.3 465.1L486.3 466.7L489.3 468.4L492.4 470.2L495.4 472.3L498.4 474.8L501.5 477.6L504.5 480.9L507.5 484.7L510.6 489.0L513.6 493.6L516.6 498.2L519.6 502.5L522.7 506.0L525.7 508.6L528.7 510.2L531.8 510.9L534.8 510.9L537.8 510.3L540.9 509.3L543.9 508.1L546.9 506.6L549.9 504.9L553.0 503.0L556.0 500.5"/>
+                <path opacity="0.33" d="M44.0 512.8L47.0 515.2L50.1 517.1L53.1 518.9L56.1 520.6L59.1 522.2L62.2 523.8L65.2 525.3L68.2 526.8L71.3 528.3L74.3 529.7L77.3 531.0L80.4 532.2L83.4 533.4L86.4 534.4L89.4 535.2L92.5 535.7L95.5 535.8L98.5 535.3L101.6 533.9L104.6 531.6L107.6 527.9L110.7 523.1L113.7 517.1L116.7 510.6L119.7 504.0L122.8 497.9L125.8 492.5L128.8 488.1L131.9 484.5L134.9 481.6L137.9 479.4L140.9 477.5L144.0 476.0L147.0 474.7L150.0 473.5L153.1 472.5L156.1 471.6L159.1 470.8L162.2 470.0L165.2 469.3L168.2 468.6L171.2 467.9L174.3 467.3L177.3 466.7L180.3 466.1L183.4 465.5L186.4 465.0L189.4 464.5L192.4 464.0L195.5 463.5L198.5 463.1L201.5 462.7L204.6 462.3L207.6 462.0L210.6 461.8L213.7 461.7L216.7 461.8L219.7 462.2L222.7 462.9L225.8 464.1L228.8 466.0L231.8 469.0L234.9 473.4L237.9 479.6L240.9 488.0L244.0 498.6L247.0 511.1L250.0 524.6L253.0 538.0L256.1 550.2L259.1 560.4L262.1 568.4L265.2 574.5L268.2 578.9L271.2 582.0L274.2 584.2L277.3 585.7L280.3 586.8L283.3 587.5L286.4 587.9L289.4 588.2L292.4 588.4L295.5 588.4L298.5 588.4L301.5 588.3L304.5 588.2L307.6 588.0L310.6 587.8L313.6 587.5L316.7 587.3L319.7 586.9L322.7 586.6L325.8 586.2L328.8 585.8L331.8 585.3L334.8 584.8L337.9 584.2L340.9 583.6L343.9 582.9L347.0 582.1L350.0 581.1L353.0 579.9L356.0 578.4L359.1 576.4L362.1 573.9L365.1 570.5L368.2 565.9L371.2 559.9L374.2 552.0L377.3 542.2L380.3 530.7L383.3 518.1L386.3 505.5L389.4 493.9L392.4 484.1L395.4 476.4L398.5 470.8L401.5 466.8L404.5 464.2L407.6 462.6L410.6 461.7L413.6 461.3L416.6 461.2L419.7 461.4L422.7 461.7L425.7 462.2L428.8 462.8L431.8 463.4L434.8 464.1L437.8 464.9L440.9 465.7L443.9 466.5L446.9 467.3L450.0 468.2L453.0 469.1L456.0 470.1L459.1 471.0L462.1 472.0L465.1 473.0L468.1 474.1L471.2 475.2L474.2 476.3L477.2 477.5L480.3 478.7L483.3 480.0L486.3 481.4L489.3 482.9L492.4 484.6L495.4 486.4L498.4 488.6L501.5 491.1L504.5 494.0L507.5 497.3L510.6 501.2L513.6 505.3L516.6 509.6L519.6 513.6L522.7 517.0L525.7 519.6L528.7 521.3L531.8 522.1L534.8 522.2L537.8 521.7L540.9 520.9L543.9 519.8L546.9 518.4L549.9 516.8L553.0 515.1L556.0 512.8"/>
+                <path class="is-accent" opacity="0.9" d="M44.0 525.1L47.0 527.3L50.1 529.0L53.1 530.7L56.1 532.2L59.1 533.7L62.2 535.1L65.2 536.5L68.2 537.9L71.3 539.2L74.3 540.5L77.3 541.8L80.4 542.9L83.4 544.0L86.4 545.0L89.4 545.8L92.5 546.3L95.5 546.5L98.5 546.2L101.6 545.2L104.6 543.2L107.6 540.2L110.7 536.0L113.7 530.7L116.7 524.8L119.7 518.7L122.8 512.9L125.8 507.8L128.8 503.6L131.9 500.2L134.9 497.4L137.9 495.3L140.9 493.5L144.0 492.1L147.0 490.9L150.0 489.9L153.1 489.0L156.1 488.1L159.1 487.4L162.2 486.7L165.2 486.0L168.2 485.4L171.2 484.8L174.3 484.3L177.3 483.7L180.3 483.2L183.4 482.7L186.4 482.2L189.4 481.8L192.4 481.3L195.5 480.9L198.5 480.5L201.5 480.2L204.6 479.9L207.6 479.6L210.6 479.4L213.7 479.3L216.7 479.3L219.7 479.6L222.7 480.2L225.8 481.1L228.8 482.7L231.8 485.2L234.9 488.9L237.9 494.1L240.9 501.2L244.0 510.5L247.0 521.5L250.0 533.7L253.0 546.1L256.1 557.6L259.1 567.3L262.1 575.1L265.2 581.0L268.2 585.3L271.2 588.4L274.2 590.5L277.3 592.0L280.3 593.0L283.3 593.7L286.4 594.1L289.4 594.4L292.4 594.6L295.5 594.6L298.5 594.6L301.5 594.5L304.5 594.4L307.6 594.2L310.6 594.0L313.6 593.7L316.7 593.4L319.7 593.1L322.7 592.8L325.8 592.4L328.8 592.0L331.8 591.6L334.8 591.1L337.9 590.6L340.9 590.0L343.9 589.4L347.0 588.6L350.0 587.7L353.0 586.7L356.0 585.4L359.1 583.7L362.1 581.5L365.1 578.6L368.2 574.8L371.2 569.6L374.2 562.9L377.3 554.4L380.3 544.3L383.3 533.0L386.3 521.4L389.4 510.6L392.4 501.2L395.4 493.7L398.5 488.1L401.5 484.2L404.5 481.6L407.6 479.9L410.6 479.0L413.6 478.5L416.6 478.4L419.7 478.5L422.7 478.8L425.7 479.2L428.8 479.7L431.8 480.2L434.8 480.9L437.8 481.5L440.9 482.2L443.9 483.0L446.9 483.8L450.0 484.5L453.0 485.4L456.0 486.2L459.1 487.1L462.1 488.0L465.1 488.9L468.1 489.9L471.2 490.8L474.2 491.9L477.2 492.9L480.3 494.0L483.3 495.2L486.3 496.4L489.3 497.8L492.4 499.2L495.4 500.9L498.4 502.8L501.5 504.9L504.5 507.4L507.5 510.3L510.6 513.7L513.6 517.4L516.6 521.2L519.6 524.9L522.7 528.1L525.7 530.6L528.7 532.3L531.8 533.2L534.8 533.4L537.8 533.1L540.9 532.4L543.9 531.4L546.9 530.2L549.9 528.8L553.0 527.2L556.0 525.1"/>
+                <path opacity="0.28" d="M44.0 537.4L47.0 539.4L50.1 540.9L53.1 542.4L56.1 543.7L59.1 545.1L62.2 546.4L65.2 547.6L68.2 548.8L71.3 550.0L74.3 551.2L77.3 552.3L80.4 553.4L83.4 554.4L86.4 555.3L89.4 556.0L92.5 556.6L95.5 556.8L98.5 556.7L101.6 555.9L104.6 554.4L107.6 551.9L110.7 548.4L113.7 543.9L116.7 538.7L119.7 533.3L122.8 528.0L125.8 523.3L128.8 519.3L131.9 516.1L134.9 513.5L137.9 511.5L140.9 509.9L144.0 508.6L147.0 507.5L150.0 506.5L153.1 505.7L156.1 505.0L159.1 504.3L162.2 503.7L165.2 503.2L168.2 502.6L171.2 502.1L174.3 501.6L177.3 501.2L180.3 500.7L183.4 500.3L186.4 499.9L189.4 499.5L192.4 499.1L195.5 498.8L198.5 498.4L201.5 498.1L204.6 497.8L207.6 497.6L210.6 497.4L213.7 497.3L216.7 497.3L219.7 497.5L222.7 497.9L225.8 498.7L228.8 500.0L231.8 502.0L234.9 505.0L237.9 509.3L240.9 515.2L244.0 523.0L247.0 532.4L250.0 543.1L253.0 554.2L256.1 564.6L259.1 573.7L262.1 581.1L265.2 586.7L268.2 590.8L271.2 593.8L274.2 595.9L277.3 597.3L280.3 598.3L283.3 598.9L286.4 599.3L289.4 599.6L292.4 599.7L295.5 599.8L298.5 599.7L301.5 599.7L304.5 599.5L307.6 599.4L310.6 599.2L313.6 598.9L316.7 598.7L319.7 598.4L322.7 598.1L325.8 597.7L328.8 597.3L331.8 596.9L334.8 596.5L337.9 596.0L340.9 595.5L343.9 594.9L347.0 594.3L350.0 593.5L353.0 592.6L356.0 591.5L359.1 590.1L362.1 588.2L365.1 585.8L368.2 582.6L371.2 578.3L374.2 572.7L377.3 565.5L380.3 556.9L383.3 547.1L386.3 536.8L389.4 527.0L392.4 518.3L395.4 511.2L398.5 505.9L401.5 502.1L404.5 499.5L407.6 497.8L410.6 496.8L413.6 496.3L416.6 496.1L419.7 496.1L422.7 496.3L425.7 496.7L428.8 497.1L431.8 497.6L434.8 498.1L437.8 498.7L440.9 499.3L443.9 500.0L446.9 500.7L450.0 501.4L453.0 502.1L456.0 502.8L459.1 503.6L462.1 504.4L465.1 505.2L468.1 506.1L471.2 506.9L474.2 507.8L477.2 508.8L480.3 509.7L483.3 510.8L486.3 511.9L489.3 513.0L492.4 514.3L495.4 515.7L498.4 517.3L501.5 519.2L504.5 521.3L507.5 523.8L510.6 526.6L513.6 529.7L516.6 533.1L519.6 536.3L522.7 539.3L525.7 541.6L528.7 543.2L531.8 544.2L534.8 544.5L537.8 544.3L540.9 543.7L543.9 542.9L546.9 541.9L549.9 540.6L553.0 539.2L556.0 537.4"/>
+                <path opacity="0.25" d="M44.0 549.7L47.0 551.4L50.1 552.7L53.1 553.9L56.1 555.1L59.1 556.3L62.2 557.4L65.2 558.4L68.2 559.5L71.3 560.5L74.3 561.5L77.3 562.5L80.4 563.4L83.4 564.3L86.4 565.0L89.4 565.7L92.5 566.2L95.5 566.5L98.5 566.5L101.6 566.0L104.6 564.9L107.6 563.0L110.7 560.2L113.7 556.6L116.7 552.3L119.7 547.6L122.8 543.0L125.8 538.9L128.8 535.3L131.9 532.4L134.9 530.1L137.9 528.2L140.9 526.8L144.0 525.6L147.0 524.6L150.0 523.8L153.1 523.1L156.1 522.5L159.1 521.9L162.2 521.4L165.2 521.0L168.2 520.5L171.2 520.1L174.3 519.7L177.3 519.3L180.3 518.9L183.4 518.6L186.4 518.2L189.4 517.9L192.4 517.6L195.5 517.3L198.5 517.0L201.5 516.8L204.6 516.5L207.6 516.3L210.6 516.2L213.7 516.1L216.7 516.1L219.7 516.2L222.7 516.5L225.8 517.1L228.8 518.1L231.8 519.7L234.9 522.0L237.9 525.4L240.9 530.1L244.0 536.3L247.0 544.0L250.0 552.9L253.0 562.3L256.1 571.3L259.1 579.4L262.1 586.0L265.2 591.2L268.2 595.0L271.2 597.7L274.2 599.7L277.3 601.0L280.3 601.9L283.3 602.5L286.4 602.9L289.4 603.2L292.4 603.3L295.5 603.3L298.5 603.3L301.5 603.2L304.5 603.1L307.6 603.0L310.6 602.8L313.6 602.6L316.7 602.3L319.7 602.1L322.7 601.8L325.8 601.5L328.8 601.2L331.8 600.8L334.8 600.4L337.9 600.0L340.9 599.6L343.9 599.1L347.0 598.5L350.0 597.8L353.0 597.1L356.0 596.1L359.1 595.0L362.1 593.5L365.1 591.6L368.2 589.0L371.2 585.6L374.2 581.1L377.3 575.3L380.3 568.3L383.3 560.2L386.3 551.6L389.4 543.1L392.4 535.4L395.4 529.1L398.5 524.2L401.5 520.6L404.5 518.1L407.6 516.5L410.6 515.5L413.6 514.9L416.6 514.7L419.7 514.7L422.7 514.8L425.7 515.1L428.8 515.4L431.8 515.8L434.8 516.3L437.8 516.8L440.9 517.3L443.9 517.9L446.9 518.4L450.0 519.0L453.0 519.6L456.0 520.3L459.1 520.9L462.1 521.6L465.1 522.3L468.1 523.0L471.2 523.7L474.2 524.5L477.2 525.3L480.3 526.1L483.3 527.0L486.3 527.9L489.3 528.9L492.4 529.9L495.4 531.1L498.4 532.4L501.5 533.9L504.5 535.7L507.5 537.7L510.6 540.0L513.6 542.6L516.6 545.3L519.6 548.1L522.7 550.6L525.7 552.7L528.7 554.2L531.8 555.1L534.8 555.5L537.8 555.4L540.9 555.0L543.9 554.3L546.9 553.5L549.9 552.4L553.0 551.2L556.0 549.7"/>
+                <path opacity="0.22" d="M44.0 562.0L47.0 563.2L50.1 564.2L53.1 565.1L56.1 565.9L59.1 566.7L62.2 567.5L65.2 568.3L68.2 569.1L71.3 569.8L74.3 570.6L77.3 571.3L80.4 571.9L83.4 572.6L86.4 573.2L89.4 573.7L92.5 574.1L95.5 574.3L98.5 574.4L101.6 574.1L104.6 573.4L107.6 572.2L110.7 570.4L113.7 567.9L116.7 564.9L119.7 561.6L122.8 558.2L125.8 555.1L128.8 552.4L131.9 550.2L134.9 548.4L137.9 547.0L140.9 545.9L144.0 545.0L147.0 544.3L150.0 543.7L153.1 543.1L156.1 542.7L159.1 542.3L162.2 541.9L165.2 541.6L168.2 541.3L171.2 541.0L174.3 540.7L177.3 540.4L180.3 540.2L183.4 539.9L186.4 539.7L189.4 539.5L192.4 539.2L195.5 539.0L198.5 538.8L201.5 538.7L204.6 538.5L207.6 538.3L210.6 538.2L213.7 538.2L216.7 538.2L219.7 538.3L222.7 538.5L225.8 538.8L228.8 539.5L231.8 540.5L234.9 542.0L237.9 544.3L240.9 547.4L244.0 551.6L247.0 556.9L250.0 563.1L253.0 569.7L256.1 576.3L259.1 582.3L262.1 587.3L265.2 591.3L268.2 594.3L271.2 596.5L274.2 598.0L277.3 599.1L280.3 599.9L283.3 600.4L286.4 600.7L289.4 600.9L292.4 601.0L295.5 601.0L298.5 601.0L301.5 600.9L304.5 600.8L307.6 600.7L310.6 600.6L313.6 600.4L316.7 600.3L319.7 600.1L322.7 599.9L325.8 599.6L328.8 599.4L331.8 599.1L334.8 598.8L337.9 598.5L340.9 598.2L343.9 597.8L347.0 597.4L350.0 596.9L353.0 596.4L356.0 595.7L359.1 594.9L362.1 593.9L365.1 592.6L368.2 590.8L371.2 588.5L374.2 585.5L377.3 581.6L380.3 576.8L383.3 571.2L386.3 565.1L389.4 559.0L392.4 553.3L395.4 548.5L398.5 544.7L401.5 541.9L404.5 539.9L407.6 538.5L410.6 537.7L413.6 537.2L416.6 537.0L419.7 536.9L422.7 537.0L425.7 537.1L428.8 537.4L431.8 537.6L434.8 538.0L437.8 538.3L440.9 538.7L443.9 539.1L446.9 539.5L450.0 539.9L453.0 540.3L456.0 540.8L459.1 541.3L462.1 541.7L465.1 542.2L468.1 542.8L471.2 543.3L474.2 543.8L477.2 544.4L480.3 545.0L483.3 545.6L486.3 546.3L489.3 547.0L492.4 547.7L495.4 548.5L498.4 549.5L501.5 550.5L504.5 551.7L507.5 553.1L510.6 554.7L513.6 556.5L516.6 558.4L519.6 560.3L522.7 562.1L525.7 563.7L528.7 564.9L531.8 565.6L534.8 566.0L537.8 566.0L540.9 565.7L543.9 565.3L546.9 564.7L549.9 563.9L553.0 563.1L556.0 562.0"/>
               </g>
-
-              <!-- Foreground command palette -->
-              <g class="win-front">
-                <rect class="f-surface s-strong" x="272" y="136" width="368" height="224" rx="14"/>
-                <path class="s-line" d="M272 180h368" fill="none"/>
-                <circle class="s-accent" cx="294" cy="158" r="4.5" fill="none" stroke-width="1.6"/>
-                <rect class="f-ink" x="308" y="153" width="110" height="9" rx="4.5"/>
-                <rect class="f-soft" x="436" y="155" width="56" height="7" rx="3.5"/>
-
-                <rect class="f-accent-soft" x="288" y="194" width="336" height="36" rx="7"/>
-                <rect class="s-accent" x="288" y="194" width="336" height="36" rx="7" fill="none" stroke-width="1.3"/>
-                <rect class="f-accent" x="302" y="207" width="10" height="10" rx="2"/>
-                <rect class="f-ink" x="322" y="209" width="96" height="7" rx="3.5"/>
-                <text class="t-muted" x="608" y="216" font-size="10" text-anchor="end">Enter</text>
-
-                <rect class="f-soft" x="302" y="248" width="10" height="10" rx="2"/>
-                <rect class="f-muted" x="322" y="250" width="132" height="7" rx="3.5"/>
-
-                <rect class="f-soft" x="302" y="282" width="10" height="10" rx="2"/>
-                <rect class="f-muted" x="322" y="284" width="88" height="7" rx="3.5"/>
-
-                <path class="s-line" d="M272 324h368" fill="none"/>
-                <rect class="f-soft" x="288" y="336" width="64" height="6" rx="3"/>
-                <text class="t-muted" x="608" y="343" font-size="10" text-anchor="end">esc</text>
-              </g>
-
-              <!-- Pointer cursor -->
-              <g transform="translate(560 224)">
-                <path d="M0 0 4 24 10 17 18 26 22 23 14 14 23 12Z" class="f-ink s-bg" stroke-width="1.5" stroke-linejoin="round"/>
-              </g>
-
-              <!-- Dimension ticks -->
-              <g class="s-muted" fill="none" stroke-width="1">
-                <path d="M80 394v12m392-12v12M80 400h392"/>
-              </g>
-              <text class="t-muted" x="276" y="388" font-size="10" letter-spacing="1.5" text-anchor="middle">KEYBOARD FIRST</text>
             </svg>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <div class="feature-body">
-            <h3 class="h3 feature-title">
-              <a href="https://github.com/Consciencieux" target="_blank" rel="noopener noreferrer" data-en="Tools that stay out of the way" data-zh="不打扰人的工具">Tools that stay out of the way</a>
-            </h3>
-            <p class="meta-label" data-en="Desktop utility · Interaction" data-zh="桌面工具 · 交互设计">Desktop utility · Interaction</p>
-            <p class="body-text" data-en="An exploration of lightweight desktop software: instant launch, keyboard-first flows, local data, and interfaces that disappear once the task is done." data-zh="关于轻量桌面软件的探索：随手即开、键盘优先的操作流、本地数据，以及任务完成后即刻隐退的界面。">
-              An exploration of lightweight desktop software: instant launch, keyboard-first flows, local data, and interfaces that disappear once the task is done.
-            </p>
-            <a class="text-link" href="https://github.com/Consciencieux" target="_blank" rel="noopener noreferrer">
-              <span data-en="Browse on GitHub" data-zh="在 GitHub 查看">Browse on GitHub</span>
-              <svg class="icon icon-sm"><use href="#i-arrow-up-right"/></svg>
-            </a>
-          </div>
-        </article>
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="shell">
+        <div class="section-head">
+          <h2 class="h2" id="work-title" data-en="Work">作品</h2>
+        </div>
 
-        <div class="work-grid">
-          <!-- Card 1: Tiling windows / hatching -->
-          <article class="work-card reveal">
-            <div class="card-media" style="--plate-bg: var(--plate-stone);">
-              <svg class="art-svg" viewBox="0 0 480 360" role="img" aria-label="Tiling window tree diagram">
-                <defs>
-                  <pattern id="hatch-1" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                    <line x1="0" y1="0" x2="0" y2="8" class="s-accent" stroke-width="1"/>
-                  </pattern>
-                </defs>
-                <rect x="90" y="56" width="300" height="248" rx="8" class="s-strong f-surface"/>
-                <rect x="106" y="72" width="128" height="216" rx="3" fill="url(#hatch-1)" class="s-accent"/>
-                <rect x="250" y="72" width="124" height="102" rx="3" class="s-line f-plate"/>
-                <rect x="250" y="190" width="124" height="98" rx="3" class="s-line f-surface"/>
-                <rect class="f-ink" x="118" y="92" width="60" height="6" rx="3" opacity="0.7"/>
-                <rect class="f-muted" x="264" y="90" width="52" height="6" rx="3"/>
-                <rect class="f-muted" x="264" y="208" width="68" height="6" rx="3"/>
-                <path d="M40 180h50m300 0h50" class="s-line"/>
-                <circle cx="40" cy="180" r="3" class="f-accent"/>
-                <circle cx="440" cy="180" r="3" class="f-accent"/>
-              </svg>
+        <div class="project-list">
+          <article class="project-item">
+            <div class="project-media media-phones">
+              <img src="assets/projects/marknote-editor.webp" width="496" height="1082" loading="lazy" decoding="async" alt="MarkNote 文稿源码编辑界面" data-alt-en="MarkNote Markdown source editing view">
+              <img src="assets/projects/marknote-latex.webp" width="496" height="1082" loading="lazy" decoding="async" alt="MarkNote LaTeX 数学公式预览界面" data-alt-en="MarkNote LaTeX equation preview view">
             </div>
-            <h3 class="card-title">
-              <a href="https://github.com/Consciencieux" target="_blank" rel="noopener noreferrer" data-en="Window &amp; workflow studies" data-zh="窗口与工作流实验">Window &amp; workflow studies</a>
-            </h3>
-            <p class="meta-label" data-en="Systems · Tooling" data-zh="系统 · 工具">Systems · Tooling</p>
-            <p class="card-desc" data-en="Small experiments with tiling layouts, automation scripts, and removing repetitive steps." data-zh="关于平铺布局、自动化脚本与减少重复步骤的小实验。">Small experiments with tiling layouts, automation scripts, and removing repetitive steps.</p>
+            <div class="project-body">
+              <h3 class="h3">MarkNote</h3>
+              <p class="body-text" data-en="A local document editor for HarmonyOS that I built independently. Supports offline preview and editing of Markdown, LaTeX, SVG, and plain text, with outline navigation, split view on wide screens, multi-encoding files, and draft recovery.">
+                个人独立开发的本地文稿编辑器，支持 Markdown、LaTeX、SVG 和纯文本的离线编辑与预览，带大纲跳转、宽屏分栏和多编码文件读写。
+              </p>
+              <div class="text-links">
+                <a href="https://appgallery.huawei.com/app/detail?id=com.zhouyi.marknote" target="_blank" rel="noopener noreferrer" data-en="AppGallery">华为应用市场</a>
+                <a href="https://github.com/Consciencieux/MarkNote" target="_blank" rel="noopener noreferrer">GitHub</a>
+              </div>
+            </div>
           </article>
 
-          <!-- Card 2: Metro-map git graph -->
-          <article class="work-card reveal">
-            <div class="card-media" style="--plate-bg: var(--plate-clay);">
-              <svg class="art-svg" viewBox="0 0 480 360" role="img" aria-label="Feature branch diverging from and merging back into a main line">
-                <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M184 44v272" class="s-ink" stroke-width="2"/>
-                  <path d="M184 96C184 140 264 128 264 176S184 236 184 280" class="s-accent" stroke-width="3"/>
-                  <path d="M318 72v232" class="s-muted" stroke-width="1.8" opacity="0.55"/>
-                </g>
-                <g class="f-plate-bg s-ink" stroke-width="2">
-                  <circle cx="184" cy="72" r="7"/>
-                  <circle cx="184" cy="188" r="7"/>
-                  <circle cx="184" cy="304" r="7"/>
-                  <circle cx="318" cy="116" r="5.5"/>
-                  <circle cx="318" cy="256" r="5.5"/>
-                </g>
-                <g class="f-surface s-accent" stroke-width="2.5">
-                  <circle cx="184" cy="96" r="8"/>
-                  <circle cx="264" cy="176" r="9"/>
-                  <circle cx="184" cy="280" r="8"/>
-                </g>
-                <circle cx="264" cy="176" r="3.5" class="f-accent"/>
-                <path d="M350 164h44m-44 24h44" class="s-muted" stroke-width="1.4"/>
-                <circle cx="404" cy="164" r="2.5" class="f-accent"/>
-                <circle cx="404" cy="188" r="2.5" class="f-muted"/>
-              </svg>
+          <article class="project-item">
+            <div class="project-media media-frame">
+              <img src="assets/projects/tank-trouble.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Tank Trouble 四人电脑对局实时画面" data-alt-en="Tank Trouble live four-player match view">
             </div>
-            <h3 class="card-title">
-              <a href="https://github.com/Consciencieux" target="_blank" rel="noopener noreferrer" data-en="Open-source contributions" data-zh="开源协作与共建">Open-source contributions</a>
-            </h3>
-            <p class="meta-label" data-en="Open source · Community" data-zh="开源 · 社区">Open source · Community</p>
-            <p class="card-desc" data-en="Fixes, interface polish, and features shaped through issues, code review, and shared ownership." data-zh="通过 issue、代码评审与共同维护，打磨功能与交互细节。">Fixes, interface polish, and features shaped through issues, code review, and shared ownership.</p>
-          </article>
-
-          <!-- Card 3: Model calibration plot -->
-          <article class="work-card reveal">
-            <div class="card-media" style="--plate-bg: var(--plate-mist);">
-              <svg class="art-svg" viewBox="0 0 480 360" role="img" aria-label="Model calibration curve with scatter points">
-                <g class="s-line" fill="none" stroke-width="1">
-                  <path d="M84 52v232h316"/>
-                  <path d="M84 230h316M84 168h316M84 106h316" opacity="0.6" stroke-dasharray="3 5"/>
-                  <path d="M168 52v232M252 52v232M336 52v232" opacity="0.35"/>
-                </g>
-                <!-- y = x reference -->
-                <path d="M84 284 364 72" class="s-muted" stroke-width="1.2" stroke-dasharray="4 5" fill="none"/>
-                <!-- confidence band -->
-                <path d="M92 274 C160 248, 240 156, 360 96 L360 124 C244 180, 168 268, 92 282 Z" class="f-accent-soft"/>
-                <!-- fitted curve -->
-                <path d="M92 278 C160 256, 244 172, 360 108" class="s-accent" stroke-width="2.5" fill="none"/>
-                <!-- observations -->
-                <g class="f-surface s-ink" stroke-width="1.4">
-                  <circle cx="108" cy="262" r="4.5"/><circle cx="128" cy="278" r="4.5"/>
-                  <circle cx="146" cy="246" r="4.5"/><circle cx="168" cy="252" r="4.5"/>
-                  <circle cx="190" cy="216" r="4.5"/><circle cx="212" cy="228" r="4.5"/>
-                  <circle cx="228" cy="192" r="4.5"/><circle cx="252" cy="180" r="4.5"/>
-                  <circle cx="274" cy="162" r="4.5"/><circle cx="292" cy="172" r="4.5"/>
-                  <circle cx="310" cy="138" r="4.5"/><circle cx="330" cy="130" r="4.5"/>
-                  <circle cx="348" cy="112" r="4.5"/><circle cx="182" cy="268" r="4.5"/>
-                  <circle cx="262" cy="206" r="4.5"/><circle cx="322" cy="158" r="4.5"/>
-                </g>
-                <circle cx="244" cy="186" r="5.5" class="f-accent"/>
-              </svg>
+            <div class="project-body">
+              <h3 class="h3" data-en="Tank Trouble: Game & training">Tank Trouble 游戏与策略训练</h3>
+              <p class="body-text" data-en="A Godot game plus a Python training pipeline. Policies start from rule-based demonstrations and correction samples, update through PPO in self-play rounds, and export to ONNX models that can be imported directly into the game's AI seats.">
+                Godot 写的游戏加上 Python 训练管线。策略先学规则车手的示范，再用 PPO 在对战里继续训练，最后导出 ONNX 模型，导入游戏里的 AI 位置就能开打。
+              </p>
+              <div class="text-links">
+                <a href="https://github.com/Consciencieux/Tank-Trouble" target="_blank" rel="noopener noreferrer" data-en="Game repository">游戏仓库</a>
+                <a href="https://github.com/Consciencieux/shooting-policies" target="_blank" rel="noopener noreferrer" data-en="Training repository">训练仓库</a>
+              </div>
             </div>
-            <h3 class="card-title">
-              <a href="https://github.com/Consciencieux" target="_blank" rel="noopener noreferrer" data-en="Model &amp; agent experiments" data-zh="模型与智能体实验">Model &amp; agent experiments</a>
-            </h3>
-            <p class="meta-label" data-en="Machine learning · Evaluation" data-zh="机器学习 · 评估">Machine learning · Evaluation</p>
-            <p class="card-desc" data-en="Probing how language models and agent pipelines behave — and how to measure them honestly." data-zh="探索语言模型与智能体工作流的行为，以及如何诚实地衡量它们。">Probing how language models and agent pipelines behave — and how to measure them honestly.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Research & Interests -->
     <section class="section" id="research" aria-labelledby="research-title">
       <div class="shell">
-        <div class="section-head reveal">
-          <h2 class="h2" id="research-title" data-en="Research &amp; interests" data-zh="研究与兴趣">Research &amp; interests</h2>
-          <p class="section-note" data-en="Questions that pull me back to the desk." data-zh="那些让我回到书桌前的问题。">Questions that pull me back to the desk.</p>
+        <div class="section-head">
+          <h2 class="h2" id="research-title" data-en="Research interests">研究兴趣</h2>
         </div>
 
-        <div class="accordion-list reveal">
-          <div class="acc-item">
-            <h3 class="acc-heading">
-              <button type="button" class="acc-trigger" aria-expanded="true" aria-controls="res-panel-1" id="res-btn-1">
-                <span class="acc-title" data-en="Model evaluation &amp; intelligence" data-zh="模型评估与智能">Model evaluation &amp; intelligence</span>
-                <span class="acc-summary" data-en="What benchmarks measure — and what they miss about reasoning." data-zh="基准测试衡量了什么，又遗漏了推理的哪些部分。">What benchmarks measure — and what they miss about reasoning.</span>
-                <span class="acc-icon" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span>
-              </button>
-            </h3>
-            <div class="acc-panel is-open" id="res-panel-1" role="region" aria-labelledby="res-btn-1">
-              <div class="acc-inner">
-                <div class="acc-content">
-                  <p class="body-text" data-en="I’m interested in how we know a model genuinely generalizes rather than memorizes. That means looking beyond a single aggregate score: failure modes, distribution shifts, and evaluation protocols that stay honest as models improve." data-zh="我关心如何判断模型是在真正泛化，而非记住答案。这意味着不止看一个总分：观察失败模式、分布偏移，以及在模型能力不断提升时依然诚实的评估方法。">
-                    I’m interested in how we know a model genuinely generalizes rather than memorizes. That means looking beyond a single aggregate score: failure modes, distribution shifts, and evaluation protocols that stay honest as models improve.
-                  </p>
-                  <ul class="tag-list" aria-label="Topics">
-                    <li data-en="Evaluation" data-zh="模型评估">Evaluation</li>
-                    <li data-en="Reinforcement learning" data-zh="强化学习">Reinforcement learning</li>
-                    <li data-en="Language models" data-zh="大语言模型">Language models</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="acc-item">
-            <h3 class="acc-heading">
-              <button type="button" class="acc-trigger" aria-expanded="false" aria-controls="res-panel-2" id="res-btn-2">
-                <span class="acc-title" data-en="Human–computer interaction" data-zh="人机交互">Human–computer interaction</span>
-                <span class="acc-summary" data-en="Why some tools feel effortless and others feel like friction." data-zh="为什么有些工具用起来毫不费力，有些却处处生涩。">Why some tools feel effortless and others feel like friction.</span>
-                <span class="acc-icon" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span>
-              </button>
-            </h3>
-            <div class="acc-panel" id="res-panel-2" role="region" aria-labelledby="res-btn-2">
-              <div class="acc-inner">
-                <div class="acc-content">
-                  <p class="body-text" data-en="Latency, feedback, typography, and sensible defaults decide whether an interface earns trust. I like studying these details through small, working prototypes rather than static mockups alone." data-zh="延迟、反馈、字体排印与默认设置，决定了界面能否赢得信任。我喜欢通过可运行的小原型，而不只是静态稿，来检验这些细节。">
-                    Latency, feedback, typography, and sensible defaults decide whether an interface earns trust. I like studying these details through small, working prototypes rather than static mockups alone.
-                  </p>
-                  <ul class="tag-list" aria-label="Topics">
-                    <li data-en="Interaction" data-zh="交互设计">Interaction</li>
-                    <li data-en="Typography" data-zh="字体排印">Typography</li>
-                    <li data-en="Prototyping" data-zh="快速原型">Prototyping</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="acc-item">
-            <h3 class="acc-heading">
-              <button type="button" class="acc-trigger" aria-expanded="false" aria-controls="res-panel-3" id="res-btn-3">
-                <span class="acc-title" data-en="Software engineering &amp; tools" data-zh="软件工程与工具">Software engineering &amp; tools</span>
-                <span class="acc-summary" data-en="Clean architecture, readable code, and humane developer experience." data-zh="清晰的架构、可读的代码，以及体恤开发者的体验。">Clean architecture, readable code, and humane developer experience.</span>
-                <span class="acc-icon" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span>
-              </button>
-            </h3>
-            <div class="acc-panel" id="res-panel-3" role="region" aria-labelledby="res-btn-3">
-              <div class="acc-inner">
-                <div class="acc-content">
-                  <p class="body-text" data-en="Software lasts longer when its structure is easy to reason about. I enjoy building small utilities and contributing to open source, where clarity and maintenance matter as much as cleverness." data-zh="结构易于理解的软件才能走得更远。我喜欢构建小工具、参与开源，在那里清晰与可维护性和技巧本身同样重要。">
-                    Software lasts longer when its structure is easy to reason about. I enjoy building small utilities and contributing to open source, where clarity and maintenance matter as much as cleverness.
-                  </p>
-                  <ul class="tag-list" aria-label="Topics">
-                    <li data-en="Architecture" data-zh="软件架构">Architecture</li>
-                    <li data-en="Developer experience" data-zh="开发者体验">Developer experience</li>
-                    <li data-en="Open source" data-zh="开源协作">Open source</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="acc-item">
-            <h3 class="acc-heading">
-              <button type="button" class="acc-trigger" aria-expanded="false" aria-controls="res-panel-4" id="res-btn-4">
-                <span class="acc-title" data-en="Networks &amp; structure" data-zh="网络与系统结构">Networks &amp; structure</span>
-                <span class="acc-summary" data-en="How complex systems organize flows of people, packets, and ideas." data-zh="复杂系统如何组织人、数据包与思想的流动。">How complex systems organize flows of people, packets, and ideas.</span>
-                <span class="acc-icon" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span>
-              </button>
-            </h3>
-            <div class="acc-panel" id="res-panel-4" role="region" aria-labelledby="res-btn-4">
-              <div class="acc-inner">
-                <div class="acc-content">
-                  <p class="body-text" data-en="From packet routing to transit maps, networks reveal how local rules produce global order. It’s a lens that connects algorithms to the physical world outside the screen." data-zh="从数据包路由到城市交通图，网络揭示了局部规则如何涌现出整体秩序。它把算法与屏幕之外的物理世界连接在了一起。">
-                    From packet routing to transit maps, networks reveal how local rules produce global order. It’s a lens that connects algorithms to the physical world outside the screen.
-                  </p>
-                  <ul class="tag-list" aria-label="Topics">
-                    <li data-en="Algorithms" data-zh="算法">Algorithms</li>
-                    <li data-en="Complex systems" data-zh="复杂系统">Complex systems</li>
-                    <li data-en="Optimization" data-zh="优化">Optimization</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <ul class="interest-list">
+          <li class="interest-row">
+            <p class="interest-title" data-en="Reinforcement learning">强化学习</p>
+            <p class="interest-desc" data-en="Training policies in adversarial games with imitation and PPO, and making the training process stable.">用模仿学习和 PPO 训练对抗游戏里的策略，关注训练过程稳不稳定。</p>
+          </li>
+          <li class="interest-row">
+            <p class="interest-title" data-en="Model evaluation">模型评估</p>
+            <p class="interest-desc" data-en="Comparing models fairly under the same maps and seeds, and looking at how they actually lose.">在相同地图和种子下公平比较模型，看胜率，也看它们具体是怎么输的。</p>
+          </li>
+          <li class="interest-row">
+            <p class="interest-title" data-en="Software engineering">软件工程</p>
+            <p class="interest-desc" data-en="Clear code structure, tests, and reliable file handling for everyday tools.">清晰的代码结构、测试，以及日常工具里可靠的文件读写。</p>
+          </li>
+          <li class="interest-row">
+            <p class="interest-title" data-en="Human–computer interaction">人机交互</p>
+            <p class="interest-desc" data-en="Interface details in editors and document tools that affect daily use.">编辑器和文档工具里影响日常手感的交互细节。</p>
+          </li>
+        </ul>
       </div>
     </section>
 
-    <!-- Notes -->
     <section class="section" id="notes" aria-labelledby="notes-title">
       <div class="shell">
-        <div class="section-head reveal">
-          <h2 class="h2" id="notes-title" data-en="Notes &amp; thinking" data-zh="笔记与随想">Notes &amp; thinking</h2>
-          <p class="section-note" data-en="Short notes on craft and computing." data-zh="关于技术与思考的短笔记。">Short notes on craft and computing.</p>
+        <div class="section-head notes-head">
+          <h2 class="h2" id="notes-title" data-en="Notes">笔记</h2>
         </div>
-
-        <div class="accordion-list notes-list reveal">
-          <div class="acc-item">
-            <h3 class="acc-heading">
-              <button type="button" class="acc-trigger note-trigger" aria-expanded="false" aria-controls="note-panel-1" id="note-btn-1">
-                <span class="note-tag" data-en="Craft" data-zh="技艺">Craft</span>
-                <span class="acc-title note-title" data-en="On reading code slowly" data-zh="慢慢读代码">On reading code slowly</span>
-                <span class="acc-icon" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span>
-              </button>
-            </h3>
-            <div class="acc-panel" id="note-panel-1" role="region" aria-labelledby="note-btn-1">
-              <div class="acc-inner">
-                <div class="acc-content note-body">
-                  <p class="body-text" data-en="It’s tempting to start editing the moment something looks wrong. Most of the time, though, a bug is a symptom of an assumption we haven’t understood yet. Reading call paths slowly, tracing data from input to output, and writing down invariants before touching code almost always saves hours later. The keyboard is the last part of debugging." data-zh="看到不对劲的地方就立刻动手改，是一种很自然的冲动。但多数时候，bug 只是一个症状，根源是我们尚未理解的某个假设。顺着调用链慢慢读下去，追踪数据从输入到输出的路径，在改代码之前写下关键的不变量——这些习惯往往能省掉后面几个小时的返工。键盘是调试的最后一步。">
-                    It’s tempting to start editing the moment something looks wrong. Most of the time, though, a bug is a symptom of an assumption we haven’t understood yet. Reading call paths slowly, tracing data from input to output, and writing down invariants before touching code almost always saves hours later. The keyboard is the last part of debugging.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="acc-item">
-            <h3 class="acc-heading">
-              <button type="button" class="acc-trigger note-trigger" aria-expanded="false" aria-controls="note-panel-2" id="note-btn-2">
-                <span class="note-tag" data-en="Design" data-zh="设计">Design</span>
-                <span class="acc-title note-title" data-en="Why quiet interfaces age well" data-zh="为什么安静的界面更耐看">Why quiet interfaces age well</span>
-                <span class="acc-icon" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span>
-              </button>
-            </h3>
-            <div class="acc-panel" id="note-panel-2" role="region" aria-labelledby="note-btn-2">
-              <div class="acc-inner">
-                <div class="acc-content note-body">
-                  <p class="body-text" data-en="Trends in interface decoration fade quickly because they compete with the content they were meant to frame. When hierarchy comes from scale, weight, alignment, and space, the screen stays legible long after a particular shadow or gradient goes out of fashion. Restraint is not emptiness; it is editing until only the signal remains." data-zh="界面装饰的潮流总是很快过时，因为它们在与本应衬托的内容争夺注意力。当层级来自字号、字重、对齐与留白时，无论阴影或渐变如何变迁，屏幕依然清晰可读。克制不等于空无一物，而是不断删减，直到只留下信息本身。">
-                    Trends in interface decoration fade quickly because they compete with the content they were meant to frame. When hierarchy comes from scale, weight, alignment, and space, the screen stays legible long after a particular shadow or gradient goes out of fashion. Restraint is not emptiness; it is editing until only the signal remains.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="acc-item">
-            <h3 class="acc-heading">
-              <button type="button" class="acc-trigger note-trigger" aria-expanded="false" aria-controls="note-panel-3" id="note-btn-3">
-                <span class="note-tag" data-en="Evaluation" data-zh="评估">Evaluation</span>
-                <span class="acc-title note-title" data-en="Numbers are evidence, not verdicts" data-zh="数字是证据，而非判决">Numbers are evidence, not verdicts</span>
-                <span class="acc-icon" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span>
-              </button>
-            </h3>
-            <div class="acc-panel" id="note-panel-3" role="region" aria-labelledby="note-btn-3">
-              <div class="acc-inner">
-                <div class="acc-content note-body">
-                  <p class="body-text" data-en="Every benchmark is a lossy compression of a capability we care about. Once a score becomes a target, optimizing for the score and improving the capability quietly diverge. Good evaluation asks two questions at once: did the number move, and did the behavior we actually care about move with it?" data-zh="每一个基准测试，都是我们在意能力的一种有损压缩。当分数一旦变成目标，优化分数与提升能力就会悄悄分道扬镳。好的评估同时问两个问题：数字变了吗？我们真正关心的行为也跟着变了吗？">
-                    Every benchmark is a lossy compression of a capability we care about. Once a score becomes a target, optimizing for the score and improving the capability quietly diverge. Good evaluation asks two questions at once: did the number move, and did the behavior we actually care about move with it?
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- About -->
-    <section class="section" id="about" aria-labelledby="about-title">
-      <div class="shell">
-        <div class="section-head reveal">
-          <h2 class="h2" id="about-title" data-en="About" data-zh="关于">About</h2>
-        </div>
-
-        <div class="about-grid">
-          <figure class="about-figure reveal">
-            <div class="identity-card" aria-hidden="true">
-              <svg class="identity-svg" viewBox="0 0 520 620" preserveAspectRatio="xMidYMid slice">
-                <rect width="520" height="620" class="f-plate"/>
-                <rect x="28" y="28" width="464" height="564" class="s-frame" fill="none"/>
-                <path d="M28 20v16m-8-8h16M492 20v16m-8-8h16M28 584v16m-8-8h16M492 584v16m-8-8h16" class="s-register" fill="none"/>
-              </svg>
-              <div class="identity-inner">
-                <div class="identity-monogram">Y<span class="monogram-amp">·</span>Z</div>
-                <div class="identity-name">Yi Zhou</div>
-                <div class="identity-role" data-en="Computer Science" data-zh="计算机科学">Computer Science</div>
-                <div class="identity-clock-row">
-                  <span class="identity-clock-label">LOCAL TIME</span>
-                  <code class="identity-clock" id="local-clock">--:--:--</code>
-                </div>
-              </div>
-            </div>
-            <figcaption class="about-caption">
-              <span data-en="Yi Zhou — Personal homepage" data-zh="周熠 — 个人主页">Yi Zhou — Personal homepage</span>
-              <span class="caption-faint">UTC+8</span>
-            </figcaption>
-          </figure>
-
-          <div class="about-copy reveal">
-            <p class="about-lead" data-en="I enjoy the space where rigorous logic meets careful design." data-zh="我喜欢严谨逻辑与细致设计相遇的地方。">I enjoy the space where rigorous logic meets careful design.</p>
-            <p class="body-text" data-en="I’m a computer science undergraduate with a soft spot for well-built tools. Whether I’m writing C++ or working on higher-level systems, I like understanding what happens underneath and making the result feel simple on the surface." data-zh="我是一名计算机科学专业本科生，偏爱做工扎实的工具。无论是写 C++ 还是更高层的系统，我都喜欢弄清楚底层的运行方式，再把最终呈现做得简单自然。">
-              I’m a computer science undergraduate with a soft spot for well-built tools. Whether I’m writing C++ or working on higher-level systems, I like understanding what happens underneath and making the result feel simple on the surface.
-            </p>
-            <p class="body-text" data-en="Good engineering, to me, is mostly attention to detail: honest naming, predictable behavior, and respect for the person on the other side of the screen. Away from the keyboard, I like walking around cities and observing how transit lines stitch neighborhoods together." data-zh="在我看来，好的工程很大程度上是对细节的上心：诚实的命名、可预期的行为，以及对屏幕另一端使用者的尊重。离开键盘时，我喜欢在城市里散步，看轨道交通如何把一片片街区缝合在一起。">
-              Good engineering, to me, is mostly attention to detail: honest naming, predictable behavior, and respect for the person on the other side of the screen. Away from the keyboard, I like walking around cities and observing how transit lines stitch neighborhoods together.
-            </p>
-
-            <dl class="facts-list">
-              <div class="fact-row">
-                <dt data-en="Now" data-zh="现状">Now</dt>
-                <dd data-en="Computer science undergraduate" data-zh="计算机科学专业在读">Computer science undergraduate</dd>
-              </div>
-              <div class="fact-row">
-                <dt data-en="Exploring" data-zh="关注">Exploring</dt>
-                <dd data-en="AI systems, software craft, interaction" data-zh="智能系统、软件工程、交互设计">AI systems, software craft, interaction</dd>
-              </div>
-              <div class="fact-row">
-                <dt>GitHub</dt>
-                <dd>
-                  <a class="inline-link" href="https://github.com/Consciencieux" target="_blank" rel="noopener noreferrer">
-                    <span>@Consciencieux</span>
-                    <svg class="icon icon-sm"><use href="#i-arrow-up-right"/></svg>
-                  </a>
-                </dd>
-              </div>
-            </dl>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section class="section contact-section" id="contact" aria-labelledby="contact-title">
-      <div class="shell contact-grid reveal">
-        <div class="contact-copy">
-          <h2 class="display-sm" id="contact-title" data-en='Let’s make something <em>last</em><span class="accent-dot">.</span>' data-zh='一起做点<em>长久</em>的东西。'>Let’s make something <em>last</em><span class="accent-dot">.</span></h2>
-          <p class="body-text contact-sub" data-en="Always glad to talk about code, research ideas, or interesting problems." data-zh="欢迎交流代码、研究想法或有趣的问题。">Always glad to talk about code, research ideas, or interesting problems.</p>
-        </div>
-        <div class="contact-actions">
-          <a href="https://github.com/Consciencieux" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-            <span data-en="Connect on GitHub" data-zh="在 GitHub 联系我">Connect on GitHub</span>
-            <svg class="icon"><use href="#i-arrow-up-right"/></svg>
-          </a>
-          <a href="#top" class="text-link">
-            <span data-en="Back to top" data-zh="回到顶部">Back to top</span>
-            <svg class="icon icon-sm"><use href="#i-arrow-up"/></svg>
-          </a>
-        </div>
+        <p class="empty-state" data-en="No public notes yet.">暂无公开笔记。</p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="shell footer-inner">
-      <span>© 2026 Yi Zhou</span>
-      <div class="footer-right">
-        <span class="colophon" data-en="Set in Instrument Serif &amp; Inter" data-zh="字体：Instrument Serif 与 Inter">Set in Instrument Serif &amp; Inter</span>
-        <a href="https://github.com/Consciencieux" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="#top" data-en="Top" data-zh="顶部">Top</a>
-      </div>
-    </div>
+    <div class="shell">© 2026 Yi Zhou</div>
   </footer>
 
   <script src="script.js" defer></script>

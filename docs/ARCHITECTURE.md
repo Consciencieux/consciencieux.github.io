@@ -45,8 +45,3 @@
 ## 对外元数据
 
 姓名、页面标题和简介摘要有多个副本：`<title>`、meta description、Open Graph、JSON-LD、`UI.title`，以及静态的 `assets/og.png`（1200×630）。改这些内容时搜索全仓同步。`applyLanguage()` 只更新 `document.title`，其余静态元数据不会跟语言变化。分享图只在对外信息或首屏明显变化时更新。
-
-## 已知问题
-
-- `styles.css` 对 `a, button` 的全局 `transition` 也会在主题切换时触发，链接和按钮的文字颜色会比正文慢约 180ms；修它时把过渡限定到 hover/focus，而不是扩大全局过渡。
-- Chromium 直接以 `file://` 打开时，字体 `<link rel="preload">` 会报 CORS/未使用错误；字体实际能正常加载并渲染。若触碰字体加载，可考虑删掉相关 preload。

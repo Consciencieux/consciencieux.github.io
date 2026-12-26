@@ -128,7 +128,7 @@ img, svg {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  a, button {
+  html:not(.theme-switching) :is(a, button) {
     transition: color var(--t-fast) var(--ease), text-decoration-color var(--t-fast) var(--ease),
                 background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
   }

@@ -18,18 +18,20 @@
   <link rel="canonical" href="https://consciencieux.github.io/">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 
-  <link rel="preload" href="assets/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
-
   <link rel="stylesheet" href="styles.css">
 
   <script>
     window.setTheme = function (dark, persist) {
-      document.documentElement.classList.toggle('dark', dark);
+      var root = document.documentElement;
+      if (persist) root.classList.add('theme-switching');
+      root.classList.toggle('dark', dark);
       var meta = document.getElementById('meta-theme-color');
       if (meta) meta.setAttribute('content', dark ? '#0A0A0B' : '#F6F5F2');
       if (persist) {
         try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+        // Apply the new colors before restoring interaction transitions.
+        void root.offsetWidth;
+        root.classList.remove('theme-switching');
       }
     };
     (function () {

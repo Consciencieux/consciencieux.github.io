@@ -30,5 +30,3 @@ python3 -m http.server 8123
 - 布局/字体：320、390、1440px 无横向滚动；可点击区域至少 44px；顶栏各项中线一致。实际字体看 DevTools 的 Rendered Fonts，不看 `getComputedStyle` 的字体栈。
 - 画板：指针进入后至少一条 path 的 `d` 变化；移出后恢复到原字符串；`prefers-reduced-motion` 下不动；点击不产生额外行为。
 - 内容：确认页面文字、`alt`、meta、JSON-LD 与图片加载对应改动；只有对外信息或首屏变化时才重做 `assets/og.png`。
-
-已知诊断噪音：Chromium 直接打开 `file://` 时，两条字体 preload 会报 CORS/未使用错误；Rendered Fonts 显示字体渲染正常。

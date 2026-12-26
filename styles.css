@@ -22,14 +22,6 @@
   font-display: swap;
 }
 
-@font-face {
-  font-family: "Inter";
-  src: url("assets/fonts/inter-600.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
   --bg: #f6f5f2;
   --surface: #ffffff;
@@ -44,10 +36,27 @@
   --font-serif: "Instrument Serif", "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", serif;
   --font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
 
-  --radius-card: 16px;
+  /* Role-based typography tokens */
+  --fs-body: 1rem;
+  --fs-small: 0.9375rem;
+  --fs-caption: 0.875rem;
+  --fs-lead: 1.125rem;
+  --lh-body: 1.8;
+  --lh-lead: 1.85;
+  --lh-label: 1.6;
+
+  /* Shared link underline & motion tokens */
+  --link-offset: 0.24em;
+  --link-thickness: 1px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --t-fast: 180ms;
+  --radius-card: 16px;
   --header-h: 72px;
   color-scheme: light;
+}
+
+html[lang="en"] {
+  --lh-body: 1.75;
 }
 
 html.dark {
@@ -82,16 +91,16 @@ body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-sans);
-  font-size: 1.0625rem;
-  line-height: 1.65;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
   overflow-x: clip;
 }
 
-html[lang="zh-CN"] body {
-  line-height: 1.8;
+button {
+  font: inherit;
 }
 
-h1, h2, h3, p, ul, figure {
+h1, h2, h3, p, ul, dl, dd, figure {
   margin: 0;
 }
 
@@ -116,6 +125,13 @@ img, svg {
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a, button {
+    transition: color var(--t-fast) var(--ease), text-decoration-color var(--t-fast) var(--ease),
+                background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+  }
 }
 
 .shell {
@@ -150,7 +166,7 @@ img, svg {
   stroke-linejoin: round;
 }
 
-/* Typography */
+/* Typography roles */
 .display {
   font-family: var(--font-serif);
   font-weight: 400;
@@ -172,6 +188,7 @@ html[lang="zh-CN"] .display {
   line-height: 1.2;
 }
 
+/* h3 is exclusively the project title role */
 .h3 {
   font-family: var(--font-serif);
   font-weight: 400;
@@ -182,58 +199,65 @@ html[lang="zh-CN"] .display {
 .bio {
   margin-top: 24px;
   max-width: 35rem;
-  font-size: 1.125rem;
-  line-height: 1.85;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
   color: var(--fg);
 }
 
 .body-text {
-  font-size: 1rem;
-  line-height: 1.8;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
   color: var(--muted);
   max-width: 64ch;
 }
 
-/* Contact: one address per line, full visible address as link text */
-.contact-list {
-  margin-top: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.contact-line {
-  display: grid;
-  grid-template-columns: 5em 1fr;
-  align-items: baseline;
-  column-gap: 8px;
-}
-
-.contact-label {
-  font-size: 0.9375rem;
-  line-height: 1.6;
-  color: var(--fg);
-}
-
-.contact-link {
-  font-size: 0.9375rem;
-  line-height: 1.6;
+/* Inline text link roles — shared underline, offset, hover color, motion */
+.text-link-style,
+.contact-link,
+.text-links a {
   color: var(--fg);
   text-decoration: underline;
   text-decoration-color: var(--line-strong);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.24em;
-  white-space: nowrap;
+  text-decoration-thickness: var(--link-thickness);
+  text-underline-offset: var(--link-offset);
 }
 
-.contact-link:hover {
+.contact-link:hover,
+.text-links a:hover {
   color: var(--accent-ink);
   text-decoration-color: var(--accent);
 }
 
-@media (max-width: 360px) {
-  .contact-line { grid-template-columns: 4.5em 1fr; }
-  .contact-link { font-size: 0.84rem; }
+/* Contact: one address per line, label aligned, 44px non-overlapping hit area via pseudo-element */
+.contact-list {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.contact-line {
+  display: grid;
+  grid-template-columns: 4.2em minmax(0, 1fr);
+  align-items: center;
+  column-gap: 8px;
+  min-height: 44px;
+}
+
+.contact-label {
+  font-size: var(--fs-small);
+  line-height: var(--lh-label);
+  color: var(--fg);
+}
+
+.contact-link {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: var(--fs-small);
+  line-height: var(--lh-label);
+  white-space: nowrap;
 }
 
 .text-links {
@@ -248,16 +272,8 @@ html[lang="zh-CN"] .display {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font-size: 0.9375rem;
-  color: var(--fg);
-  text-decoration: underline;
-  text-decoration-color: var(--line-strong);
-  text-underline-offset: 0.26em;
-}
-
-.text-links a:hover {
-  color: var(--accent-ink);
-  text-decoration-color: var(--accent);
+  font-size: var(--fs-small);
+  line-height: var(--lh-label);
 }
 
 /* Skip link */
@@ -270,7 +286,7 @@ html[lang="zh-CN"] .display {
   background: var(--fg);
   color: var(--bg);
   padding: 0.75rem 1.25rem;
-  font-size: 0.875rem;
+  font-size: var(--fs-caption);
   text-decoration: none;
 }
 
@@ -278,7 +294,7 @@ html[lang="zh-CN"] .display {
   transform: none;
 }
 
-/* Header — all items strictly center-aligned in one row */
+/* Header */
 .site-header {
   position: sticky;
   top: 0;
@@ -288,8 +304,7 @@ html[lang="zh-CN"] .display {
   border-bottom: 1px solid transparent;
 }
 
-.site-header.scrolled,
-.site-header.menu-open {
+.site-header.scrolled {
   border-bottom-color: var(--line);
 }
 
@@ -312,6 +327,10 @@ html[lang="zh-CN"] .display {
   flex: none;
 }
 
+.wordmark:hover {
+  color: var(--accent-ink);
+}
+
 .header-right {
   display: flex;
   align-items: center;
@@ -329,17 +348,20 @@ html[lang="zh-CN"] .display {
   display: inline-flex;
   align-items: center;
   height: 44px;
-  font-size: 0.9375rem;
+  font-size: var(--fs-small);
   line-height: 1;
   color: var(--fg);
   text-decoration: none;
   white-space: nowrap;
 }
 
+/* Header navigation links share text-link hover feedback */
 .desktop-nav a:hover {
+  color: var(--accent-ink);
   text-decoration: underline;
-  text-decoration-color: var(--line-strong);
-  text-underline-offset: 0.3em;
+  text-decoration-thickness: var(--link-thickness);
+  text-decoration-color: var(--accent);
+  text-underline-offset: var(--link-offset);
 }
 
 .header-actions {
@@ -349,6 +371,7 @@ html[lang="zh-CN"] .display {
   height: 44px;
 }
 
+/* Text buttons (language) use text hover feedback; icon-only buttons use circular tint */
 .icon-btn {
   display: inline-flex;
   align-items: center;
@@ -364,13 +387,23 @@ html[lang="zh-CN"] .display {
   cursor: pointer;
 }
 
-.icon-btn:hover {
+.theme-btn:hover,
+.menu-btn:hover {
   background: color-mix(in srgb, var(--fg) 6%, transparent);
 }
 
 .lang-btn {
-  font-size: 0.875rem;
+  font-size: var(--fs-caption);
   font-weight: 500;
+  border-radius: 0;
+}
+
+.lang-btn:hover {
+  color: var(--accent-ink);
+  text-decoration: underline;
+  text-decoration-thickness: var(--link-thickness);
+  text-decoration-color: var(--accent);
+  text-underline-offset: var(--link-offset);
 }
 
 .icon-moon { display: block; }
@@ -402,9 +435,13 @@ html.dark .icon-sun { display: block; }
   display: flex;
   align-items: center;
   min-height: 52px;
-  font-size: 1.125rem;
+  font-size: var(--fs-lead);
   text-decoration: none;
   border-bottom: 1px solid var(--line);
+}
+
+.mobile-nav a:hover {
+  color: var(--accent-ink);
 }
 
 .mobile-nav a:last-child {
@@ -414,6 +451,11 @@ html.dark .icon-sun { display: block; }
 @media (max-width: 1023px) {
   .desktop-nav { display: none; }
   .menu-btn { display: inline-flex; }
+}
+
+@media (max-width: 350px) {
+  :root { --fs-small: 0.85rem; }
+  .contact-line { column-gap: 6px; }
 }
 
 /* Hero */
@@ -454,6 +496,7 @@ html.dark .icon-sun { display: block; }
   display: block;
   width: 100%;
   height: auto;
+  touch-action: pan-y;
 }
 
 #plotter-lines {
@@ -572,17 +615,20 @@ html.dark .icon-sun { display: block; }
   align-items: baseline;
 }
 
+/* List label role (p, not h3): font-size follows body role */
 .interest-title {
   grid-column: 1 / -1;
   font-weight: 500;
   font-family: var(--font-sans);
-  font-size: 1rem;
+  font-size: var(--fs-body);
+  line-height: var(--lh-label);
+  color: var(--fg);
 }
 
 .interest-desc {
   grid-column: 1 / -1;
-  font-size: 1rem;
-  line-height: 1.75;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
   color: var(--muted);
 }
 
@@ -597,16 +643,18 @@ html.dark .icon-sun { display: block; }
 }
 
 .empty-state {
-  font-size: 1rem;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
   color: var(--muted);
 }
 
-/* Footer — single line copyright only, no repeated links */
+/* Footer */
 .site-footer {
   padding-block: 24px 36px;
   border-top: 1px solid var(--line);
   margin-top: 16px;
-  font-size: 0.875rem;
+  font-size: var(--fs-caption);
+  line-height: var(--lh-body);
   color: var(--muted);
 }
 

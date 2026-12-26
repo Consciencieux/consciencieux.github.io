@@ -4,8 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#F6F5F2" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0A0A0B" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" id="meta-theme-color" content="#F6F5F2">
 
   <title>周熠 — 个人主页</title>
   <meta name="description" content="周熠（Yi Zhou）的个人主页，江苏大学计算机科学与技术本科生。开发 HarmonyOS 应用 MarkNote，进行 Tank Trouble 强化学习策略训练。">
@@ -25,17 +24,27 @@
   <link rel="stylesheet" href="styles.css">
 
   <script>
+    window.setTheme = function (dark, persist) {
+      document.documentElement.classList.toggle('dark', dark);
+      var meta = document.getElementById('meta-theme-color');
+      if (meta) meta.setAttribute('content', dark ? '#0A0A0B' : '#F6F5F2');
+      if (persist) {
+        try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+      }
+    };
     (function () {
-      var root = document.documentElement;
+      var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var savedLang = null;
       try {
         var savedTheme = localStorage.getItem('theme');
-        var dark = savedTheme ? savedTheme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-        root.classList.toggle('dark', dark);
-        var savedLang = localStorage.getItem('lang');
-        root.lang = savedLang === 'en' ? 'en' : 'zh-CN';
+        if (savedTheme) dark = savedTheme === 'dark';
+        savedLang = localStorage.getItem('lang');
       } catch (e) {}
+      window.setTheme(dark, false);
+      if (savedLang === 'en') document.documentElement.lang = 'en';
     })();
   </script>
+  <noscript><style>@media (max-width: 1023px) { .desktop-nav { display: flex; } .menu-btn { display: none; } }</style></noscript>
 
   <script type="application/ld+json">
   {
@@ -55,7 +64,7 @@
   </script>
 </head>
 <body id="top">
-  <a class="skip-link" href="#main" data-en="Skip to content" data-zh="跳转到主要内容">跳转到主要内容</a>
+  <a class="skip-link" href="#main" data-en="Skip to content">跳转到主要内容</a>
 
   <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
     <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
@@ -70,9 +79,9 @@
 
       <div class="header-right">
         <nav class="desktop-nav" aria-label="Primary">
-          <a href="#work" data-en="Work" data-zh="作品">作品</a>
-          <a href="#research" data-en="Interests" data-zh="研究兴趣">研究兴趣</a>
-          <a href="#notes" data-en="Notes" data-zh="笔记">笔记</a>
+          <a href="#work" data-en="Work">作品</a>
+          <a href="#research" data-en="Interests">研究兴趣</a>
+          <a href="#notes" data-en="Notes">笔记</a>
         </nav>
         <div class="header-actions">
           <button type="button" class="icon-btn lang-btn" id="lang-toggle" aria-label="Switch to English">
@@ -91,11 +100,7 @@
     </div>
 
     <div class="mobile-menu" id="mobile-menu" hidden>
-      <nav class="shell mobile-nav" aria-label="Mobile">
-        <a href="#work" data-en="Work" data-zh="作品">作品</a>
-        <a href="#research" data-en="Interests" data-zh="研究兴趣">研究兴趣</a>
-        <a href="#notes" data-en="Notes" data-zh="笔记">笔记</a>
-      </nav>
+      <nav class="shell mobile-nav" id="mobile-nav" aria-label="Mobile"></nav>
     </div>
   </header>
 
@@ -103,19 +108,19 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="shell hero-grid">
         <div class="hero-copy">
-          <h1 class="display" id="hero-title" data-en="Yi Zhou" data-zh="周熠">周熠</h1>
+          <h1 class="display" id="hero-title" data-en="Yi Zhou">周熠</h1>
 
-          <p class="bio" data-en="I am a sophomore majoring in Computer Science and Technology (Provincial Elite Class 2501) at Jiangsu University. I built MarkNote, a native HarmonyOS document editor on AppGallery, and also work on reinforcement learning policy training for Tank Trouble. My interests are software engineering, human–computer interaction, and model evaluation." data-zh="江苏大学计算机科学与技术专业（省拔尖班 2501）大二学生。独立开发了鸿蒙文稿应用 MarkNote，已上架华为应用市场；也在做 Tank Trouble 游戏的强化学习策略训练。平时关注软件工程、人机交互和模型评估。">
+          <p class="bio" data-en="I am a sophomore majoring in Computer Science and Technology (Provincial Elite Class 2501) at Jiangsu University. I built MarkNote, a native HarmonyOS document editor on AppGallery, and also work on reinforcement learning policy training for Tank Trouble. My interests are software engineering, human–computer interaction, and model evaluation.">
             江苏大学计算机科学与技术专业（省拔尖班 2501）大二学生。独立开发了鸿蒙文稿应用 MarkNote，已上架华为应用市场；也在做 Tank Trouble 游戏的强化学习策略训练。平时关注软件工程、人机交互和模型评估。
           </p>
 
           <div class="contact-list">
             <div class="contact-line">
-              <span class="contact-label" data-en="Email:" data-zh="邮件：">邮件：</span>
+              <span class="contact-label" data-en="Email:">邮件：</span>
               <a class="contact-link" href="mailto:zhouyi1227@stmail.ujs.edu.cn">zhouyi1227@stmail.ujs.edu.cn</a>
             </div>
             <div class="contact-line">
-              <span class="contact-label" data-en="Alt.:" data-zh="备用：">备用：</span>
+              <span class="contact-label" data-en="Alt.:">备用：</span>
               <a class="contact-link" href="mailto:zhouyi1227@outlook.com">zhouyi1227@outlook.com</a>
             </div>
             <div class="contact-line">
@@ -127,7 +132,7 @@
 
         <div class="hero-visual">
           <div class="plotter-plate">
-            <svg id="plotter-svg" viewBox="0 0 600 620" role="img" aria-label="曲线图形">
+            <svg id="plotter-svg" viewBox="0 0 600 620" role="img" aria-label="曲线图形" data-aria-en="Harmonic curve sketch">
               <g id="plotter-lines">
                 <path opacity="0.22" d="M44.0 58.0L47.0 56.8L50.1 55.9L53.1 55.0L56.1 54.1L59.1 53.3L62.2 52.5L65.2 51.7L68.2 50.9L71.3 50.2L74.3 49.5L77.3 48.8L80.4 48.2L83.4 47.6L86.4 47.1L89.4 46.6L92.5 46.3L95.5 46.1L98.5 46.0L101.6 46.1L104.6 46.5L107.6 47.1L110.7 48.0L113.7 49.2L116.7 50.7L119.7 52.4L122.8 54.3L125.8 56.3L128.8 58.3L131.9 60.3L134.9 62.1L137.9 63.8L140.9 65.4L144.0 66.7L147.0 67.8L150.0 68.8L153.1 69.7L156.1 70.4L159.1 71.0L162.2 71.5L165.2 72.0L168.2 72.3L171.2 72.6L174.3 72.9L177.3 73.1L180.3 73.3L183.4 73.5L186.4 73.6L189.4 73.7L192.4 73.8L195.5 73.8L198.5 73.9L201.5 73.9L204.6 73.8L207.6 73.8L210.6 73.7L213.7 73.5L216.7 73.2L219.7 72.9L222.7 72.5L225.8 71.9L228.8 71.2L231.8 70.2L234.9 69.0L237.9 67.6L240.9 65.8L244.0 63.6L247.0 61.1L250.0 58.2L253.0 54.9L256.1 51.3L259.1 47.6L262.1 43.7L265.2 39.9L268.2 36.3L271.2 33.0L274.2 30.0L277.3 27.4L280.3 25.1L283.3 23.3L286.4 21.8L289.4 20.6L292.4 19.6L295.5 18.9L298.5 18.4L301.5 18.0L304.5 17.8L307.6 17.6L310.6 17.6L313.6 17.7L316.7 17.8L319.7 18.0L322.7 18.2L325.8 18.5L328.8 18.9L331.8 19.2L334.8 19.7L337.9 20.1L340.9 20.6L343.9 21.2L347.0 21.8L350.0 22.4L353.0 23.2L356.0 24.0L359.1 24.9L362.1 25.9L365.1 27.0L368.2 28.2L371.2 29.7L374.2 31.3L377.3 33.2L380.3 35.3L383.3 37.7L386.3 40.4L389.4 43.3L392.4 46.4L395.4 49.8L398.5 53.2L401.5 56.6L404.5 59.9L407.6 63.0L410.6 65.8L413.6 68.4L416.6 70.6L419.7 72.4L422.7 73.9L425.7 75.1L428.8 76.0L431.8 76.7L434.8 77.2L437.8 77.6L440.9 77.8L443.9 77.8L446.9 77.8L450.0 77.7L453.0 77.5L456.0 77.3L459.1 77.0L462.1 76.7L465.1 76.3L468.1 75.9L471.2 75.4L474.2 75.0L477.2 74.5L480.3 73.9L483.3 73.4L486.3 72.8L489.3 72.2L492.4 71.5L495.4 70.9L498.4 70.2L501.5 69.5L504.5 68.7L507.5 67.9L510.6 67.1L513.6 66.2L516.6 65.3L519.6 64.3L522.7 63.4L525.7 62.4L528.7 61.5L531.8 60.6L534.8 59.7L537.8 58.9L540.9 58.3L543.9 57.9L546.9 57.6L549.9 57.5L553.0 57.6L556.0 58.0"/>
                 <path opacity="0.25" d="M44.0 70.3L47.0 68.7L50.1 67.3L53.1 66.1L56.1 64.9L59.1 63.8L62.2 62.7L65.2 61.6L68.2 60.5L71.3 59.5L74.3 58.6L77.3 57.6L80.4 56.8L83.4 56.0L86.4 55.2L89.4 54.6L92.5 54.2L95.5 53.9L98.5 53.8L101.6 54.0L104.6 54.4L107.6 55.2L110.7 56.4L113.7 58.0L116.7 59.9L119.7 62.2L122.8 64.7L125.8 67.4L128.8 70.2L131.9 72.9L134.9 75.5L137.9 77.9L140.9 80.0L144.0 81.9L147.0 83.6L150.0 85.1L153.1 86.3L156.1 87.4L159.1 88.3L162.2 89.0L165.2 89.7L168.2 90.3L171.2 90.7L174.3 91.1L177.3 91.5L180.3 91.8L183.4 92.0L186.4 92.2L189.4 92.4L192.4 92.5L195.5 92.6L198.5 92.7L201.5 92.7L204.6 92.7L207.6 92.6L210.6 92.4L213.7 92.2L216.7 91.9L219.7 91.5L222.7 90.9L225.8 90.1L228.8 89.1L231.8 87.9L234.9 86.4L237.9 84.4L240.9 82.1L244.0 79.3L247.0 75.9L250.0 72.1L253.0 67.8L256.1 63.1L259.1 58.0L262.1 52.9L265.2 47.7L268.2 42.7L271.2 38.1L274.2 33.8L277.3 30.1L280.3 26.9L283.3 24.1L286.4 21.9L289.4 20.0L292.4 18.6L295.5 17.5L298.5 16.6L301.5 16.0L304.5 15.6L307.6 15.3L310.6 15.2L313.6 15.3L316.7 15.4L319.7 15.6L322.7 15.9L325.8 16.2L328.8 16.7L331.8 17.2L334.8 17.7L337.9 18.3L340.9 19.0L343.9 19.7L347.0 20.5L350.0 21.4L353.0 22.4L356.0 23.4L359.1 24.6L362.1 26.0L365.1 27.4L368.2 29.1L371.2 31.0L374.2 33.2L377.3 35.6L380.3 38.4L383.3 41.5L386.3 45.0L389.4 48.8L392.4 52.9L395.4 57.3L398.5 61.9L401.5 66.5L404.5 71.0L407.6 75.3L410.6 79.3L413.6 82.9L416.6 86.1L419.7 88.8L422.7 91.1L425.7 92.9L428.8 94.4L431.8 95.5L434.8 96.3L437.8 96.8L440.9 97.2L443.9 97.4L446.9 97.4L450.0 97.3L453.0 97.1L456.0 96.8L459.1 96.4L462.1 96.0L465.1 95.5L468.1 94.9L471.2 94.3L474.2 93.7L477.2 93.0L480.3 92.3L483.3 91.6L486.3 90.8L489.3 89.9L492.4 89.1L495.4 88.2L498.4 87.2L501.5 86.2L504.5 85.2L507.5 84.1L510.6 83.0L513.6 81.8L516.6 80.6L519.6 79.3L522.7 78.1L525.7 76.8L528.7 75.5L531.8 74.2L534.8 73.0L537.8 72.0L540.9 71.1L543.9 70.4L546.9 69.9L549.9 69.7L553.0 69.8L556.0 70.3"/>
@@ -181,22 +186,22 @@
     <section class="section" id="work" aria-labelledby="work-title">
       <div class="shell">
         <div class="section-head">
-          <h2 class="h2" id="work-title" data-en="Work" data-zh="作品">作品</h2>
+          <h2 class="h2" id="work-title" data-en="Work">作品</h2>
         </div>
 
         <div class="project-list">
           <article class="project-item">
             <div class="project-media media-phones">
-              <img src="assets/projects/marknote-editor.webp" width="496" height="1082" loading="lazy" decoding="async" alt="MarkNote 文稿源码编辑界面">
-              <img src="assets/projects/marknote-latex.webp" width="496" height="1082" loading="lazy" decoding="async" alt="MarkNote LaTeX 数学公式预览界面">
+              <img src="assets/projects/marknote-editor.webp" width="496" height="1082" loading="lazy" decoding="async" alt="MarkNote 文稿源码编辑界面" data-alt-en="MarkNote Markdown source editing view">
+              <img src="assets/projects/marknote-latex.webp" width="496" height="1082" loading="lazy" decoding="async" alt="MarkNote LaTeX 数学公式预览界面" data-alt-en="MarkNote LaTeX equation preview view">
             </div>
             <div class="project-body">
               <h3 class="h3">MarkNote</h3>
-              <p class="body-text" data-en="A local document editor for HarmonyOS that I built independently. Supports offline preview and editing of Markdown, LaTeX, SVG, and plain text, with outline navigation, split view on wide screens, multi-encoding files, and draft recovery." data-zh="个人独立开发的本地文稿编辑器，支持 Markdown、LaTeX、SVG 和纯文本的离线编辑与预览，带大纲跳转、宽屏分栏和多编码文件读写。">
+              <p class="body-text" data-en="A local document editor for HarmonyOS that I built independently. Supports offline preview and editing of Markdown, LaTeX, SVG, and plain text, with outline navigation, split view on wide screens, multi-encoding files, and draft recovery.">
                 个人独立开发的本地文稿编辑器，支持 Markdown、LaTeX、SVG 和纯文本的离线编辑与预览，带大纲跳转、宽屏分栏和多编码文件读写。
               </p>
               <div class="text-links">
-                <a href="https://appgallery.huawei.com/app/detail?id=com.zhouyi.marknote" target="_blank" rel="noopener noreferrer" data-en="AppGallery" data-zh="华为应用市场">华为应用市场</a>
+                <a href="https://appgallery.huawei.com/app/detail?id=com.zhouyi.marknote" target="_blank" rel="noopener noreferrer" data-en="AppGallery">华为应用市场</a>
                 <a href="https://github.com/Consciencieux/MarkNote" target="_blank" rel="noopener noreferrer">GitHub</a>
               </div>
             </div>
@@ -204,16 +209,16 @@
 
           <article class="project-item">
             <div class="project-media media-frame">
-              <img src="assets/projects/tank-trouble.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Tank Trouble 四人电脑对局实时画面">
+              <img src="assets/projects/tank-trouble.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Tank Trouble 四人电脑对局实时画面" data-alt-en="Tank Trouble live four-player match view">
             </div>
             <div class="project-body">
-              <h3 class="h3" data-en="Tank Trouble: Game & training" data-zh="Tank Trouble 游戏与策略训练">Tank Trouble 游戏与策略训练</h3>
-              <p class="body-text" data-en="A Godot game plus a Python training pipeline. Policies start from rule-based demonstrations and correction samples, update through PPO in self-play rounds, and export to ONNX models that can be imported directly into the game's AI seats." data-zh="Godot 写的游戏加上 Python 训练管线。策略先学规则车手的示范，再用 PPO 在对战里继续训练，最后导出 ONNX 模型，导入游戏里的 AI 位置就能开打。">
+              <h3 class="h3" data-en="Tank Trouble: Game & training">Tank Trouble 游戏与策略训练</h3>
+              <p class="body-text" data-en="A Godot game plus a Python training pipeline. Policies start from rule-based demonstrations and correction samples, update through PPO in self-play rounds, and export to ONNX models that can be imported directly into the game's AI seats.">
                 Godot 写的游戏加上 Python 训练管线。策略先学规则车手的示范，再用 PPO 在对战里继续训练，最后导出 ONNX 模型，导入游戏里的 AI 位置就能开打。
               </p>
               <div class="text-links">
-                <a href="https://github.com/Consciencieux/Tank-Trouble" target="_blank" rel="noopener noreferrer" data-en="Game repository" data-zh="游戏仓库">游戏仓库</a>
-                <a href="https://github.com/Consciencieux/shooting-policies" target="_blank" rel="noopener noreferrer" data-en="Training repository" data-zh="训练仓库">训练仓库</a>
+                <a href="https://github.com/Consciencieux/Tank-Trouble" target="_blank" rel="noopener noreferrer" data-en="Game repository">游戏仓库</a>
+                <a href="https://github.com/Consciencieux/shooting-policies" target="_blank" rel="noopener noreferrer" data-en="Training repository">训练仓库</a>
               </div>
             </div>
           </article>
@@ -224,25 +229,25 @@
     <section class="section" id="research" aria-labelledby="research-title">
       <div class="shell">
         <div class="section-head">
-          <h2 class="h2" id="research-title" data-en="Research interests" data-zh="研究兴趣">研究兴趣</h2>
+          <h2 class="h2" id="research-title" data-en="Research interests">研究兴趣</h2>
         </div>
 
         <ul class="interest-list">
           <li class="interest-row">
-            <h3 class="interest-title" data-en="Reinforcement learning" data-zh="强化学习">强化学习</h3>
-            <p class="interest-desc" data-en="Training policies in adversarial games with imitation and PPO, and making the training process stable." data-zh="用模仿学习和 PPO 训练对抗游戏里的策略，关注训练过程稳不稳定。">用模仿学习和 PPO 训练对抗游戏里的策略，关注训练过程稳不稳定。</p>
+            <p class="interest-title" data-en="Reinforcement learning">强化学习</p>
+            <p class="interest-desc" data-en="Training policies in adversarial games with imitation and PPO, and making the training process stable.">用模仿学习和 PPO 训练对抗游戏里的策略，关注训练过程稳不稳定。</p>
           </li>
           <li class="interest-row">
-            <h3 class="interest-title" data-en="Model evaluation" data-zh="模型评估">模型评估</h3>
-            <p class="interest-desc" data-en="Comparing models fairly under the same maps and seeds, and looking at how they actually lose." data-zh="在相同地图和种子下公平比较模型，看胜率，也看它们具体是怎么输的。">在相同地图和种子下公平比较模型，看胜率，也看它们具体是怎么输的。</p>
+            <p class="interest-title" data-en="Model evaluation">模型评估</p>
+            <p class="interest-desc" data-en="Comparing models fairly under the same maps and seeds, and looking at how they actually lose.">在相同地图和种子下公平比较模型，看胜率，也看它们具体是怎么输的。</p>
           </li>
           <li class="interest-row">
-            <h3 class="interest-title" data-en="Software engineering" data-zh="软件工程">软件工程</h3>
-            <p class="interest-desc" data-en="Clear code structure, tests, and reliable file handling for everyday tools." data-zh="清晰的代码结构、测试，以及日常工具里可靠的文件读写。">清晰的代码结构、测试，以及日常工具里可靠的文件读写。</p>
+            <p class="interest-title" data-en="Software engineering">软件工程</p>
+            <p class="interest-desc" data-en="Clear code structure, tests, and reliable file handling for everyday tools.">清晰的代码结构、测试，以及日常工具里可靠的文件读写。</p>
           </li>
           <li class="interest-row">
-            <h3 class="interest-title" data-en="Human–computer interaction" data-zh="人机交互">人机交互</h3>
-            <p class="interest-desc" data-en="Interface details in editors and document tools that affect daily use." data-zh="编辑器和文档工具里影响日常手感的交互细节。">编辑器和文档工具里影响日常手感的交互细节。</p>
+            <p class="interest-title" data-en="Human–computer interaction">人机交互</p>
+            <p class="interest-desc" data-en="Interface details in editors and document tools that affect daily use.">编辑器和文档工具里影响日常手感的交互细节。</p>
           </li>
         </ul>
       </div>
@@ -251,9 +256,9 @@
     <section class="section" id="notes" aria-labelledby="notes-title">
       <div class="shell">
         <div class="section-head notes-head">
-          <h2 class="h2" id="notes-title" data-en="Notes" data-zh="笔记">笔记</h2>
+          <h2 class="h2" id="notes-title" data-en="Notes">笔记</h2>
         </div>
-        <p class="empty-state" data-en="No public notes yet." data-zh="暂无公开笔记。">暂无公开笔记。</p>
+        <p class="empty-state" data-en="No public notes yet.">暂无公开笔记。</p>
       </div>
     </section>
   </main>
